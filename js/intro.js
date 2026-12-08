@@ -216,4 +216,13 @@ document.addEventListener('visibilitychange', syncPlayback);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) finish();
 });
-startIntro();
+const localInspector = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  && new URLSearchParams(location.search).get('intro') === 'inspect';
+if (localInspector) {
+  const inspector = document.createElement('script');
+  inspector.src = 'js/intro-inspector.js';
+  inspector.addEventListener('error', () => startIntro());
+  document.head.append(inspector);
+} else {
+  startIntro();
+}

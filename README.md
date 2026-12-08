@@ -14,7 +14,7 @@ python3 -m http.server 5173 --bind 127.0.0.1
 
 | Route | Contents |
 | --- | --- |
-| `/` | Desktop, three world folders, dock, and 42-second cinematic intro |
+| `/` | Desktop, three world folders, dock, and 64-second cinematic intro |
 | `/academic/` | Research interests, featured project, education, notebook, and CV/contact access |
 | `/academic/research/mind-the-gap/` | Graduate transit equity project |
 | `/professional/` | Initial experience and software project summaries |
@@ -57,3 +57,5 @@ public release.
 See [the creative brief](CREATIVE_BRIEF.md), [design system](DESIGN_SYSTEM.md),
 [storyboard](STORYBOARD.md), [sound direction](SOUND_DESIGN.md), and
 [voice guide](MICROCOPY.md).
+
+For local motion review, add `?intro=inspect` to the homepage URL. The inspector shows scene, time, cue markers, and optional typography and doodle guides.

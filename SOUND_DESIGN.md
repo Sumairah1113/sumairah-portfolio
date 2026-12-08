@@ -4,16 +4,16 @@ The current soundtrack is an **original, provisional** Web Audio composition. It
 
 | Time | Direction and cues |
 | --- | --- |
-| 0–3 | Isolated tap, bass impact, notification |
-| 3–7 | Plucked groove, scale accent, pencil-like ticks, punchline rest |
-| 7–11 | Rising flourish, name arrival, dry annotation |
-| 11–15 | Four escalating impacts, application pop |
-| 15–19 | Repeated bass hits, stutter, flowchart ticks |
-| 19–23 | Full groove and editorial accents |
-| 23–28 | Playful high accents and a brief rest |
-| 28–32 | Warm melodic figure and heart accent |
-| 32–36 | Accelerating tab clicks and a pause |
-| 36–39 | Three tonal folder landings and a punctuation hit |
-| 39–42 | Brand impact, calligraphic flourish, desktop resolution |
+| 0:00–0:05 | Isolated tap, bass impact, visitor notification |
+| 0:05–0:11 | Plucked groove, headline accents, brief rest |
+| 0:11–0:17 | Rising flourish, name arrival, dry annotation |
+| 0:17–0:23 | Four separately timed title hits and application pop |
+| 0:23–0:28 | Repeated bass hits, stutter, flowchart tick |
+| 0:28–0:35 | Full groove and seven editorial accents |
+| 0:35–0:42 | Staggered high accents and reading room for the punchline |
+| 0:42–0:48 | Warm, sparse melodic figure with a heart accent |
+| 0:48–0:54 | Rapid tab clicks, a rest, and a system notification |
+| 0:54–0:59 | Three tonal folder landings and a punctuation hit |
+| 0:59–1:04 | Brand impact, asterisk flourish, desktop resolution |
 
-Scene-relative accents are defined beside visuals in `js/intro-storyboard.js`. The score is mixed to one buffer with conservative levels. Once playback is permitted, the audio clock drives the picture. Until then, animation uses a visual clock. Pause and hidden tabs stop playback, and resume starts at the held position. Skip, completion, and replay clean up the active source.
+The 64-second score is newly arranged at the original 120 BPM. Scene-relative accents live beside visual cues in `js/intro-storyboard.js`. The score is mixed to one buffer with conservative levels. When permitted, the audio clock drives the picture. Until then, the visual clock tracks elapsed time. Pause and visibility changes hold the position. Skip and completion stop the active source. Replay starts from the beginning.

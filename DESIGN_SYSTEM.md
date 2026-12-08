@@ -8,7 +8,14 @@
 | Human | Chocolate brown `#51382D`, butter yellow `#F8E6A0` |
 | Reading surfaces | Warm ivory `#FAF6ED`, ink `#24282D` |
 
-Use bold system display lettering for impact, Instrument Serif for editorial headings, Pinyon Script for signatures and annotations, and system sans-serif for controls and body copy. The two webfonts are served via Google Fonts under the SIL Open Font License. System fonts are the fallback.
+| Intro typography | Family | Use |
+| --- | --- | --- |
+| Hero calligraphy | Allura | Name and “I genuinely care.” |
+| Expressive italic | Instrument Serif Italic | “Obviously,” editorial emphasis, and “With documentation.” |
+| Annotations | Caveat 600 | Small asides and handwritten labels |
+| Display and interface | System sans-serif | Large statements, controls, and supporting copy |
+
+Use Instrument Serif, Pinyon Script, and system sans-serif in the editorial portfolio. The webfonts are served via Google Fonts under the SIL Open Font License. Allura has normal tracking, slightly open word spacing, and dedicated ascender and descender padding. Its mask is temporary and scoped to the inner ink wrapper. Use normal-flow rows and named bands to keep doodles out of the text. Keep directional doodles beside the element they point to.
 
 The Thinker uses a navy editorial opening and notebook disclosures. The Builder uses a green work log and an experience timeline. The Human uses warm paper and an expandable collection of offline interests.
 

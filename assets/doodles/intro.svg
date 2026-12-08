@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="arrow" viewBox="0 0 64 52"><path d="M4 7c29-4 46 7 46 32m-13-8 13 10 10-13"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 64 52"><path d="M4 34c15-12 32-12 51-8m-13-10 14 10-14 8"/></symbol>
   <symbol id="star" viewBox="0 0 64 52"><path d="m32 2 5 18 21 6-21 4-5 20-6-20-22-4 22-6z"/></symbol>
   <symbol id="heart" viewBox="0 0 64 52"><path d="M32 47C15 36 3 24 6 13 9 2 24 1 32 14 40 1 55 2 58 13c3 11-9 23-26 34z"/></symbol>
   <symbol id="laptop" viewBox="0 0 64 52"><path d="M23 18a9 9 0 1 1 18 0M9 20h46l-5 21H14zM4 42h56l-4 4H8zM30 29h4"/></symbol>

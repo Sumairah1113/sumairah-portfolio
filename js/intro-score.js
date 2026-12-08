@@ -36,10 +36,15 @@ function renderIntroScore(duration) {
   for (let bar = 1; bar < Math.floor(duration / 2); bar++) {
     const at = bar * 4 * beat;
     const [bass, ...chord] = harmony[bar % harmony.length];
-    const soft = at >= 28 && at < 32;
-    if ([2, 10, 26, 34].includes(at)) continue;
+    const soft = at >= 42 && at < 48;
+    const punchlineRest = [4, 16, 22, 52].includes(at);
+    if (at < 5 || punchlineRest) continue;
     tone(at + .02, pitch(bass), .66, soft ? .068 : .112, 'triangle', pitch(bass), .024);
-    if (!soft) tone(at + 1.02, pitch(bass + 12), .35, .059);
+    if (!soft) {
+      tone(at + 1.02, pitch(bass + 12), .35, .059);
+      tone(at + .52, 138, .13, .038, 'sine', 44, .004);
+      tone(at + 1.52, 155, .14, .041, 'sine', 48, .004);
+    }
     const offsets = soft ? [.27, 1.34] : [.27, .78, 1.34, 1.66];
     offsets.forEach((offset, step) => {
       const time = at + offset;
