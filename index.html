@@ -10,14 +10,11 @@
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="css/typography.css">
     <style>
 :root {
-  --ui: "Inter", "SF Pro Text", "Helvetica Neue", sans-serif;
-  --serif: "Fraunces", Georgia, serif;
+  --ui: var(--font-body);
+  --serif: var(--font-expressive);
   --ink: #1d1d1f;
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.08);
@@ -646,6 +643,7 @@ a {
 
     </style>
     <link rel="stylesheet" href="css/desktop-worlds.css">
+    <link rel="stylesheet" href="css/folders.css">
     <link rel="stylesheet" href="css/intro.css?v=b4942b640a">
     <link rel="preload" href="js/intro-score.js?v=8145b14107" as="script">
     <link rel="preload" href="assets/audio/female-gasp-nicklas3799.mp3" as="fetch" crossorigin>
@@ -662,6 +660,7 @@ a {
     <meta property="og:image" content="https://sumairahrahman.com/assets/academic/portfolio-social.png">
     <meta property="og:image:alt" content="Sumairah Rahman. A work in progress. With documentation.">
     <meta name="twitter:card" content="summary_large_image">
+    <script defer src="js/folders.js"></script>
   </head>
   <body>
     <dialog id="portfolio-intro" aria-label="A work in progress. With documentation." aria-describedby="intro-summary">
@@ -715,9 +714,19 @@ a {
             </div>
             <aside class="desktop-note">Everything is organized.<br><em>On this website, at least.</em></aside>
             <nav class="worlds" id="desktop-worlds" aria-label="Portfolio worlds">
-              <a href="academic/"><span class="folder thinker" aria-hidden="true"></span><strong>The Thinker</strong><span>Academic</span></a>
-              <a href="professional/"><span class="folder builder" aria-hidden="true"></span><strong>The Builder</strong><span>Professional</span></a>
-              <a href="about/"><span class="folder human" aria-hidden="true"></span><strong>The Human</strong><span>Personal</span></a>
+              <a href="academic/" data-world-folder>
+                <span class="folder thinker" aria-hidden="true"><span class="folder-paper"><span>Academic CV</span></span><span class="folder-paper"><span>Research notes</span></span><span class="folder-paper"><span>Academic archive</span></span><span class="folder-front"></span></span>
+                <strong>The Thinker</strong><span>Academic</span>
+              </a>
+              <a href="professional/" data-world-folder>
+                <span class="folder builder" aria-hidden="true"><span class="folder-paper"><span>Project files</span></span><span class="folder-paper"><span>Experience</span></span><span class="folder-paper"><span>Selected work</span></span><span class="folder-front"></span></span>
+                <strong>The Builder</strong><span>Professional</span>
+              </a>
+              <a href="about/" data-world-folder>
+                <span class="folder human" aria-hidden="true"><span class="folder-paper"><span>Little things</span></span><span class="folder-paper"><span>Creative archive</span></span><span class="folder-paper"><span>Personal stories</span></span><span class="folder-front"></span></span>
+                <strong>The Human</strong><span>Personal</span>
+              </a>
+              <svg class="world-eyes desktop-eyes" viewBox="187 113 432 205" aria-hidden="true" focusable="false"><use href="assets/doodles/suspicious-eyes.svg#outlines"/><use class="world-pupils" href="assets/doodles/suspicious-eyes.svg#pupils"/></svg>
             </nav>
           </main>
 

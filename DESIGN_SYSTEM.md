@@ -8,14 +8,18 @@
 | Human | Chocolate brown `#51382D`, butter yellow `#F8E6A0` |
 | Reading surfaces | Warm ivory `#FAF6ED`, ink `#24282D` |
 
-| Intro typography | Family | Use |
+| Role | Family | Use |
 | --- | --- | --- |
-| Hero calligraphy | Allura | Name and “I genuinely care.” |
-| Expressive italic | Instrument Serif Italic | “Obviously,” editorial emphasis, and “With documentation.” |
-| Annotations | Caveat 600 | Small asides and handwritten labels |
-| Display and interface | System sans-serif | Large statements, controls, and supporting copy |
+| Display | System sans-serif, bold | Main headings, folder titles, and statements |
+| Expressive | Instrument Serif Italic | Tagline, asides, and expressive headings |
+| Body and controls | System sans-serif | Paragraphs, navigation, and buttons |
+| Technical | System monospace | System labels, notifications, and document labels |
 
-Use Instrument Serif, Pinyon Script, and system sans-serif in the editorial portfolio. The webfonts are served via Google Fonts under the SIL Open Font License. Allura has normal tracking, slightly open word spacing, and dedicated ascender and descender padding. Its mask is temporary and scoped to the inner ink wrapper. Use normal-flow rows and named bands to keep doodles out of the text. Keep directional doodles beside the element they point to.
+The shared typography tokens are in `css/typography.css`. Instrument Serif Italic is served under the SIL Open Font License. The cinematic intro retains its existing typography and timing.
+
+Desktop folders expose illustrative document layers at rest. Hover and keyboard focus fan the documents in place. A regular activation expands the lead document from its rendered rectangle into the linked world's opening color. Standard link modifiers and reduced-motion navigation are preserved. The sequence includes quiet paper cues on activation, with the intro's mute preference respected.
+
+The prelude's exact eye paths also appear as decorative, brief reactions on the desktop, the three world pages, and the 404 page. The eye motif never blocks a link or carries essential information.
 
 The Thinker uses a navy editorial opening and notebook disclosures. The Builder uses a green work log and an experience timeline. The Human uses warm paper and an expandable collection of offline interests.
 

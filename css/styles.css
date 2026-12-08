@@ -1,7 +1,9 @@
+@import url("./typography.css");
+
 :root {
-  --ui: "Inter", "SF Pro Text", "Helvetica Neue", sans-serif;
+  --ui: var(--font-body);
   --hello: "Pacifico", "Kalam", "Noto Nastaliq Urdu", cursive;
-  --serif: "Fraunces", Georgia, serif;
+  --serif: var(--font-expressive);
   --ink: #1d1d1f;
   --muted: #6e6e73;
   --line: rgba(0, 0, 0, 0.08);

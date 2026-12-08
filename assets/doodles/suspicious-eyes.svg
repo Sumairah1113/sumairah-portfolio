@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="outlines" viewBox="187 113 432 205">
+    <path d="M280 126C229 123 199 155 199 211c0 58 28 93 75 95 53 2 86-39 87-93 0-54-31-85-81-87Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M525 125c-48-2-83 33-84 88-1 52 28 90 78 92 54 2 87-37 88-90 1-57-32-88-82-90Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="pupils" viewBox="187 113 432 205">
+    <ellipse cx="280" cy="217" rx="18" ry="28" fill="currentColor"/>
+    <ellipse cx="524" cy="217" rx="18" ry="28" fill="currentColor"/>
+  </symbol>
+</svg>

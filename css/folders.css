@@ -1,0 +1,96 @@
+@import url("./eyes.css");
+
+/* Desktop only. The matching icons inside the film keep their existing CSS. */
+.desktop-main .worlds { position: relative; }
+.desktop-main [data-world-folder] { min-width: 6.25rem; }
+.desktop-main [data-world-folder] .folder {
+  perspective: 9rem;
+  isolation: isolate;
+  margin-block-start: 1.15rem;
+  box-shadow: 0 5px 12px #101d3855;
+}
+.desktop-main [data-world-folder] .folder::before { z-index: -1; }
+.folder-front {
+  position: absolute;
+  inset: 19% 0 0;
+  background: linear-gradient(165deg, #ffffff36, #101d380e), var(--folder-color);
+  border-radius: .32rem .35rem .4rem .4rem;
+  border-block-start: 1px solid #ffffff85;
+  box-shadow: inset 0 -3px #101d382c;
+  transform-origin: center bottom;
+  transition: transform 350ms cubic-bezier(.24,.82,.34,1.16), box-shadow 350ms ease;
+}
+.folder-paper {
+  position: absolute;
+  bottom: 11%;
+  left: 20%;
+  width: 60%;
+  height: 87%;
+  border-radius: .21rem;
+  background: #faf6ed;
+  color: #101d38;
+  border: 1px solid #101d382b;
+  box-shadow: 0 2px 5px #101d382b;
+  text-align: left;
+  transform-origin: center bottom;
+  transform: translate(var(--paper-x, 0), var(--paper-y, 0)) rotate(var(--paper-angle, 0deg));
+  transition: transform 370ms cubic-bezier(.24,.82,.34,1.16);
+}
+.folder-paper > span {
+  display: block;
+  padding: 12% 9%;
+  font: 700 .27em/1.1 var(--font-mono);
+}
+.folder-paper > span::after {
+  content: "";
+  display: block;
+  height: 1.1em;
+  margin-top: .55em;
+  background: repeating-linear-gradient(#304e8050 0 1px, transparent 1px .45em);
+}
+.folder-paper:nth-child(1) { --paper-x: -11%; --paper-angle: -7deg; }
+.folder-paper:nth-child(2) { --paper-y: -5%; }
+.folder-paper:nth-child(3) { --paper-x: 12%; --paper-angle: 7deg; }
+
+@media (hover: hover) {
+  .desktop-main [data-world-folder]:hover .folder-paper:nth-child(1) { --paper-x: -28%; --paper-y: -28%; --paper-angle: -13deg; }
+  .desktop-main [data-world-folder]:hover .folder-paper:nth-child(2) { --paper-y: -43%; }
+  .desktop-main [data-world-folder]:hover .folder-paper:nth-child(3) { --paper-x: 27%; --paper-y: -26%; --paper-angle: 12deg; }
+  .desktop-main [data-world-folder]:hover .folder-front { transform: rotateX(-22deg) scaleY(.85); }
+}
+.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(1) { --paper-x: -28%; --paper-y: -28%; --paper-angle: -13deg; }
+.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(2) { --paper-y: -43%; }
+.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(3) { --paper-x: 27%; --paper-y: -26%; --paper-angle: 12deg; }
+.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-front { transform: rotateX(-24deg) scaleY(.79); }
+
+.desktop-eyes {
+  position: absolute;
+  left: calc(50% - 1.15rem);
+  bottom: -.97rem;
+  width: 2.3rem;
+  opacity: 0;
+}
+.worlds:has([data-world-folder]:is(:hover,:focus-visible,.folder-opening)) .desktop-eyes { animation: world-peek 1.55s ease both; }
+.worlds:has([data-world-folder]:nth-child(1):is(:hover,:focus-visible)) .desktop-eyes { --eye-look: -24px; }
+.worlds:has([data-world-folder]:nth-child(3):is(:hover,:focus-visible)) .desktop-eyes { --eye-look: 24px; }
+
+.folder-flight {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  pointer-events: none;
+}
+.folder-flight .folder-paper {
+  position: absolute;
+  bottom: auto;
+  transform-origin: top left;
+  transition: none;
+  will-change: transform, opacity, background-color;
+}
+.folder-flight .folder-paper > span { transform-origin: left top; }
+@media (prefers-reduced-motion: reduce) {
+  .folder-front, .folder-paper { transition: none; }
+  .worlds:has([data-world-folder]:is(:hover,:focus-visible)) .desktop-eyes { opacity: 1; }
+}
+.desktop-main .folder-released .folder-paper { visibility: hidden; }

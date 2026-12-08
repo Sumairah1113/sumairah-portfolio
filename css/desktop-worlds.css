@@ -12,7 +12,7 @@
   text-align: center;
   color: #faf6ed;
 }
-.desktop-intro h1 { margin: 0; font: clamp(2.8rem, 9.4vw, 8.5rem)/1.13 "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive; }
+.desktop-intro h1 { margin: 0; font: 800 clamp(2.65rem, 8.45vw, 7.6rem)/1.04 var(--font-display); letter-spacing: -.055em; text-wrap: balance; }
 .desktop-intro p { margin-block: .65rem 0; color: #e5edf8; }
 .worlds { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem clamp(.4rem, 4vw, 3rem); }
 .worlds a {
@@ -69,7 +69,7 @@
   .dock-item:hover { transform: none; }
 }
 .desktop-tagline { font-size: clamp(1.08rem, 2.5vw, 1.65rem); }
-.desktop-tagline em { color: #f8e6a0; font-family: "Pinyon Script", "Snell Roundhand", Georgia, serif; font-size: 1.35em; }
+.desktop-tagline em { color: #f8e6a0; font-family: var(--font-expressive); font-size: 1.35em; }
 .desktop-note {
   position: absolute;
   top: 1.75rem;
@@ -82,7 +82,7 @@
   box-shadow: 0 7px 20px #101d3850;
   font-size: .82rem;
 }
-.desktop-note em { font-family: "Pinyon Script", "Snell Roundhand", Georgia, serif; font-size: 1.45em; }
+.desktop-note em { font-family: var(--font-expressive); font-size: 1.45em; }
 .menubar-left #replay-intro { display: inline-block; }
 [data-copy-email] { color: #304e80; text-decoration: underline; }
 @media (max-width: 960px), (max-height: 530px) { .desktop-note { display: none; } }

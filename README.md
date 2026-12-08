@@ -20,10 +20,11 @@ python3 -m http.server 5173 --bind 127.0.0.1
 | `/professional/` | Initial experience and software project summaries |
 | `/about/` | Initial personal introduction |
 
-The editorial pages share `css/editorial.css`. Instrument Serif and Pinyon
-Script are delivered via Google Fonts and licensed under the SIL Open Font
-License ([Instrument Serif](https://github.com/Instrument/instrument-serif),
-[Pinyon Script](https://github.com/google/fonts/blob/main/ofl/pinyonscript/OFL.txt)). System fallbacks work offline. The desktop keeps its window controller in `index.html`. The intro plays on fresh homepage visits and reloads. Returning from a portfolio
+The portfolio shares tokens in `css/typography.css`. Instrument Serif Italic
+is the expressive face, with system sans-serif for display and body text and
+system monospace for technical labels. Instrument Serif is served via Google
+Fonts under the SIL Open Font License. System fallbacks work offline.
+The desktop keeps its window controller in `index.html`. The intro plays on fresh homepage visits and reloads. Returning from a portfolio
 route or using reduced motion opens the desktop directly. The visual timeline
 lives in `js/intro-storyboard.js`, `js/intro.js`, and `css/intro.css`. Its provisional original score and effects are
 rendered locally by `js/intro-score.js`, so there is no audio file download.
@@ -61,3 +62,5 @@ See [the creative brief](CREATIVE_BRIEF.md), [design system](DESIGN_SYSTEM.md),
 For local motion review, add `?intro=inspect` to the homepage URL. The inspector shows scene, time, cue markers, and optional typography and doodle guides.
 
 Open `http://127.0.0.1:5173/?intro=prelude` to preview only Unexpected Company with audio and replay. This entry point is available only on loopback.
+
+Desktop folders use `css/folders.css` and `js/folders.js`. Follow the actual links to review the cross-page transition. With reduced motion, folders navigate directly.

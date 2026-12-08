@@ -1,0 +1,31 @@
+.world-eyes {
+  display: inline-block;
+  flex: none;
+  width: 2.65rem;
+  aspect-ratio: 432 / 205;
+  overflow: visible;
+  color: #f8e6a0;
+  pointer-events: none;
+}
+.world-pupils { transform: translateX(var(--eye-look, 0)); }
+.signature-peek { display: flex; align-items: center; gap: .55rem; }
+.world-eyes--annotation { opacity: 0; }
+.hero-aside:is(:hover, :focus-within) .world-eyes--annotation { animation: world-peek 1.65s ease both; }
+.hero-aside:is(:hover, :focus-within) .world-eyes--annotation .world-pupils,
+.world-eyes--search .world-pupils { animation: world-search 1.3s ease-in-out both; }
+@media (hover: none) {
+  .world-eyes--annotation { animation: world-peek 1.8s .55s ease both; }
+}
+@keyframes world-peek {
+  0%, 100% { opacity: 0; transform: translateY(.22rem); }
+  22%, 77% { opacity: 1; transform: none; }
+}
+@keyframes world-search {
+  0%, 100% { transform: none; }
+  22%, 44% { transform: translateX(-22px); }
+  63%, 78% { transform: translateX(25px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .world-eyes, .world-pupils { animation: none !important; transform: none; }
+  .hero-aside:is(:hover, :focus-within) .world-eyes--annotation { opacity: 1; }
+}

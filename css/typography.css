@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap');
+
+:root {
+  --font-display: system-ui, sans-serif;
+  --font-body: system-ui, sans-serif;
+  --font-expressive: "Instrument Serif", Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+}
