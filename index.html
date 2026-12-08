@@ -108,13 +108,6 @@ a {
   background: var(--paper);
 }
 
-.wallpaper {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: #23164e url("assets/monterey-flow.svg") center / cover no-repeat;
-}
-
 .menubar {
   position: relative;
   z-index: 8;
@@ -485,108 +478,6 @@ a {
   color: var(--muted);
 }
 
-.dock-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: 14px;
-  z-index: 9;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.open-me {
-  margin: 0;
-  font-size: 13px;
-  color: #fff;
-  text-shadow: 0 1px 5px rgba(24, 10, 54, 0.6);
-}
-
-.dock {
-  display: flex;
-  gap: 8px;
-  padding: 8px 10px 7px;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 22px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(18px);
-}
-
-.dock-item {
-  position: relative;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-  transition: transform 160ms ease;
-}
-
-.dock-item:hover {
-  transform: translateY(-7px) scale(1.12);
-}
-
-.app {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
-  display: block;
-  overflow: hidden;
-  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16);
-}
-
-.app::after {
-  content: "";
-  position: absolute;
-  left: 3px;
-  right: 3px;
-  top: 2px;
-  height: 42%;
-  border-radius: 8px 8px 40% 40%;
-  background: linear-gradient(rgba(255, 255, 255, 0.5), transparent);
-}
-
-.app-finder {
-  background: linear-gradient(#6ec8ff, #1a7fd4);
-}
-.app-notes {
-  background: linear-gradient(#fff6a8, #f2c94c);
-}
-.app-code {
-  background: linear-gradient(#3a3a40, #1c1c1e);
-}
-.app-doc {
-  background: linear-gradient(#8ad0ff, #3b82f6);
-}
-.app-mail {
-  background: linear-gradient(#5eead4, #0d9488);
-}
-.app-trash {
-  background: linear-gradient(#e5e7eb, #9ca3af);
-}
-
-.dock-label {
-  position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(40, 40, 40, 0.9);
-  color: #fff;
-  font-size: 11px;
-  padding: 3px 7px;
-  border-radius: 6px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.dock-item:hover .dock-label {
-  opacity: 1;
-}
-
 @media (max-width: 800px) {
   .stage {
     padding: 0;
@@ -644,6 +535,7 @@ a {
     </style>
     <link rel="stylesheet" href="css/desktop-worlds.css">
     <link rel="stylesheet" href="css/folders.css">
+    <link rel="stylesheet" href="css/wallpaper.css">
     <link rel="stylesheet" href="css/intro.css?v=b4942b640a">
     <link rel="preload" href="js/intro-score.js?v=8145b14107" as="script">
     <link rel="preload" href="assets/audio/female-gasp-nicklas3799.mp3" as="fetch" crossorigin>
@@ -661,6 +553,7 @@ a {
     <meta property="og:image:alt" content="Sumairah Rahman. A work in progress. With documentation.">
     <meta name="twitter:card" content="summary_large_image">
     <script defer src="js/folders.js"></script>
+    <script type="module" src="js/wallpaper.js"></script>
   </head>
   <body>
     <dialog id="portfolio-intro" aria-label="A work in progress. With documentation." aria-describedby="intro-summary">
@@ -692,9 +585,15 @@ a {
           <header class="menubar" aria-label="Menu bar">
             <div class="menubar-left">
               <button class="menu-mark" type="button" data-open="about-mac" aria-label="About">S</button>
-              <span class="menu-app">Sumairah Rahman’s Portfolio</span>
-              <button type="button" data-open="contact">Contact</button>
-              <a href="academic/#cv">Academic CV</a>
+              <span class="menu-app">Sumairah Rahman</span>
+              <details class="desktop-links">
+                <summary>Links</summary>
+                <div class="desktop-links-panel">
+                  <button type="button" data-open="contact">Contact</button>
+                  <a href="academic/#cv">Academic CV</a>
+                  <a href="https://github.com/Sumairah1113">GitHub</a>
+                </div>
+              </details>
               <button type="button" id="replay-intro" aria-haspopup="dialog" title="Apparently, once wasn’t enough.">Replay intro</button>
             </div>
             <div class="menubar-right">
@@ -704,47 +603,37 @@ a {
             </div>
           </header>
 
-          <div class="wallpaper" aria-hidden="true"></div>
-
           <main class="desktop-main">
-            <div class="desktop-intro">
-              <h1>Sumairah Rahman</h1>
-              <p class="desktop-tagline">A work in progress. <em>With documentation.</em></p>
-              <p>Computer science, software, and the things I make for people.</p>
-            </div>
-            <aside class="desktop-note">Everything is organized.<br><em>On this website, at least.</em></aside>
+            <h1 class="sr-visually-hidden">Sumairah Rahman</h1>
             <nav class="worlds" id="desktop-worlds" aria-label="Portfolio worlds">
               <a href="academic/" data-world-folder>
                 <span class="folder thinker" aria-hidden="true"><span class="folder-paper"><span>Academic CV</span></span><span class="folder-paper"><span>Research notes</span></span><span class="folder-paper"><span>Academic archive</span></span><span class="folder-front"></span></span>
-                <strong>The Thinker</strong><span>Academic</span>
+                <strong>The Thinker</strong>
               </a>
               <a href="professional/" data-world-folder>
                 <span class="folder builder" aria-hidden="true"><span class="folder-paper"><span>Project files</span></span><span class="folder-paper"><span>Experience</span></span><span class="folder-paper"><span>Selected work</span></span><span class="folder-front"></span></span>
-                <strong>The Builder</strong><span>Professional</span>
+                <strong>The Builder</strong>
               </a>
               <a href="about/" data-world-folder>
                 <span class="folder human" aria-hidden="true"><span class="folder-paper"><span>Little things</span></span><span class="folder-paper"><span>Creative archive</span></span><span class="folder-paper"><span>Personal stories</span></span><span class="folder-front"></span></span>
-                <strong>The Human</strong><span>Personal</span>
+                <strong>The Human</strong>
               </a>
               <svg class="world-eyes desktop-eyes" viewBox="187 113 432 205" aria-hidden="true" focusable="false"><use href="assets/doodles/suspicious-eyes.svg#outlines"/><use class="world-pupils" href="assets/doodles/suspicious-eyes.svg#pupils"/></svg>
             </nav>
           </main>
 
+          <section class="memory-wallpaper" id="memory-wallpaper" aria-label="Memory wallpaper"></section>
+          <p class="memory-mobile-caption" id="mobile-memory-caption" aria-hidden="true" hidden></p>
+
           <div id="windows" class="windows"></div>
 
-          <div class="dock-wrap">
-            <nav class="dock" aria-label="Dock">
-              <a class="dock-item" href="academic/#notebook">
-                <span class="app app-notes" aria-hidden="true"></span><span class="dock-label">Notebook</span>
-              </a>
-              <a class="dock-item" href="academic/#cv">
-                <span class="app app-doc" aria-hidden="true"></span><span class="dock-label">Academic CV</span>
-              </a>
-              <a class="dock-item" href="https://github.com/Sumairah1113"><span class="app app-code" aria-hidden="true"></span><span class="dock-label">GitHub</span></a>
-              <button class="dock-item" data-open="contact" type="button">
-                <span class="app app-mail" aria-hidden="true"></span><span class="dock-label">Contact</span>
-              </button>
-            </nav>
+          <div class="dock-wrap" aria-hidden="true">
+            <div class="dock">
+              <img src="assets/mac-icons/finder.png" width="44" height="44" alt="">
+              <img src="assets/mac-icons/notes.png" width="44" height="44" alt="">
+              <img src="assets/mac-icons/terminal.png" width="44" height="44" alt="">
+              <img src="assets/mac-icons/mail.png" width="44" height="44" alt="">
+            </div>
           </div>
         </div>
       </div>
@@ -917,7 +806,11 @@ function bindWindow(node, origin) {
 const stage = document.getElementById("stage");
 stage.addEventListener("click", (event) => {
   const trigger = event.target.closest("[data-open]");
-  if (trigger) openWindow(trigger.dataset.open, trigger);
+  if (trigger) {
+    const menu = trigger.closest('.desktop-links');
+    if (menu) menu.open = false;
+    openWindow(trigger.dataset.open, menu?.querySelector('summary') || trigger);
+  }
 });
 tickClock();
 setInterval(tickClock, 1000);

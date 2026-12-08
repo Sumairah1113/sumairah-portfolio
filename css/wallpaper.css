@@ -1,0 +1,129 @@
+.memory-wallpaper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-rows: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  overflow: hidden;
+  background: #101d38;
+}
+.memory-wallpaper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #101d3842, transparent 60%);
+}
+.memory-tile {
+  grid-area: var(--memory-area);
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  color: #faf6ed;
+  background: #304e80;
+  cursor: pointer;
+  touch-action: manipulation;
+  isolation: isolate;
+  transition: transform 380ms cubic-bezier(.2,.68,.3,1), box-shadow 380ms ease;
+}
+.memory-image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(.72);
+  transition: filter 380ms ease;
+}
+.memory-caption {
+  position: absolute;
+  inset: auto 0 0;
+  color: #faf6ed;
+  padding: .9rem .75rem .7rem;
+  background: linear-gradient(transparent, #101d38f2 48%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+  text-align: left;
+  font: italic clamp(1.12rem, 2vw, 1.65rem)/1.13 var(--font-expressive);
+  text-wrap: pretty;
+}
+.memory-tile:is(:focus-visible, [aria-pressed="true"]) {
+  z-index: 2;
+  transform: scale(1.065);
+  box-shadow: 0 10px 34px #060b18b0;
+}
+.memory-tile:is(:focus-visible, [aria-pressed="true"]) .memory-image { filter: none; }
+.memory-tile:is(:focus-visible, [aria-pressed="true"]) .memory-caption { opacity: 1; }
+@media (hover: hover) {
+  .memory-tile:hover { z-index: 3; transform: scale(1.065); box-shadow: 0 10px 34px #060b18b0; }
+  .memory-tile:hover .memory-image { filter: none; }
+  .memory-tile:hover .memory-caption { opacity: 1; }
+  .memory-wallpaper:has(.memory-tile:hover) [aria-pressed="true"]:not(:hover) { transform: none; box-shadow: none; }
+  .memory-wallpaper:has(.memory-tile:hover) [aria-pressed="true"]:not(:hover) .memory-image { filter: grayscale(1) brightness(.72); }
+  .memory-wallpaper:has(.memory-tile:hover) [aria-pressed="true"]:not(:hover) .memory-caption { opacity: 0; }
+}
+.memory-tile:focus-visible { outline: 2px solid #f8e6a0; outline-offset: -5px; }
+[data-memory="13-graduation"], [data-memory="08-studying"], [data-memory="06-kindness-painting"] { transform-origin: left center; }
+[data-memory="04-tesla-exhibition"], [data-memory="16-snow"], [data-memory="01-dinner"] { transform-origin: right center; }
+[data-memory="12-music"], [data-memory="05-avocado-bagels"], [data-memory="14-ice-cream"] { transform-origin: bottom center; }
+[data-memory="18-safehood"] { background: #ededed; transform-origin: bottom center; }
+[data-memory="18-safehood"] .memory-image { object-fit: contain; background: #ededed; }
+
+.memory-eyes {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  border-radius: .35rem;
+  padding: .2rem;
+  background: #101d38c9;
+  opacity: 0;
+}
+.memory-tile:is(:focus-visible,[aria-pressed="true"]) .memory-eyes {
+  animation: world-peek 1.8s ease both;
+}
+@media (hover: hover) {
+  .memory-tile:hover .memory-eyes { animation: world-peek 1.8s ease both; }
+}
+.memory-mobile-caption { display: none; }
+
+@media (max-width: 640px) {
+  .memory-wallpaper {
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    grid-template-rows: repeat(13, minmax(0,1fr));
+    gap: 2px;
+  }
+  .memory-tile { grid-area: var(--memory-mobile-area); }
+  .memory-caption { padding: .5rem .3rem .3rem; font-size: .92rem; }
+}
+@media (max-width: 640px), (pointer: coarse) {
+  .memory-tile[aria-pressed="true"] .memory-caption { opacity: 0; }
+  .memory-mobile-caption {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    bottom: 3.5rem;
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 1.25rem);
+    margin: 0;
+    padding: .38rem .65rem;
+    border-radius: .25rem;
+    color: #faf6ed;
+    background: #101d38ec;
+    text-align: center;
+    font: italic 1.2rem/1.16 var(--font-expressive);
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .memory-tile, .memory-image, .memory-caption { transition: none; }
+  .memory-wallpaper .memory-tile { transform: none !important; }
+}

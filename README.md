@@ -64,3 +64,15 @@ For local motion review, add `?intro=inspect` to the homepage URL. The inspector
 Open `http://127.0.0.1:5173/?intro=prelude` to preview only Unexpected Company with audio and replay. This entry point is available only on loopback.
 
 Desktop folders use `css/folders.css` and `js/folders.js`. Follow the actual links to review the cross-page transition. With reduced motion, folders navigate directly.
+
+## Desktop wallpaper
+
+The collage uses the 18 approved WebP images in `assets/wallpaper/`.
+Update titles, alternative text, captions, and focal points in
+`assets/wallpaper/wallpaper-manifest.json`. The desktop and mobile grid
+areas are in `js/wallpaper-memories.js`. SafeHood retains its naturally
+grayscale appearance.
+
+The preview uses sanitized copies of the graduation and energy-drink photos
+to cover the certificate text and laptop dashboard. Keep unredacted originals
+outside the repository.

@@ -1,19 +1,15 @@
 [hidden] { display: none !important; }
-.wallpaper { background-image: linear-gradient(135deg, #101d38ef, #304e80b5 70%, #101d38db), url("../assets/monterey-flow.svg"); }
 .desktop-main {
-  position: relative;
+  position: absolute;
+  inset: 32px 0 4rem;
   z-index: 2;
-  min-height: calc(100% - 9rem);
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: clamp(1.25rem, 5vh, 4rem);
-  padding: 2rem 1rem;
+  place-content: center;
+  padding-inline: .2rem;
   text-align: center;
   color: #faf6ed;
+  pointer-events: none;
 }
-.desktop-intro h1 { margin: 0; font: 800 clamp(2.65rem, 8.45vw, 7.6rem)/1.04 var(--font-display); letter-spacing: -.055em; text-wrap: balance; }
-.desktop-intro p { margin-block: .65rem 0; color: #e5edf8; }
 .worlds { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem clamp(.4rem, 4vw, 3rem); }
 .worlds a {
   display: grid;
@@ -25,9 +21,10 @@
   border-radius: .6rem;
   color: inherit;
   text-decoration: none;
+  pointer-events: auto;
+  text-shadow: 0 1px 4px #060b18, 0 2px 7px #060b18;
 }
 .worlds a:hover { border-color: #ffffff6b; background: #ffffff14; }
-.worlds a > span:last-child { font-size: .8rem; color: #e5edf8; }
 .folder {
   position: relative;
   display: block;
@@ -52,38 +49,70 @@
 .folder.builder { --folder-color: #a8b8a0; }
 .folder.human { --folder-color: #f8e6a0; }
 .menubar a { color: inherit; }
-.dock a { color: inherit; }
-.dock-item:focus-visible .dock-label { opacity: 1; }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 500px) {
-  .menubar-left .menu-app, .menubar-right .status-glyph { display: none; }
-}
-@media (max-height: 490px) {
-  .desktop { overflow: auto; }
-  .desktop-main { min-height: auto; }
-  .dock-wrap { position: relative; inset: auto; transform: none; padding-block: 0 .75rem; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dock-item { transition: none; }
-  .dock-item:hover { transform: none; }
-}
-.desktop-tagline { font-size: clamp(1.08rem, 2.5vw, 1.65rem); }
-.desktop-tagline em { color: #f8e6a0; font-family: var(--font-expressive); font-size: 1.35em; }
-.desktop-note {
-  position: absolute;
-  top: 1.75rem;
-  left: 1.7rem;
-  padding: .72rem .9rem;
-  background: #f8e6a0;
-  color: #51382d;
-  text-align: left;
-  transform: rotate(-4deg);
-  box-shadow: 0 7px 20px #101d3850;
-  font-size: .82rem;
-}
-.desktop-note em { font-family: var(--font-expressive); font-size: 1.45em; }
 .menubar-left #replay-intro { display: inline-block; }
 [data-copy-email] { color: #304e80; text-decoration: underline; }
-@media (max-width: 960px), (max-height: 530px) { .desktop-note { display: none; } }
-@media (max-width: 370px) { .menubar-left { gap: .45rem; } }
+
+
+.desktop-links { position: relative; flex: none; }
+.desktop-links summary { cursor: pointer; list-style: none; }
+.desktop-links summary::-webkit-details-marker { display: none; }
+.desktop-links[open] summary { text-decoration: underline; }
+.desktop-links-panel {
+  display: grid;
+  position: absolute;
+  z-index: 10;
+  min-width: 8rem;
+  top: calc(100% + .55rem);
+  left: -.5rem;
+  padding: .3rem;
+  border-radius: .45rem;
+  background: #faf6ed;
+  color: #101d38;
+  box-shadow: 0 5px 20px #101d3860;
+}
+.menubar-left .desktop-links-panel > :is(button, a) {
+  display: block;
+  padding: .48rem .55rem;
+  text-align: left;
+  border-radius: .25rem;
+  white-space: nowrap;
+}
+.desktop-links-panel > :is(button, a):hover { background: #c8ddf1; }
+
+.dock-wrap {
+  position: absolute;
+  z-index: 9;
+  left: 50%;
+  bottom: .7rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.dock {
+  display: flex;
+  align-items: center;
+  gap: .28rem;
+  padding: .25rem .42rem;
+  border: 1px solid #ffffff5f;
+  border-radius: .95rem;
+  background: #ebf3ff37;
+  box-shadow: inset 0 1px #ffffff54, 0 5px 23px #101d384d;
+  backdrop-filter: blur(13px);
+}
+.dock img { display: block; width: clamp(2rem, 4.4vw, 2.75rem); height: auto; }
+
+@media (max-width: 640px) {
+  .menubar { padding-inline: .55rem; }
+  .menubar-left { gap: .65rem; min-width: 0; }
+  .menubar-right .status-glyph, .menubar-right .clock { display: none; }
+  .menu-app { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .menubar-left #replay-intro { flex: none; white-space: nowrap; }
+}
+@media (max-width: 370px) {
+  .desktop-main .worlds { gap: .24rem; }
+  .desktop-main .worlds [data-world-folder] {
+    width: calc((100vw - 1.5rem) / 3);
+    min-width: 0;
+    padding-inline: .2rem;
+  }
+}
