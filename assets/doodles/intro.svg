@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 64 52"><path d="M4 7c29-4 46 7 46 32m-13-8 13 10 10-13"/></symbol>
+  <symbol id="star" viewBox="0 0 64 52"><path d="m32 2 5 18 21 6-21 4-5 20-6-20-22-4 22-6z"/></symbol>
+  <symbol id="heart" viewBox="0 0 64 52"><path d="M32 47C15 36 3 24 6 13 9 2 24 1 32 14 40 1 55 2 58 13c3 11-9 23-26 34z"/></symbol>
+  <symbol id="laptop" viewBox="0 0 64 52"><path d="M23 18a9 9 0 1 1 18 0M9 20h46l-5 21H14zM4 42h56l-4 4H8zM30 29h4"/></symbol>
+  <symbol id="bowl" viewBox="0 0 64 52"><path d="M9 28h46c-3 13-10 20-23 20S12 41 9 28zm23-2L48 4m-12 6c-3 4-4 9-1 13 4-1 7-5 7-12m-16 6c2 4 3 7 7 9"/></symbol>
+  <symbol id="yarn" viewBox="0 0 64 52"><path d="M47 25a19 19 0 1 1-38 0 19 19 0 0 1 38 0ZM12 16l31 20M10 25l25 17M20 8l26 17M13 36 35 9m-14 33L42 16m2 22c7 0 8 7 15 7M53 4v18q9 0 7-7"/></symbol>
+  <symbol id="brush" viewBox="0 0 64 52"><path d="m24 34 5-12L56 4 38 31l-14 3zm0 0c-10-3-8 12-18 12 13 7 23-3 18-12zM28 23l10 8"/></symbol>
+  <symbol id="book" viewBox="0 0 64 52"><path d="M32 12C22 6 12 5 5 8v32c10-3 19-1 27 6 8-7 17-9 27-6V8c-7-3-17-2-27 4v34M13 16l12 3m-12 6 12 3m14-9 12-3m-12 12 12-3"/></symbol>
+  <symbol id="mic" viewBox="0 0 64 52"><path d="M38 11a9 9 0 1 1 14 12 9 9 0 1 1-14-12zM38 21 11 41l6 6 24-22m12-19 5-3v15m0-12 5 2"/></symbol>
+  <symbol id="dance" viewBox="0 0 64 52"><path d="M40 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-5 6-6 16 15 5 8 11m-23-16-5 13-11 3m6-24 12-5 12 3 8-7"/></symbol>
+  <symbol id="pencil" viewBox="0 0 64 52"><path d="M7 44l7-16L48 4l9 11-33 26zm7-16 10 13M42 8l9 12M7 44l8-2-5-5"/></symbol>
+  <symbol id="pdf" viewBox="0 0 64 52"><path d="M17 3h20l11 11v35H17zM37 3v12h11M23 33v-8h5v4h-5m10 4v-8h4l2 2v4l-2 2zm11 0v-8h5m-5 4h4"/></symbol>
+</svg>

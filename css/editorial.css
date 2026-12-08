@@ -93,3 +93,18 @@ img { display: block; width: 100%; }
   .hero-aside { max-width: 36rem; }
   .feature figure { border-top: 1px solid var(--line); }
 }
+.hero h1 .hero-script {
+  margin-block-start: .45em;
+  font: clamp(2.2rem, 5.8vw, 6rem)/1.05 var(--script);
+  letter-spacing: normal;
+}
+.hero-actions { margin-top: 1rem; gap: .55rem; }
+.hero-aside .signature { font-size: clamp(1.55rem, 3vw, 2.5rem); }
+.footer-tagline em { font: 1.5rem/1 var(--script); white-space: nowrap; }
+.site-footer h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: .38rem; }
+.site-footer p + .footer-tagline { margin-top: .7rem; }
+.builder .timeline { border-color: var(--green); }
+.builder .timeline li::before { background: var(--green); }
+.builder .quickbar { color: var(--green); }
+.human .offline-archive { background: repeating-linear-gradient(0deg, transparent 0 31px, #51382d12 31px 32px), #fbefc4; color: var(--brown); }
+.human .offline-archive details { border-color: #9a7d61; }

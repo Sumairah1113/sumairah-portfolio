@@ -68,3 +68,22 @@
   .dock-item { transition: none; }
   .dock-item:hover { transform: none; }
 }
+.desktop-tagline { font-size: clamp(1.08rem, 2.5vw, 1.65rem); }
+.desktop-tagline em { color: #f8e6a0; font-family: "Pinyon Script", "Snell Roundhand", Georgia, serif; font-size: 1.35em; }
+.desktop-note {
+  position: absolute;
+  top: 1.75rem;
+  left: 1.7rem;
+  padding: .72rem .9rem;
+  background: #f8e6a0;
+  color: #51382d;
+  text-align: left;
+  transform: rotate(-4deg);
+  box-shadow: 0 7px 20px #101d3850;
+  font-size: .82rem;
+}
+.desktop-note em { font-family: "Pinyon Script", "Snell Roundhand", Georgia, serif; font-size: 1.45em; }
+.menubar-left #replay-intro { display: inline-block; }
+[data-copy-email] { color: #304e80; text-decoration: underline; }
+@media (max-width: 960px), (max-height: 530px) { .desktop-note { display: none; } }
+@media (max-width: 370px) { .menubar-left { gap: .45rem; } }

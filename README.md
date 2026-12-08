@@ -14,7 +14,7 @@ python3 -m http.server 5173 --bind 127.0.0.1
 
 | Route | Contents |
 | --- | --- |
-| `/` | Desktop, three world folders, dock, and automatic cinematic intro |
+| `/` | Desktop, three world folders, dock, and 42-second cinematic intro |
 | `/academic/` | Research interests, featured project, education, notebook, and CV/contact access |
 | `/academic/research/mind-the-gap/` | Graduate transit equity project |
 | `/professional/` | Initial experience and software project summaries |
@@ -25,10 +25,10 @@ Script are delivered via Google Fonts and licensed under the SIL Open Font
 License ([Instrument Serif](https://github.com/Instrument/instrument-serif),
 [Pinyon Script](https://github.com/google/fonts/blob/main/ofl/pinyonscript/OFL.txt)). System fallbacks work offline. The desktop keeps its window controller in `index.html`. The intro plays on fresh homepage visits and reloads. Returning from a portfolio
 route or using reduced motion opens the desktop directly. The visual timeline
-lives in `js/intro.js` and `css/intro.css`. Its original score and effects are
+lives in `js/intro-storyboard.js`, `js/intro.js`, and `css/intro.css`. Its provisional original score and effects are
 rendered locally by `js/intro-score.js`, so there is no audio file download.
 If audible autoplay is blocked, a permitted interaction starts playback at
-the current point in the film. Visitors can mute, pause, or skip.
+the current point in the film. Visitors can mute, pause, skip, or replay from the desktop.
 
 ## Add research material
 
@@ -40,7 +40,7 @@ design, results, limitations, individual contributions, lessons, and next
 steps as evidence becomes available.
 
 Store approved research visuals by project under `assets/academic/`. Add an
-approved academic CV PDF there, then replace the pending message in
+approved academic CV PDF there, then replace the request link in
 `academic/index.html` with inline viewing and download links. Keep source
 reports and personal or confidential files out of the site until cleared for
 public release.
@@ -53,3 +53,7 @@ public release.
    case studies and personal collection with authentic assets.
 3. Complete browser and accessibility checks before reviewing a GitHub Pages
    deployment separately.
+
+See [the creative brief](CREATIVE_BRIEF.md), [design system](DESIGN_SYSTEM.md),
+[storyboard](STORYBOARD.md), [sound direction](SOUND_DESIGN.md), and
+[voice guide](MICROCOPY.md).

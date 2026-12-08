@@ -648,6 +648,7 @@ a {
     <link rel="stylesheet" href="css/desktop-worlds.css">
     <link rel="stylesheet" href="css/intro.css">
     <link rel="preload" href="js/intro-score.js" as="script">
+    <script defer src="js/intro-storyboard.js"></script>
     <script defer src="js/intro-score.js"></script>
     <script defer src="js/intro.js"></script>
     <link rel="icon" href="assets/academic/favicon.svg" type="image/svg+xml">
@@ -657,22 +658,22 @@ a {
     <meta property="og:title" content="Sumairah Rahman | Portfolio">
     <meta property="og:description" content="Explore the academic, professional, and personal worlds of Sumairah Rahman.">
     <meta property="og:image" content="https://sumairahrahman.com/assets/academic/portfolio-social.png">
-    <meta property="og:image:alt" content="Sumairah Rahman. Curiosity, in progress. Research, software, and personal work.">
+    <meta property="og:image:alt" content="Sumairah Rahman. A work in progress. With documentation.">
     <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
-    <dialog id="portfolio-intro" aria-label="More than one thing" aria-describedby="intro-summary">
+    <dialog id="portfolio-intro" aria-label="A work in progress. With documentation." aria-describedby="intro-summary">
       <div class="sr-intro">
         <header class="sr-top">
           <span class="sr-brand" aria-hidden="true">sr<span>.</span></span>
-          <button class="sr-control" id="intro-skip" type="button" autofocus>Skip intro</button>
-          <button class="sr-control" id="intro-sound" type="button" aria-pressed="false">Mute</button>
+          <button class="sr-control" id="intro-skip" type="button" aria-label="Skip intro" autofocus>Skip the theatrics</button>
+          <button class="sr-control" id="intro-sound" type="button" title="Silence me. Bold choice." aria-pressed="false">Mute</button>
         </header>
-        <div class="sr-stage" id="intro-scene" aria-hidden="true"></div>
+        <div class="sr-stage" id="intro-scene"></div>
         <p id="intro-summary" class="sr-visually-hidden">I’m Sumairah Rahman. I think, build, create, and care. I also bake, crochet, paint, read, and keep far too many tabs open. Curiosity and care tie it all together.</p>
         <footer class="sr-bottom" id="intro-controls">
           <button class="sr-control" id="intro-pause" type="button">Pause</button>
-          <progress class="sr-progress" id="intro-progress" max="27" value="0" aria-label="Intro progress"></progress>
+          <progress class="sr-progress" id="intro-progress" max="42" value="0" aria-label="Intro progress"></progress>
           <span id="sr-counter" aria-hidden="true"></span>
         </footer>
       </div>
@@ -693,6 +694,7 @@ a {
               <span class="menu-app">Sumairah Rahman’s Portfolio</span>
               <button type="button" data-open="contact">Contact</button>
               <a href="academic/#cv">Academic CV</a>
+              <button type="button" id="replay-intro" aria-haspopup="dialog" title="Apparently, once wasn’t enough.">Replay intro</button>
             </div>
             <div class="menubar-right">
               <span class="status-glyph" aria-hidden="true">◐</span>
@@ -706,9 +708,11 @@ a {
           <main class="desktop-main">
             <div class="desktop-intro">
               <h1>Sumairah Rahman</h1>
+              <p class="desktop-tagline">A work in progress. <em>With documentation.</em></p>
               <p>Computer science, software, and the things I make for people.</p>
             </div>
-            <nav class="worlds" aria-label="Portfolio worlds">
+            <aside class="desktop-note">Everything is organized.<br><em>On this website, at least.</em></aside>
+            <nav class="worlds" id="desktop-worlds" aria-label="Portfolio worlds">
               <a href="academic/"><span class="folder thinker" aria-hidden="true"></span><strong>The Thinker</strong><span>Academic</span></a>
               <a href="professional/"><span class="folder builder" aria-hidden="true"></span><strong>The Builder</strong><span>Professional</span></a>
               <a href="about/"><span class="folder human" aria-hidden="true"></span><strong>The Human</strong><span>Personal</span></a>
@@ -725,6 +729,7 @@ a {
               <a class="dock-item" href="academic/#cv">
                 <span class="app app-doc" aria-hidden="true"></span><span class="dock-label">Academic CV</span>
               </a>
+              <a class="dock-item" href="https://github.com/Sumairah1113"><span class="app app-code" aria-hidden="true"></span><span class="dock-label">GitHub</span></a>
               <button class="dock-item" data-open="contact" type="button">
                 <span class="app app-mail" aria-hidden="true"></span><span class="dock-label">Contact</span>
               </button>
@@ -774,6 +779,8 @@ const content = {
       <div class="about-card">
         <h3>Say hi</h3>
         <p><a href="mailto:Sumairahrahman02@gmail.com">Sumairahrahman02@gmail.com</a></p>
+        <button type="button" data-copy-email hidden>Copy email</button>
+        <p role="status" class="copy-status"></p>
         <p><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></p>
       </div>`,
   },
@@ -813,6 +820,19 @@ function openWindow(id, origin) {
   node.querySelector(".window-title").textContent = spec.title;
   node.querySelector(".window-body").innerHTML = spec.html;
   windowsRoot.appendChild(node);
+  const copyEmail = node.querySelector("[data-copy-email]");
+  if (copyEmail && navigator.clipboard) {
+    copyEmail.hidden = false;
+    copyEmail.addEventListener("click", async () => {
+      const status = node.querySelector(".copy-status");
+      try {
+        await navigator.clipboard.writeText("Sumairahrahman02@gmail.com");
+        status.textContent = "Copied. Look at us being efficient.";
+      } catch {
+        status.textContent = "Couldn’t copy. Select the email address above.";
+      }
+    });
+  }
   openIds.set(id, node);
   focusWindow(node);
   bindWindow(node, origin);
