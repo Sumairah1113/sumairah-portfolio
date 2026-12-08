@@ -168,7 +168,6 @@
   letter-spacing: .13em;
   margin-bottom: .75rem;
 }
-.sr-black-lead { position: fixed; inset: 0; z-index: 5; pointer-events: none; background: #070b13; animation: sr-black-lead .32s step-end both; }
 .sr-impact { animation: sr-impact .66s cubic-bezier(.18,.86,.32,1) var(--d, 0s) both; }
 .sr-visitor .sr-cursor { animation: sr-blink .65s steps(1) infinite; }
 .sr-doodle {
@@ -247,7 +246,6 @@
   max-width: 38rem;
   font-size: clamp(1.1rem, 3vw, 1.65rem);
 }
-@keyframes sr-black-lead { to { visibility: hidden; } }
 @keyframes sr-collapse { to { opacity: .38; transform: scale(.83); } }
 
 @media (max-height: 450px) {
@@ -441,3 +439,15 @@
   77% { opacity: 1; transform: scale(1.006,.993); }
   100% { opacity: 1; transform: none; }
 }
+
+.sr-prelude-playing, .sr-prelude-bridge { transition: none; }
+.sr-prelude-playing .sr-stage { position: absolute; inset: 0; display: block; overflow: hidden; }
+.sr-prelude-playing .sr-top, .sr-prelude-playing .sr-bottom { opacity: 0; }
+.sr-prelude-playing .sr-top { grid-row: 1; }
+.sr-prelude-playing .sr-bottom { grid-row: 3; }
+.sr-prelude-playing .sr-brand { visibility: hidden; }
+.sr-prelude-playing:not(.sr-prelude-dark) :is(.sr-top,.sr-bottom) { opacity: .68; }
+.sr-prelude-playing:not(.sr-prelude-dark) :is(.sr-top,.sr-bottom):hover,
+.sr-prelude-playing.sr-prelude-controls :is(.sr-top,.sr-bottom) { opacity: 1; }
+.sr-scene.sr-prelude { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; padding: 0; }
+.sr-doodle-camera { display: block; width: 100%; height: 100%; overflow: visible; }

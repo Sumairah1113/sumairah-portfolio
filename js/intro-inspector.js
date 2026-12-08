@@ -41,6 +41,7 @@
     const index = scenes.findLastIndex(item => item.at <= position);
     const current = scenes[index];
     show(index);
+    if (index === 0) drawPrelude(position);
     scene.querySelectorAll('*').forEach(node => {
       node.getAnimations().forEach(animation => {
         animation.pause();

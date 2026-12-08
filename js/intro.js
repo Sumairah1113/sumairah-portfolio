@@ -10,7 +10,11 @@ const desktop = document.querySelector('#desktop');
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const AudioEngine = window.AudioContext || window.webkitAudioContext;
-const duration = Number(progress.max);
+const localIntro = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
+  && new URLSearchParams(location.search).get('intro');
+const preludeOnly = localIntro === 'prelude';
+const duration = preludeOnly ? preludeDuration : Number(progress.max);
+if (preludeOnly) progress.max = duration;
 const handoffAt = duration - .66;
 const replay = document.querySelector("#replay-intro");
 
@@ -28,6 +32,7 @@ let lastTime = null;
 let frame;
 let sceneIndex = -1;
 let paused = false;
+let activePrelude;
 
 function stopAudio() {
   if (!source) return;
@@ -68,27 +73,46 @@ function unlockAudio() {
   }
 }
 
+function drawPrelude(time) {
+  activePrelude?.draw(time);
+  player.classList.toggle('sr-prelude-dark', time < preludeTiming.gaze[0][0]);
+}
+
+function closePrelude() {
+  activePrelude?.close();
+  activePrelude = null;
+  player.classList.remove('sr-prelude-playing', 'sr-prelude-dark', 'sr-prelude-controls');
+}
+
 function show(index) {
+  player.classList.toggle('sr-prelude-bridge', index === 1 && sceneIndex === 0);
+  closePrelude();
   sceneIndex = index;
   const { theme: [b, c, a], name, html } = scenes[index];
   player.style.setProperty('--bg', colors[b]);
   player.style.setProperty('--fg', colors[c]);
   player.style.setProperty('--accent', colors[a]);
   scene.innerHTML = `<div class="sr-scene sr-${name}"${name === "worlds" ? "" : ' aria-hidden="true"'}>${html}</div>`;
-  counter.textContent = `${index + 1} / ${scenes.length}`;
+  if (name === 'prelude') {
+    player.classList.add('sr-prelude-playing', 'sr-prelude-dark');
+    if (dialog.open) activePrelude = createPrelude(scene);
+  }
+  const mainIndex = Math.max(0, index);
+  counter.textContent = preludeOnly ? 'Prelude' : `${mainIndex} / ${mainScenes.length}`;
 }
 
 function finish(moveFocus = true) {
   if (!dialog.open) return;
   cancelAnimationFrame(frame);
   stopAudio();
+  closePrelude();
   document.documentElement.classList.remove('intro-running');
   folderFlights.forEach(({ icon, animation }) => {
     animation.cancel();
     icon.remove();
   });
   folderFlights = [];
-  player.classList.remove('sr-handoff');
+  player.classList.remove('sr-handoff', 'sr-prelude-bridge');
   scene.hidden = false;
   progress.parentElement.hidden = false;
   mute.hidden = false;
@@ -141,7 +165,8 @@ function tick(now) {
       }
     }
   }
-  if (elapsed >= handoffAt && !player.classList.contains("sr-handoff")) handoff();
+  if (sceneIndex === 0) drawPrelude(elapsed);
+  if (!preludeOnly && elapsed >= handoffAt && !player.classList.contains("sr-handoff")) handoff();
   progress.value = elapsed;
   frame = requestAnimationFrame(tick);
 }
@@ -170,8 +195,8 @@ function startIntro(manual = false) {
   elapsed = 0;
   progress.value = 0;
   pause.textContent = 'Pause';
-  show(0);
   const still = reducedMotion.matches;
+  show(still ? 1 : 0);
   scene.hidden = false;
   if (still) scene.firstElementChild.innerHTML = `<div class="sr-greeting"><h2 class="sr-giant">Hi.</h2>${wavingHand()}</div>`;
   progress.parentElement.hidden = still;
@@ -180,6 +205,8 @@ function startIntro(manual = false) {
   document.documentElement.classList.toggle('intro-running', !still);
   dialog.showModal();
   if (still) return;
+  activePrelude = createPrelude(scene);
+  drawPrelude(0);
   if (AudioEngine) {
     unlockAudio();
     scorePromise ||= Promise.resolve().then(() => renderIntroScore(duration));
@@ -217,6 +244,7 @@ dialog.addEventListener('click', event => {
   if (event.isTrusted) unlockAudio();
 });
 dialog.addEventListener('keydown', event => {
+  if (event.key === 'Tab' && activePrelude) player.classList.add('sr-prelude-controls');
   if (event.key === 'Escape' || event.target.closest('#intro-skip, #intro-sound') && ['Enter', ' '].includes(event.key)) return;
   if (event.isTrusted) unlockAudio();
 });
@@ -225,8 +253,7 @@ document.addEventListener('visibilitychange', syncPlayback);
 reducedMotion.addEventListener('change', () => {
   if (reducedMotion.matches) finish();
 });
-const localInspector = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)
-  && new URLSearchParams(location.search).get('intro') === 'inspect';
+const localInspector = localIntro === 'inspect';
 if (localInspector) {
   const inspector = document.createElement('script');
   inspector.src = 'js/intro-inspector.js';

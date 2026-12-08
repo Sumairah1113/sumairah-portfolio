@@ -14,7 +14,7 @@ python3 -m http.server 5173 --bind 127.0.0.1
 
 | Route | Contents |
 | --- | --- |
-| `/` | Desktop, three world folders, dock, and 64-second cinematic intro |
+| `/` | Desktop, three world folders, dock, and 54.25-second cinematic intro (6.25-second prelude and 48-second typography sequence) |
 | `/academic/` | Research interests, featured project, education, notebook, and CV/contact access |
 | `/academic/research/mind-the-gap/` | Graduate transit equity project |
 | `/professional/` | Initial experience and software project summaries |
@@ -59,3 +59,5 @@ See [the creative brief](CREATIVE_BRIEF.md), [design system](DESIGN_SYSTEM.md),
 [voice guide](MICROCOPY.md).
 
 For local motion review, add `?intro=inspect` to the homepage URL. The inspector shows scene, time, cue markers, and optional typography and doodle guides.
+
+Open `http://127.0.0.1:5173/?intro=prelude` to preview only Unexpected Company with audio and replay. This entry point is available only on loopback.

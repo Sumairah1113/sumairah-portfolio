@@ -1,6 +1,6 @@
 // Original score and effects. Render locally so there is no audio download,
 // and use a single buffer so a late autoplay unlock can seek to the film time.
-function renderIntroScore(duration) {
+async function renderIntroScore(duration) {
   const OfflineEngine = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   const sampleRate = 22050;
   const track = new OfflineEngine(1, Math.ceil(duration * sampleRate), sampleRate);
@@ -16,7 +16,8 @@ function renderIntroScore(duration) {
   limiter.release.value = .10;
   mix.connect(limiter).connect(track.destination);
   const music = track.createGain();
-  music.gain.value = .82;
+  const backingLevel = .16;
+  music.gain.value = backingLevel;
   music.connect(mix);
 
   // Reusable original noise source for physical textures. A seeded sequence
@@ -43,7 +44,7 @@ function renderIntroScore(duration) {
     oscillator.stop(at + length);
   }
 
-  function texture(at, length, level, shape, start, end = start, attack = .003, grain = 0) {
+  function texture(at, length, level, shape, start, end = start, attack = .003, grain = 0, bus = mix) {
     const source = track.createBufferSource();
     const filter = track.createBiquadFilter();
     const envelope = track.createGain();
@@ -55,11 +56,26 @@ function renderIntroScore(duration) {
     envelope.gain.setValueAtTime(.0001, at);
     envelope.gain.linearRampToValueAtTime(level, at + attack);
     envelope.gain.exponentialRampToValueAtTime(.0001, at + length);
-    source.connect(filter).connect(envelope).connect(mix);
+    source.connect(filter).connect(envelope).connect(bus);
     source.start(at, (grain * .073) % 2, length);
   }
 
-  function renderEffect(at, { effect, gain }, variant) {
+  let gasp;
+  try {
+    const response = await fetch('assets/audio/female-gasp-nicklas3799.mp3');
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    gasp = await track.decodeAudioData(await response.arrayBuffer());
+  } catch (error) {
+    console.warn('The recorded prelude gasp could not be loaded.', error);
+  }
+  let gaspPeak = 0;
+  if (gasp) {
+    for (let i = 0; i < gasp.numberOfChannels; i++) {
+      for (const value of gasp.getChannelData(i)) gaspPeak = Math.max(gaspPeak, Math.abs(value));
+    }
+  }
+
+  function renderEffect(at, { effect, gain = 1, variant: choice }, variant) {
     const g = gain;
     const shade = 1 + ((variant % 7) - 3) * .045;
     const air = (dt, len, level, shape, start, end = start, attack = .003) =>
@@ -68,6 +84,34 @@ function renderIntroScore(duration) {
       tone(at + dt, start * shade, len, level * g, shape, end * shade, .004, mix);
 
     switch (effect) {
+      case 'search': {
+        const plucks = [
+          [329, 294, .14], [392, 440, .15], [311, 247, .10], [370, 494, .14],
+        ];
+        const [first, second, length] = plucks[choice];
+        hit(0, first, first, length, .149, 'triangle');
+        hit(.064, second, second, length, .097, 'triangle');
+        air(0, .04, .078, 'bandpass', 2400, 850);
+        break;
+      }
+      case 'blink':
+        air(0, .060, .11, 'bandpass', 2100, 790, .008);
+        break;
+      case 'gasp':
+        if (gaspPeak) {
+          const breath = track.createBufferSource();
+          const level = track.createGain();
+          breath.buffer = gasp;
+          level.gain.value = .76 / gaspPeak;
+          breath.connect(level).connect(mix);
+          breath.start(at);
+        }
+        break;
+      case 'zoom':
+        air(0, 1.10, .37, 'bandpass', 490, 4800, .78);
+        air(.31, .80, .16, 'highpass', 850, 2800, .49);
+        hit(.15, 92, 38, .88, .17);
+        break;
       case 'key':
         air(0, .028, .37, 'highpass', 2050, 1350);
         air(.014, .021, .19, 'bandpass', 820, 560);
@@ -77,8 +121,8 @@ function renderIntroScore(duration) {
         hit(.006, 145, 56, .18, .21, 'triangle');
         air(0, .085, .48, 'lowpass', 1850, 255);
         air(.038, .27, .28, 'bandpass', 420, 155);
-        music.gain.setTargetAtTime(.42, at, .012);
-        music.gain.setTargetAtTime(.82, at + .22, .09);
+        music.gain.setTargetAtTime(backingLevel * .44, at, .012);
+        music.gain.setTargetAtTime(backingLevel, at + .22, .09);
         break;
       case 'impact':
         hit(0, 109, 53, .19, .29);
@@ -130,19 +174,21 @@ function renderIntroScore(duration) {
     [41, 57, 60, 64, 69], [40, 56, 59, 62, 65],
   ];
 
-  for (let bar = 1; bar < Math.floor(duration / 2); bar++) {
-    const at = bar * 4 * beat;
+  const sceneAt = name => scenes.find(scene => scene.name === name).at;
+  for (let bar = 1; bar < Math.floor((duration - preludeDuration) / 2); bar++) {
+    const beatTime = bar * 4 * beat;
+    const at = preludeDuration + beatTime;
     const [bass, ...chord] = harmony[bar % harmony.length];
-    const soft = at >= 42 && at < 48;
-    const punchlineRest = [4, 16, 22, 52].includes(at);
-    if (at < 5 || punchlineRest) continue;
+    const soft = at >= sceneAt('human') && at < sceneAt('tabs');
+    const punchlineRest = [8, 16, 38].includes(beatTime);
+    if (at < sceneAt('introvert') || punchlineRest) continue;
     tone(at + .02, pitch(bass), .66, soft ? .068 : .112, 'triangle', pitch(bass), .024);
     if (!soft) {
-      const active = (at >= 16 && at < 28) || (at >= 34 && at < 42) || at >= 54;
+      const active = (at >= sceneAt('credentials') && at < sceneAt('human')) || at >= sceneAt('worlds');
       if (active) {
-        texture(at + .52, .09, .095, 'bandpass', 2400, 850, .004, bar);
-        texture(at + 1.52, .1, .10, 'bandpass', 2250, 940, .006, bar + 4);
-        texture(at + .79, .035, .055, 'highpass', 6400, 4300, .003, bar);
+        texture(at + .52, .09, .095, 'bandpass', 2400, 850, .004, bar, music);
+        texture(at + 1.52, .1, .10, 'bandpass', 2250, 940, .006, bar + 4, music);
+        texture(at + .79, .035, .055, 'highpass', 6400, 4300, .003, bar, music);
       }
       tone(at + 1.02, pitch(bass + 12), .35, .059);
       tone(at + .52, 138, .13, .038, 'sine', 44, .004);
@@ -159,7 +205,8 @@ function renderIntroScore(duration) {
   }
 
   for (const { at, cues } of scenes) {
-    cues.forEach((cue, i) => renderEffect(at + cue.time, cue, at + i));
+    if (at >= duration) break;
+    cues.forEach((cue, i) => renderEffect(at + cue.time, cue, (at === 0 ? 0 : at - preludeDuration) + i));
   }
 
   return track.startRendering();
