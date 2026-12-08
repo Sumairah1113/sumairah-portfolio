@@ -132,7 +132,15 @@ function tick(now) {
   }
   let index = sceneIndex;
   while (scenes[index + 1]?.at <= elapsed) index++;
-  if (index !== sceneIndex) show(index);
+  if (index !== sceneIndex) {
+    show(index);
+    const lateness = (elapsed - scenes[index].at) * 1000;
+    if (lateness > 0 && typeof scene.getAnimations === 'function') {
+      for (const animation of scene.getAnimations({ subtree: true })) {
+        animation.currentTime = lateness;
+      }
+    }
+  }
   if (elapsed >= handoffAt && !player.classList.contains("sr-handoff")) handoff();
   progress.value = elapsed;
   frame = requestAnimationFrame(tick);
@@ -164,7 +172,8 @@ function startIntro(manual = false) {
   pause.textContent = 'Pause';
   show(0);
   const still = reducedMotion.matches;
-  scene.hidden = still;
+  scene.hidden = false;
+  if (still) scene.firstElementChild.innerHTML = `<div class="sr-greeting"><h2 class="sr-giant">Hi.</h2>${wavingHand()}</div>`;
   progress.parentElement.hidden = still;
   mute.hidden = still || !AudioEngine;
   player.classList.toggle('sr-still', still);

@@ -50,7 +50,7 @@
     progress.value = position;
     scrubber.value = position;
     select.value = index;
-    const beats = current.cues.map(([offset]) => (current.at + offset).toFixed(2)).join(' · ');
+    const beats = current.cues.map(({ time }) => (current.at + time).toFixed(2)).join(' · ');
     output.textContent = `${position.toFixed(2)} s · Cues: ${beats}`;
   }
 
