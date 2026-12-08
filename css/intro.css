@@ -25,7 +25,6 @@
 .sr-side-note{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:clamp(22px,3.3vw,45px)!important}
 .sr-doodles{display:flex;justify-content:center;gap:clamp(14px,3vw,42px);margin:28px auto 0}
 .sr-doodles svg{width:clamp(34px,6vw,76px);height:auto;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.sr-progress{flex:1;height:2px;background:color-mix(in srgb,currentColor 25%,transparent)}
 .sr-bottom .sr-control{min-width:40px;padding:8px}
 .sr-intro.sr-paused *{animation-play-state:paused!important}
 .sr-intro.sr-paused{animation-play-state:paused;transition:none}
@@ -52,13 +51,7 @@
 }
 .sr-top #intro-skip { margin-left: auto; }
 .sr-top #intro-sound { margin-left: 0; }
-#intro-sound[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
-.sr-progress { appearance: none; border: 0; color: currentColor; min-width: 3rem; }
-.sr-progress::-webkit-progress-bar { background: transparent; }
-.sr-progress::-webkit-progress-value { background: currentColor; }
-.sr-progress::-moz-progress-bar { background: currentColor; }
 
-#sr-counter { font: .8rem/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
 
 /* Full-bleed film over the live desktop. The final frame reveals that
    desktop through the same field of color used in the closing scene. */
@@ -74,7 +67,7 @@
 .sr-control { font-size: .8rem; border-color: transparent; padding-inline: .65rem; }
 .sr-control:hover, .sr-control:focus-visible { border-color: currentColor; }
 .sr-brand { line-height: 1; }
-#intro-sound[aria-pressed="true"] { background: transparent; color: inherit; text-decoration: line-through; }
+#intro-sound[data-needs-gesture="true"] { border-color: currentColor; padding-inline: .85rem; }
 .sr-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sr-reveal { padding-block: .12em .18em; margin-block: -.1em -.14em; }
 .sr-slide {
@@ -334,7 +327,9 @@
 .sr-final-folders { justify-content: center; gap: clamp(.7rem, 4vw, 2rem); margin-top: .7rem; }
 .sr-intro .sr-control { color: var(--fg); font-size: .8rem; padding-inline: .62rem; }
 .sr-brand { font-size: clamp(1.15rem, 2.25vw, 1.55rem); }
-.sr-bottom { opacity: .8; }
+.sr-bottom { display: grid; grid-template-columns: 1fr auto 1fr; opacity: .8; }
+.sr-bottom .sr-control { justify-self: start; }
+.sr-sound-hint { font-size: .8rem; text-align: center; }
 .sr-bottom:focus-within, .sr-bottom:hover { opacity: 1; }
 
 @media (max-width: 560px) {

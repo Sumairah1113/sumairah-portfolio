@@ -2,7 +2,7 @@ const dialog = document.querySelector('#portfolio-intro');
 const player = dialog.querySelector('.sr-intro');
 const scene = document.querySelector('#intro-scene');
 const progress = document.querySelector('#intro-progress');
-const counter = document.querySelector('#sr-counter');
+const soundHint = document.querySelector('#intro-sound-hint');
 const pause = document.querySelector('#intro-pause');
 const skip = document.querySelector('#intro-skip');
 const mute = document.querySelector('#intro-sound');
@@ -27,6 +27,7 @@ let sourceOffset = 0;
 let sourceClock = 0;
 let folderFlights = [];
 let muted = false;
+let restartWithSound = false;
 let elapsed = 0;
 let lastTime = null;
 let frame;
@@ -41,12 +42,30 @@ function stopAudio() {
   source = null;
 }
 
+function updateSoundButton() {
+  const needsGesture = !muted && audio?.state !== 'running';
+  mute.textContent = muted ? 'Unmute' : needsGesture ? 'Replay with sound' : 'Mute';
+  mute.dataset.needsGesture = String(needsGesture);
+  soundHint.hidden = !needsGesture || mute.hidden;
+  mute.title = needsGesture ? 'Restart the intro with sound' : '';
+}
+
 function synchronizeAudio() {
-  if (!dialog.open || paused || document.hidden || reducedMotion.matches) {
+  updateSoundButton();
+  if (!dialog.open || paused || document.hidden || reducedMotion.matches || audio?.state !== 'running') {
     stopAudio();
     return;
   }
-  if (source || !soundtrack || audio?.state !== 'running' || elapsed >= duration) return;
+  if (source || !soundtrack || elapsed >= duration) return;
+
+  if (restartWithSound) {
+    restartWithSound = false;
+    elapsed = 0;
+    lastTime = null;
+    progress.value = 0;
+    show(0);
+    drawPrelude(0);
+  }
 
   source = audio.createBufferSource();
   source.buffer = soundtrack;
@@ -62,7 +81,7 @@ function unlockAudio() {
     if (!audio) {
       audio = new AudioEngine();
       output = audio.createGain();
-      output.gain.value = 1;
+      output.gain.value = muted ? 0 : 1;
       output.connect(audio.destination);
       audio.addEventListener('statechange', synchronizeAudio);
     }
@@ -71,6 +90,7 @@ function unlockAudio() {
   } catch {
     mute.hidden = true;
   }
+  updateSoundButton();
 }
 
 function drawPrelude(time) {
@@ -97,13 +117,12 @@ function show(index) {
     player.classList.add('sr-prelude-playing', 'sr-prelude-dark');
     if (dialog.open) activePrelude = createPrelude(scene);
   }
-  const mainIndex = Math.max(0, index);
-  counter.textContent = preludeOnly ? 'Prelude' : `${mainIndex} / ${mainScenes.length}`;
 }
 
 function finish(moveFocus = true) {
   if (!dialog.open) return;
   cancelAnimationFrame(frame);
+  restartWithSound = false;
   stopAudio();
   closePrelude();
   document.documentElement.classList.remove('intro-running');
@@ -116,6 +135,7 @@ function finish(moveFocus = true) {
   scene.hidden = false;
   progress.parentElement.hidden = false;
   mute.hidden = false;
+  soundHint.hidden = true;
   dialog.close();
   if (moveFocus) desktop.querySelector('.worlds a').focus({ preventScroll: true });
 }
@@ -192,6 +212,7 @@ function shouldAutoplay() {
 function startIntro(manual = false) {
   if (dialog.open || (!manual && !shouldAutoplay()) || typeof dialog.showModal !== 'function') return;
   paused = false;
+  restartWithSound = false;
   elapsed = 0;
   progress.value = 0;
   pause.textContent = 'Pause';
@@ -215,6 +236,7 @@ function startIntro(manual = false) {
       synchronizeAudio();
     }).catch(() => {
       mute.hidden = true;
+      soundHint.hidden = true;
     });
   }
   syncPlayback();
@@ -227,22 +249,32 @@ pause.addEventListener('click', () => {
   syncPlayback();
 });
 mute.addEventListener('click', () => {
+  if (!muted && audio?.state !== 'running') {
+    restartWithSound = true;
+    paused = false;
+    pause.textContent = 'Pause';
+    // Resume directly inside the trusted tap, before any async score work.
+    unlockAudio();
+    syncPlayback();
+    return;
+  }
+
   muted = !muted;
-  mute.setAttribute('aria-pressed', String(muted));
-  mute.title = muted ? 'Changed your mind? Excellent.' : 'Silence me. Bold choice.';
   if (output) output.gain.setTargetAtTime(muted ? 0 : 1, audio.currentTime, .012);
   if (!muted) unlockAudio();
+  updateSoundButton();
 });
 skip.addEventListener('click', () => finish());
 dialog.addEventListener('cancel', event => {
   event.preventDefault();
   finish();
 });
-dialog.addEventListener('click', event => {
-  // Operating skip or mute should never initiate audible playback.
-  if (event.target.closest('#intro-skip, #intro-sound')) return;
+function unlockFromGesture(event) {
+  if (event.target.closest('#intro-skip, #intro-sound, a[href]')) return;
   if (event.isTrusted) unlockAudio();
-});
+}
+dialog.addEventListener('touchend', unlockFromGesture, { passive: true });
+dialog.addEventListener('click', unlockFromGesture);
 dialog.addEventListener('keydown', event => {
   if (event.key === 'Tab' && activePrelude) player.classList.add('sr-prelude-controls');
   if (event.key === 'Escape' || event.target.closest('#intro-skip, #intro-sound') && ['Enter', ' '].includes(event.key)) return;

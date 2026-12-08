@@ -646,13 +646,13 @@ a {
 
     </style>
     <link rel="stylesheet" href="css/desktop-worlds.css">
-    <link rel="stylesheet" href="css/intro.css?v=d889ecabd4">
+    <link rel="stylesheet" href="css/intro.css?v=b4942b640a">
     <link rel="preload" href="js/intro-score.js?v=8145b14107" as="script">
     <link rel="preload" href="assets/audio/female-gasp-nicklas3799.mp3" as="fetch" crossorigin>
     <script defer src="js/intro-prelude.js?v=e64c1ab40b"></script>
     <script defer src="js/intro-storyboard.js?v=c70826b0f5"></script>
     <script defer src="js/intro-score.js?v=8145b14107"></script>
-    <script defer src="js/intro.js?v=c1c9be0177"></script>
+    <script defer src="js/intro.js?v=a8b2101077"></script>
     <link rel="icon" href="assets/academic/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://sumairahrahman.com/">
     <meta property="og:url" content="https://sumairahrahman.com/">
@@ -669,14 +669,14 @@ a {
         <header class="sr-top">
           <span class="sr-brand" aria-hidden="true">sr<span>.</span></span>
           <button class="sr-control" id="intro-skip" type="button" aria-label="Skip intro" autofocus>Skip the theatrics</button>
-          <button class="sr-control" id="intro-sound" type="button" title="Silence me. Bold choice." aria-pressed="false">Mute</button>
+          <button class="sr-control" id="intro-sound" type="button" data-needs-gesture="true" title="Restart the intro with sound">Replay with sound</button>
         </header>
         <div class="sr-stage" id="intro-scene"></div>
         <p id="intro-summary" class="sr-visually-hidden">I’m Sumairah Rahman. I think, build, create, and care. I also bake, crochet, paint, read, and keep far too many tabs open. Curiosity and care tie it all together.</p>
         <footer class="sr-bottom" id="intro-controls">
           <button class="sr-control" id="intro-pause" type="button">Pause</button>
-          <progress class="sr-progress" id="intro-progress" max="54.25" value="0" aria-label="Intro progress"></progress>
-          <span id="sr-counter" aria-hidden="true"></span>
+          <progress id="intro-progress" max="54.25" value="0" hidden></progress>
+          <span id="intro-sound-hint" class="sr-sound-hint" hidden>Tap the screen for sound</span>
         </footer>
       </div>
     </dialog>
