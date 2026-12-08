@@ -1,31 +1,91 @@
 @import url("./eyes.css");
 
 /* Desktop only. The matching icons inside the film keep their existing CSS. */
-.desktop-main .worlds { position: relative; }
-.desktop-main [data-world-folder] { min-width: 6.25rem; }
-.desktop-main [data-world-folder] .folder {
-  perspective: 9rem;
-  isolation: isolate;
-  margin-block-start: 1.15rem;
-  box-shadow: 0 5px 12px #101d3855;
+.desktop-main .worlds {
+  position: relative;
+  flex-wrap: nowrap;
+  gap: clamp(.18rem, 2.7vw, 2.5rem);
 }
-.desktop-main [data-world-folder] .folder::before { z-index: -1; }
+.desktop-main [data-world-folder] {
+  min-width: 0;
+  padding: .3rem clamp(.15rem, .9vw, .65rem);
+  font-size: clamp(.875rem, 1.3vw, 1.0625rem);
+  text-shadow: 0 1px 3px #060b18a6;
+}
+.desktop-main [data-world-folder] > strong { font-weight: 600; }
+.desktop-main [data-world-folder] .folder {
+  position: relative;
+  display: block;
+  width: clamp(7.25rem, 12.4vw, 10.6rem);
+  aspect-ratio: 1.32;
+  margin: .75rem 0 .5rem;
+  border-radius: .52rem;
+  background: linear-gradient(160deg, var(--folder-main), var(--folder-rear) 80%);
+  perspective: 14rem;
+  isolation: isolate;
+  box-shadow: inset 0 1px #ffffff50, 0 6px 15px #080e1a72;
+}
+.desktop-main [data-world-folder] .folder::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -.32rem;
+  left: 0;
+  width: 46%;
+  height: .9rem;
+  border-radius: .44rem .78rem 0 0;
+  background: var(--folder-rear);
+  box-shadow: inset 0 1px #ffffff55;
+}
+.desktop-main .thinker {
+  --folder-light: #8fb9ec;
+  --folder-main: #356ba8;
+  --folder-rear: #284e7b;
+  --folder-ink: #284e7b;
+}
+.desktop-main .builder {
+  --folder-light: #609c80;
+  --folder-main: #28664c;
+  --folder-rear: #193f35;
+  --folder-ink: #193f35;
+}
+.desktop-main .human {
+  --folder-light: #f8d980;
+  --folder-main: #d5a840;
+  --folder-rear: #a87b28;
+  --folder-ink: #a87b28;
+}
+@media (max-width: 680px) {
+  .desktop-main [data-world-folder] .folder { width: clamp(6.25rem, 27vw, 7.8rem); }
+}
+@media (max-width: 375px) and (min-height: 515px) {
+  .desktop-main .worlds { flex-direction: column; gap: .1rem; }
+  .desktop-main [data-world-folder] .folder { margin-block: .4rem .35rem; }
+}
+@media (max-height: 480px) {
+  .desktop-main [data-world-folder] .folder { width: clamp(6rem, 22vw, 7rem); }
+}
+
 .folder-front {
   position: absolute;
   inset: 19% 0 0;
-  background: linear-gradient(165deg, #ffffff36, #101d380e), var(--folder-color);
+  display: grid;
+  place-items: center;
+  color: var(--folder-ink);
+  background: linear-gradient(158deg, var(--folder-light), var(--folder-main) 95%);
   border-radius: .32rem .35rem .4rem .4rem;
-  border-block-start: 1px solid #ffffff85;
-  box-shadow: inset 0 -3px #101d382c;
+  border-block-start: 1px solid #ffffff36;
+  box-shadow: inset 0 -2px #101d382a;
   transform-origin: center bottom;
   transition: transform 350ms cubic-bezier(.24,.82,.34,1.16), box-shadow 350ms ease;
 }
+.folder-front svg { width: 31%; }
 .folder-paper {
   position: absolute;
-  bottom: 11%;
+  bottom: 9%;
   left: 20%;
   width: 60%;
-  height: 87%;
+  height: 76%;
   border-radius: .21rem;
   background: #faf6ed;
   color: #101d38;
@@ -44,35 +104,78 @@
 .folder-paper > span::after {
   content: "";
   display: block;
-  height: 1.1em;
+  height: .85em;
   margin-top: .55em;
-  background: repeating-linear-gradient(#304e8050 0 1px, transparent 1px .45em);
+  background: repeating-linear-gradient(#304e8035 0 1px, transparent 1px .45em);
 }
-.folder-paper:nth-child(1) { --paper-x: -11%; --paper-angle: -7deg; }
-.folder-paper:nth-child(2) { --paper-y: -5%; }
-.folder-paper:nth-child(3) { --paper-x: 12%; --paper-angle: 7deg; }
+.folder-paper:nth-child(1) { --paper-x: -8%; --paper-angle: -3deg; }
+.folder-paper:nth-child(2) { --paper-y: -2%; }
+.folder-paper:nth-child(3) { --paper-x: 8%; --paper-angle: 3deg; }
 
+.desktop-main .folder-paper > span { opacity: 0; transition: opacity 220ms ease; }
+.desktop-main [data-world-folder]:is(.folder-keyboard, .folder-opening) .folder-paper > span { opacity: 1; }
 @media (hover: hover) {
+  .desktop-main [data-world-folder]:hover .folder-paper > span { opacity: 1; }
   .desktop-main [data-world-folder]:hover .folder-paper:nth-child(1) { --paper-x: -28%; --paper-y: -28%; --paper-angle: -13deg; }
   .desktop-main [data-world-folder]:hover .folder-paper:nth-child(2) { --paper-y: -43%; }
   .desktop-main [data-world-folder]:hover .folder-paper:nth-child(3) { --paper-x: 27%; --paper-y: -26%; --paper-angle: 12deg; }
   .desktop-main [data-world-folder]:hover .folder-front { transform: rotateX(-22deg) scaleY(.85); }
 }
-.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(1) { --paper-x: -28%; --paper-y: -28%; --paper-angle: -13deg; }
-.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(2) { --paper-y: -43%; }
-.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-paper:nth-child(3) { --paper-x: 27%; --paper-y: -26%; --paper-angle: 12deg; }
-.desktop-main [data-world-folder]:is(:focus-visible, .folder-opening) .folder-front { transform: rotateX(-24deg) scaleY(.79); }
+.desktop-main [data-world-folder]:is(.folder-keyboard, .folder-opening) .folder-paper:nth-child(1) { --paper-x: -28%; --paper-y: -28%; --paper-angle: -13deg; }
+.desktop-main [data-world-folder]:is(.folder-keyboard, .folder-opening) .folder-paper:nth-child(2) { --paper-y: -43%; }
+.desktop-main [data-world-folder]:is(.folder-keyboard, .folder-opening) .folder-paper:nth-child(3) { --paper-x: 27%; --paper-y: -26%; --paper-angle: 12deg; }
+.desktop-main [data-world-folder]:is(.folder-keyboard, .folder-opening) .folder-front { transform: rotateX(-24deg) scaleY(.79); }
 
-.desktop-eyes {
+.folder-mascots {
   position: absolute;
-  left: calc(50% - 1.15rem);
-  bottom: -.97rem;
-  width: 2.3rem;
-  opacity: 0;
+  z-index: 1;
+  inset: 32px 0 0;
+  overflow: hidden;
+  pointer-events: none;
 }
-.worlds:has([data-world-folder]:is(:hover,:focus-visible,.folder-opening)) .desktop-eyes { animation: world-peek 1.55s ease both; }
-.worlds:has([data-world-folder]:nth-child(1):is(:hover,:focus-visible)) .desktop-eyes { --eye-look: -24px; }
-.worlds:has([data-world-folder]:nth-child(3):is(:hover,:focus-visible)) .desktop-eyes { --eye-look: 24px; }
+.folder-mascot {
+  position: absolute;
+  width: clamp(8.75rem, 13vw, 11.875rem);
+  line-height: 0;
+  visibility: hidden;
+  transition: visibility 0s 200ms;
+}
+.folder-mascot.is-peeking {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.folder-mascot svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  color: #f8e6a0;
+  filter: drop-shadow(0 1px 3px #060b18) drop-shadow(0 0 2px #060b18);
+}
+.folder-mascot-motion {
+  transform: translate(var(--off-x, 0), var(--off-y, 0));
+  transition: transform 200ms cubic-bezier(.45, 0, .8, .65);
+}
+.folder-mascot.is-peeking .folder-mascot-motion {
+  transform: translate(0, 0);
+  transition: transform 350ms cubic-bezier(.19, .84, .34, 1.14);
+}
+.folder-mascot[data-edge="left"] {
+  top: 47%; left: .55rem; --off-x: -125%;
+}
+.folder-mascot[data-edge="top"] {
+  top: .4rem; left: 50%; translate: -50% 0; --off-y: -140%;
+}
+.folder-mascot[data-edge="right"] {
+  top: 45%; right: .55rem; --off-x: 125%;
+}
+.folder-mascot[data-edge="bottom"] {
+  right: 15%; bottom: .65rem; --off-y: 140%;
+}
+@media (max-width: 680px) {
+  .folder-mascot { width: clamp(6.25rem, 25vw, 8.125rem); }
+  .folder-mascot:is([data-edge="left"], [data-edge="right"]) { top: 23%; }
+  .folder-mascot[data-edge="bottom"] { right: .45rem; bottom: 3.7rem; --off-y: 230%; }
+}
 
 .folder-flight {
   position: fixed;
@@ -90,7 +193,7 @@
 }
 .folder-flight .folder-paper > span { transform-origin: left top; }
 @media (prefers-reduced-motion: reduce) {
-  .folder-front, .folder-paper { transition: none; }
-  .worlds:has([data-world-folder]:is(:hover,:focus-visible)) .desktop-eyes { opacity: 1; }
+  .folder-front, .folder-paper, .desktop-main .folder-paper > span { transition: none; }
+  .folder-mascot, .folder-mascot-motion, .folder-mascot.is-peeking .folder-mascot-motion { transition: none; }
 }
 .desktop-main .folder-released .folder-paper { visibility: hidden; }

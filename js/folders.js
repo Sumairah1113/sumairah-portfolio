@@ -8,6 +8,111 @@
   let active;
   let navigationAudio;
 
+  const mascotLayer = document.querySelector('.folder-mascots');
+  const mascots = new Map(Object.entries({ left: -10, top: 180, right: 10, bottom: -8 })
+    .map(([edge, degrees]) => {
+      const element = document.createElement('div');
+      element.className = 'folder-mascot';
+      element.dataset.edge = edge;
+      element.innerHTML = `<div class="folder-mascot-motion"><svg viewBox="187 113 432 205" focusable="false">
+        <g transform="rotate(${degrees} 403 215.5)">
+          <g class="folder-mascot-outlines"></g>
+          <g class="folder-mascot-pupils"></g>
+        </g>
+      </svg></div>`;
+      mascotLayer.append(element);
+      return [edge, { element, degrees, pupils: element.querySelector('.folder-mascot-pupils') }];
+    }));
+
+  // Import the original geometry directly so symbol viewports cannot offset it.
+  fetch('assets/doodles/suspicious-eyes.svg')
+    .then(response => {
+      if (!response.ok) throw new Error(`Mascot artwork returned HTTP ${response.status}`);
+      return response.text();
+    })
+    .then(source => {
+      const artwork = new DOMParser().parseFromString(source, 'image/svg+xml');
+      const outlines = artwork.querySelector('symbol#outlines');
+      const eyes = artwork.querySelector('symbol#pupils');
+      if (!outlines || !eyes) throw new Error('Mascot artwork is incomplete');
+      for (const { element, pupils } of mascots.values()) {
+        element.querySelector('.folder-mascot-outlines').append(...[...outlines.children].map(node => document.importNode(node, true)));
+        pupils.append(...[...eyes.children].map(node => document.importNode(node, true)));
+      }
+    })
+    .catch(error => console.warn('The desktop mascot could not be loaded.', error));
+
+  const links = [...worlds.querySelectorAll('[data-world-folder]')];
+  let pointerFolder;
+  let focusedFolder;
+  let peeking;
+  let humanEdge = 'right';
+
+  function aimMascot() {
+    if (!peeking) return;
+    const { element, degrees, pupils } = mascots.get(peeking.edge);
+    const eyes = element.getBoundingClientRect();
+    const target = peeking.link.querySelector('.folder').getBoundingClientRect();
+    const dx = target.left + target.width / 2 - eyes.left - eyes.width / 2;
+    const dy = target.top + target.height / 2 - eyes.top - eyes.height / 2;
+    const angle = Math.atan2(dy, dx) - degrees * Math.PI / 180;
+    // SVG user units keep the gaze consistent as the mascot scales.
+    pupils.setAttribute('transform', `translate(${30 * Math.cos(angle)} ${22 * Math.sin(angle)})`);
+  }
+
+  function updateMascot() {
+    const link = active ? null : pointerFolder || focusedFolder;
+    for (const folder of links) folder.classList.toggle('folder-keyboard', folder === focusedFolder && folder === link);
+    if (peeking?.link === link) return;
+    if (peeking) {
+      mascots.get(peeking.edge).element.classList.remove('is-peeking');
+      if (peeking.link === links[2]) humanEdge = peeking.edge === 'right' ? 'bottom' : 'right';
+      peeking = undefined;
+    }
+    if (!link) return;
+    const edge = link === links[0] ? 'left' : link === links[1] ? 'top' : humanEdge;
+    peeking = { link, edge };
+    aimMascot();
+    mascots.get(edge).element.classList.add('is-peeking');
+  }
+
+  for (const link of links) {
+    link.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'touch') return;
+      focusedFolder = undefined;
+      pointerFolder = link;
+      updateMascot();
+    });
+    function pointerLeft() {
+      if (pointerFolder === link) pointerFolder = undefined;
+      updateMascot();
+    }
+    link.addEventListener('pointerleave', pointerLeft);
+    link.addEventListener('pointercancel', pointerLeft);
+    link.addEventListener('focus', () => {
+      if (link.matches(':focus-visible')) focusedFolder = link;
+      updateMascot();
+    });
+    link.addEventListener('blur', () => {
+      if (focusedFolder === link) focusedFolder = undefined;
+      updateMascot();
+    });
+  }
+  // The film hands focus to the first folder. Resume pointer behavior as soon
+  // as someone moves the pointer, and keyboard behavior on keyboard input.
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || !focusedFolder) return;
+    focusedFolder = undefined;
+    updateMascot();
+  }, { passive: true });
+  worlds.addEventListener('keydown', event => {
+    if (!links.includes(event.target) || !event.target.matches(':focus-visible')) return;
+    focusedFolder = event.target;
+    pointerFolder = undefined;
+    updateMascot();
+  });
+  window.addEventListener('resize', aimMascot);
+
   function store(key, value) {
     try { sessionStorage.setItem(key, value); } catch { /* Links work without storage. */ }
   }
@@ -93,6 +198,7 @@
     }
     const job = { link };
     active = job;
+    updateMascot();
     link.classList.add('folder-opening');
     const rect = folder.getBoundingClientRect();
     playPaper(rect.left + rect.width / 2);
@@ -124,6 +230,7 @@
         Object.assign(copy.style, {
           left: origin.left + 'px', top: origin.top + 'px',
           width: origin.width + 'px', height: origin.height + 'px',
+          fontSize: getComputedStyle(paper).fontSize,
         });
         layer.append(copy);
         const lead = i === 1;
@@ -162,6 +269,10 @@
     if (!active) open(link);
   });
 
-  window.addEventListener('pagehide', reset);
+  window.addEventListener('pagehide', () => {
+    pointerFolder = focusedFolder = undefined;
+    updateMascot();
+    reset();
+  });
   window.addEventListener('pageshow', reset);
 })();
