@@ -123,6 +123,22 @@
     pointer-events: none;
   }
 }
+/* Keep the navigation readable while preserving the selected memory. */
+@media (any-hover: hover) {
+  .desktop-main .worlds { pointer-events: auto; }
+}
+.desktop:has(.worlds[data-pointer-inside], .folder-keyboard, .folder-opening) .memory-tile {
+  transform: none;
+  box-shadow: none;
+}
+.desktop:has(.worlds[data-pointer-inside], .folder-keyboard, .folder-opening) .memory-image {
+  filter: grayscale(1) brightness(.72);
+}
+.desktop:has(.worlds[data-pointer-inside], .folder-keyboard, .folder-opening) :is(.memory-caption, .memory-eyes) {
+  animation: none;
+  opacity: 0;
+}
+.desktop:has(.worlds[data-pointer-inside], .folder-keyboard, .folder-opening) .memory-mobile-caption { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .memory-tile, .memory-image, .memory-caption { transition: none; }
   .memory-wallpaper .memory-tile { transform: none !important; }

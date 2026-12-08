@@ -3,6 +3,7 @@ import { wallpaperLayout } from './wallpaper-memories.js';
 const wallpaper = document.querySelector('#memory-wallpaper');
 const mobileCaption = document.querySelector('#mobile-memory-caption');
 const menu = document.querySelector('.desktop-links');
+const folderNavigation = document.querySelector('#desktop-worlds');
 let active;
 
 function clearMemory() {
@@ -63,8 +64,16 @@ wallpaper.addEventListener('click', event => {
   }
 });
 
+folderNavigation.addEventListener('pointerenter', event => {
+  if (event.pointerType !== 'touch') folderNavigation.setAttribute('data-pointer-inside', '');
+});
+for (const eventName of ['pointerleave', 'pointercancel']) {
+  folderNavigation.addEventListener(eventName, () => folderNavigation.removeAttribute('data-pointer-inside'));
+}
+window.addEventListener('pagehide', () => folderNavigation.removeAttribute('data-pointer-inside'));
+
 document.addEventListener('click', event => {
-  if (!event.target.closest('.memory-tile')) clearMemory();
+  if (!event.target.closest('.memory-tile, #desktop-worlds')) clearMemory();
   if (!menu.contains(event.target)) menu.open = false;
 });
 

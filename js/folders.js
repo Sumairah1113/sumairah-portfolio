@@ -9,38 +9,15 @@
   let navigationAudio;
 
   const mascotLayer = document.querySelector('.folder-mascots');
+  const mascotArt = document.querySelector('#folder-mascot-art').content.firstElementChild;
   const mascots = new Map(Object.entries({ left: -10, top: 180, right: 10, bottom: -8 })
     .map(([edge, degrees]) => {
-      const element = document.createElement('div');
-      element.className = 'folder-mascot';
+      const element = mascotArt.cloneNode(true);
       element.dataset.edge = edge;
-      element.innerHTML = `<div class="folder-mascot-motion"><svg viewBox="187 113 432 205" focusable="false">
-        <g transform="rotate(${degrees} 403 215.5)">
-          <g class="folder-mascot-outlines"></g>
-          <g class="folder-mascot-pupils"></g>
-        </g>
-      </svg></div>`;
+      element.querySelector('.folder-mascot-rotation').setAttribute('transform', `rotate(${degrees} 403 215.5)`);
       mascotLayer.append(element);
       return [edge, { element, degrees, pupils: element.querySelector('.folder-mascot-pupils') }];
     }));
-
-  // Import the original geometry directly so symbol viewports cannot offset it.
-  fetch('assets/doodles/suspicious-eyes.svg')
-    .then(response => {
-      if (!response.ok) throw new Error(`Mascot artwork returned HTTP ${response.status}`);
-      return response.text();
-    })
-    .then(source => {
-      const artwork = new DOMParser().parseFromString(source, 'image/svg+xml');
-      const outlines = artwork.querySelector('symbol#outlines');
-      const eyes = artwork.querySelector('symbol#pupils');
-      if (!outlines || !eyes) throw new Error('Mascot artwork is incomplete');
-      for (const { element, pupils } of mascots.values()) {
-        element.querySelector('.folder-mascot-outlines').append(...[...outlines.children].map(node => document.importNode(node, true)));
-        pupils.append(...[...eyes.children].map(node => document.importNode(node, true)));
-      }
-    })
-    .catch(error => console.warn('The desktop mascot could not be loaded.', error));
 
   const links = [...worlds.querySelectorAll('[data-world-folder]')];
   let pointerFolder;
@@ -76,13 +53,20 @@
     mascots.get(edge).element.classList.add('is-peeking');
   }
 
+  function followPointer(event) {
+    if (event.pointerType === 'touch') return;
+    const link = event.target.closest('[data-world-folder]');
+    if (!link || (pointerFolder === link && !focusedFolder)) return;
+    focusedFolder = undefined;
+    pointerFolder = link;
+    updateMascot();
+  }
+
+  // Movement resumes pointer hover even if keyboard input took over while the
+  // pointer was already inside the folder and no new pointerenter will fire.
+  worlds.addEventListener('pointermove', followPointer, { passive: true });
   for (const link of links) {
-    link.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'touch') return;
-      focusedFolder = undefined;
-      pointerFolder = link;
-      updateMascot();
-    });
+    link.addEventListener('pointerenter', followPointer);
     function pointerLeft() {
       if (pointerFolder === link) pointerFolder = undefined;
       updateMascot();
