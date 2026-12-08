@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="night" x2=".8" y2="1"><stop stop-color="#322071"/><stop offset=".6" stop-color="#160e4c"/><stop offset="1" stop-color="#080f36"/></linearGradient>
+<linearGradient id="rose" x2="1" y2="1"><stop stop-color="#f4b8ad"/><stop offset=".35" stop-color="#d07aab"/><stop offset=".8" stop-color="#894cbb"/><stop offset="1" stop-color="#5e3b9c"/></linearGradient>
+<linearGradient id="violet" x1="0" y1="0" x2="1" y2=".85"><stop stop-color="#b69adf"/><stop offset=".4" stop-color="#8f72cf"/><stop offset="1" stop-color="#4a46a1"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2=".9" y2=".7"><stop stop-color="#858cdb"/><stop offset=".5" stop-color="#4d73ba"/><stop offset="1" stop-color="#273b83"/></linearGradient>
+<linearGradient id="tide" x2="1" y2="1"><stop stop-color="#9ecbd3"/><stop offset="1" stop-color="#477ba6"/></linearGradient>
+</defs>
+<path fill="url(#night)" d="M0 0H1600V1000H0Z"/>
+<path fill="url(#rose)" d="M0 0H950C780 126 590 161 601 353S899 732 759 1000H0Z"/>
+<path fill="url(#violet)" d="M700 0H1090C868 150 756 252 805 416S1144 708 1079 1000H757C897 727 605 544 601 353S537 174 700 0Z"/>
+<path fill="url(#blue)" d="M1600 272C1398 332 1268 475 1312 646S1227 836 1079 1000H1600Z"/>
+<path fill="url(#tide)" d="M1600 594C1485 636 1479 773 1372 837S1245 917 1210 1000H1600Z"/>
+<path fill="#171247" opacity=".24" d="M0 479C183 511 214 692 395 756S631 837 757 1000H0Z"/>
+</svg>

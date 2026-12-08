@@ -6,18 +6,17 @@
     <title>Sumairah Rahman</title>
     <meta
       name="description"
-      content="Sumairah Rahman’s portfolio — a Mac desktop of UX work, software, personal notes, and a resume."
+      content="Explore Sumairah Rahman’s academic research interests, software projects, and personal work."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=Kalam:wght@700&family=Noto+Nastaliq+Urdu:wght@500&family=Pacifico&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Pinyon+Script&display=swap"
       rel="stylesheet"
     />
     <style>
 :root {
   --ui: "Inter", "SF Pro Text", "Helvetica Neue", sans-serif;
-  --hello: "Pacifico", "Kalam", "Noto Nastaliq Urdu", cursive;
   --serif: "Fraunces", Georgia, serif;
   --ink: #1d1d1f;
   --muted: #6e6e73;
@@ -60,75 +59,7 @@ a {
   color: #0b57d0;
 }
 
-.boot {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  overflow: visible;
-  background: #e8b89a;
-  transition: opacity 0.45s ease;
-}
-
-.boot.is-done {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hello-word {
-  margin: 0;
-  max-width: 92vw;
-  font-size: clamp(4.2rem, 14vw, 9.4rem);
-  line-height: 1.2;
-  text-align: center;
-  font-weight: 400;
-  background-image: linear-gradient(
-    90deg,
-    #3ec6ef 0%,
-    #7ed957 22%,
-    #ffd23f 42%,
-    #ff7a32 62%,
-    #e23d88 80%,
-    #3b3adf 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 12px 18px rgba(90, 40, 20, 0.16));
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.hello-word.is-on {
-  opacity: 1;
-  transform: none;
-}
-
-.hello-word.is-rtl {
-  direction: rtl;
-}
-
-.skip-boot {
-  position: absolute;
-  right: 32px;
-  bottom: 32px;
-  min-height: 48px;
-  padding: 12px 22px;
-  border-radius: 999px;
-  border: 1px solid rgba(70, 30, 20, 0.22);
-  color: #4a2a1c;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  background: rgba(255, 255, 255, 0.42);
-}
-
-.skip-boot:hover,
-.skip-boot:focus-visible {
-  background: rgba(255, 255, 255, 0.7);
-}
-
+/* The opening word is an original centerline drawing, not a font wipe. */
 .stage {
   height: 100%;
   padding: 22px;
@@ -184,11 +115,7 @@ a {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 28px 28px;
-  background-color: #eef0f3;
+  background: #23164e url("assets/monterey-flow.svg") center / cover no-repeat;
 }
 
 .menubar {
@@ -272,6 +199,8 @@ a {
   justify-items: center;
   pointer-events: none;
   text-align: center;
+  color: #fff8f5;
+  text-shadow: 0 2px 16px rgba(24, 10, 54, 0.28);
 }
 
 .hero-kicker {
@@ -306,7 +235,8 @@ a {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #222;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(24, 10, 54, 0.7);
 }
 
 .desk-icon.is-selected span:last-child {
@@ -573,7 +503,8 @@ a {
 .open-me {
   margin: 0;
   font-size: 13px;
-  color: #444;
+  color: #fff;
+  text-shadow: 0 1px 5px rgba(24, 10, 54, 0.6);
 }
 
 .dock {
@@ -712,13 +643,40 @@ a {
     transform: none;
   }
 }
+
     </style>
+    <link rel="stylesheet" href="css/desktop-worlds.css">
+    <link rel="stylesheet" href="css/intro.css">
+    <link rel="preload" href="js/intro-score.js" as="script">
+    <script defer src="js/intro-score.js"></script>
+    <script defer src="js/intro.js"></script>
+    <link rel="icon" href="assets/academic/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://sumairahrahman.com/">
+    <meta property="og:url" content="https://sumairahrahman.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Sumairah Rahman | Portfolio">
+    <meta property="og:description" content="Explore the academic, professional, and personal worlds of Sumairah Rahman.">
+    <meta property="og:image" content="https://sumairahrahman.com/assets/academic/portfolio-social.png">
+    <meta property="og:image:alt" content="Sumairah Rahman. Curiosity, in progress. Research, software, and personal work.">
+    <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
-    <div id="boot" class="boot" aria-hidden="false">
-      <p id="hello-word" class="hello-word" aria-live="polite"></p>
-      <button id="skip-boot" class="skip-boot" type="button">Skip</button>
-    </div>
+    <dialog id="portfolio-intro" aria-label="More than one thing" aria-describedby="intro-summary">
+      <div class="sr-intro">
+        <header class="sr-top">
+          <span class="sr-brand" aria-hidden="true">sr<span>.</span></span>
+          <button class="sr-control" id="intro-skip" type="button" autofocus>Skip intro</button>
+          <button class="sr-control" id="intro-sound" type="button" aria-pressed="false">Mute</button>
+        </header>
+        <div class="sr-stage" id="intro-scene" aria-hidden="true"></div>
+        <p id="intro-summary" class="sr-visually-hidden">I’m Sumairah Rahman. I think, build, create, and care. I also bake, crochet, paint, read, and keep far too many tabs open. Curiosity and care tie it all together.</p>
+        <footer class="sr-bottom" id="intro-controls">
+          <button class="sr-control" id="intro-pause" type="button">Pause</button>
+          <progress class="sr-progress" id="intro-progress" max="27" value="0" aria-label="Intro progress"></progress>
+          <span id="sr-counter" aria-hidden="true"></span>
+        </footer>
+      </div>
+    </dialog>
 
     <div id="stage" class="stage">
       <div class="mac-shell">
@@ -734,7 +692,7 @@ a {
               <button class="menu-mark" type="button" data-open="about-mac" aria-label="About">S</button>
               <span class="menu-app">Sumairah Rahman’s Portfolio</span>
               <button type="button" data-open="contact">Contact</button>
-              <button type="button" data-open="resume">Resume</button>
+              <a href="academic/#cv">Academic CV</a>
             </div>
             <div class="menubar-right">
               <span class="status-glyph" aria-hidden="true">◐</span>
@@ -743,80 +701,32 @@ a {
             </div>
           </header>
 
-          <button class="wallpaper" type="button" aria-label="Desktop"></button>
+          <div class="wallpaper" aria-hidden="true"></div>
 
-          <aside class="sticky" aria-label="To do">
-            <p class="sticky-title">To do:</p>
-            <ul>
-              <li>Make this desktop feel like me</li>
-              <li>Drink water</li>
-              <li>Finish a case study I’m proud of</li>
-              <li>Stay playful without getting messy</li>
-              <li>Email people back</li>
-              <li>Go somewhere new</li>
-            </ul>
-          </aside>
-
-          <div class="hero">
-            <p class="hero-kicker">welcome to my</p>
-            <h1>portfolio.</h1>
-          </div>
-
-          <div class="desktop-icons">
-            <button class="desk-icon pos-resume" data-open="resume" type="button">
-              <span class="icon-doc" aria-hidden="true"></span>
-              <span>Resume pdf</span>
-            </button>
-            <button class="desk-icon pos-about" data-open="personal" type="button">
-              <span class="icon-folder" aria-hidden="true"></span>
-              <span>About Me</span>
-            </button>
-            <button class="desk-icon pos-ux" data-open="ux" type="button">
-              <span class="icon-folder" aria-hidden="true"></span>
-              <span>UX Projects</span>
-            </button>
-            <button class="desk-icon pos-soft" data-open="software" type="button">
-              <span class="icon-folder" aria-hidden="true"></span>
-              <span>Software</span>
-            </button>
-            <button class="desk-icon pos-personal" data-open="personal" type="button">
-              <span class="icon-folder" aria-hidden="true"></span>
-              <span>Personal</span>
-            </button>
-            <button class="desk-icon pos-trash" data-open="trash" type="button">
-              <span class="icon-trash" aria-hidden="true"></span>
-              <span>Don’t Look</span>
-            </button>
-          </div>
+          <main class="desktop-main">
+            <div class="desktop-intro">
+              <h1>Sumairah Rahman</h1>
+              <p>Computer science, software, and the things I make for people.</p>
+            </div>
+            <nav class="worlds" aria-label="Portfolio worlds">
+              <a href="academic/"><span class="folder thinker" aria-hidden="true"></span><strong>The Thinker</strong><span>Academic</span></a>
+              <a href="professional/"><span class="folder builder" aria-hidden="true"></span><strong>The Builder</strong><span>Professional</span></a>
+              <a href="about/"><span class="folder human" aria-hidden="true"></span><strong>The Human</strong><span>Personal</span></a>
+            </nav>
+          </main>
 
           <div id="windows" class="windows"></div>
 
           <div class="dock-wrap">
-            <p class="open-me">open me</p>
             <nav class="dock" aria-label="Dock">
-              <button class="dock-item" data-open="ux" type="button">
-                <span class="app app-finder"></span>
-                <span class="dock-label">UX Projects</span>
-              </button>
-              <button class="dock-item" data-open="personal" type="button">
-                <span class="app app-notes"></span>
-                <span class="dock-label">About Me</span>
-              </button>
-              <button class="dock-item" data-open="software" type="button">
-                <span class="app app-code"></span>
-                <span class="dock-label">Software</span>
-              </button>
-              <button class="dock-item" data-open="resume" type="button">
-                <span class="app app-doc"></span>
-                <span class="dock-label">Resume</span>
-              </button>
+              <a class="dock-item" href="academic/#notebook">
+                <span class="app app-notes" aria-hidden="true"></span><span class="dock-label">Notebook</span>
+              </a>
+              <a class="dock-item" href="academic/#cv">
+                <span class="app app-doc" aria-hidden="true"></span><span class="dock-label">Academic CV</span>
+              </a>
               <button class="dock-item" data-open="contact" type="button">
-                <span class="app app-mail"></span>
-                <span class="dock-label">Contact</span>
-              </button>
-              <button class="dock-item" data-open="trash" type="button">
-                <span class="app app-trash"></span>
-                <span class="dock-label">Trash</span>
+                <span class="app app-mail" aria-hidden="true"></span><span class="dock-label">Contact</span>
               </button>
             </nav>
           </div>
@@ -839,77 +749,21 @@ a {
     </template>
 
     <script>
-const HELLOS = [
-  { text: "hello", font: "Pacifico" },
-  { text: "नमस्ते", font: "Kalam" },
-  { text: "hola", font: "Pacifico" },
-  { text: "سلام", font: "Noto Nastaliq Urdu", rtl: true },
-];
-
 const windowsRoot = document.getElementById("windows");
 const template = document.getElementById("window-template");
 const clock = document.getElementById("clock");
-const boot = document.getElementById("boot");
-const helloWord = document.getElementById("hello-word");
-
 let z = 10;
-let awake = false;
-let helloTimer = null;
 const openIds = new Map();
 
 const content = {
-  ux: {
-    title: "UX Projects",
-    width: 640,
-    height: 420,
-    html: finder("UX Projects", "No case studies in this folder yet. This is where new UX work will live."),
-  },
-  software: {
-    title: "Software",
-    width: 640,
-    height: 420,
-    html: finder("Software", "Empty on purpose. Drop software projects in here as we build them."),
-  },
-  personal: {
-    title: "Personal",
-    width: 560,
-    height: 460,
-    html: `
-      <div class="note">
-        <h3>A few true things</h3>
-        <p>I’m Sumairah. I design and I write code, usually in the same week. I like products that feel obvious once they exist and impossible right before.</p>
-        <p>Right now I’m in Washington, DC, doing an MS in Computer Science at GWU. Before that: UX/UI at ZMQ, an intern summer at Tenstorrent, Android at Qaff, and a lot of figuring it out in public.</p>
-        <p>This desktop is the portfolio. Folders first, case studies next. If you want the human version, that’s this window.</p>
-        <p><a href="mailto:Sumairahrahman02@gmail.com">Sumairahrahman02@gmail.com</a><br />
-        <a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></p>
-      </div>`,
-  },
-  resume: {
-    title: "Resume.pdf",
-    width: 560,
-    height: 520,
-    html: `
-      <div class="resume">
-        <h3>Sumairah Rahman</h3>
-        <p>UX/UI · Product · Computer Science<br />Washington, DC</p>
-        <h4>Education</h4>
-        <p>MS Computer Science, The George Washington University (2025–present)<br />BTech Computer Science, Amity University (2020–2024)</p>
-        <h4>Experience</h4>
-        <p><strong>Tenstorrent</strong> — AI Workflow Automation Intern, 2026<br />Built an internal forecasting app for headcount and budget visibility in the Office of the CEO.</p>
-        <p><strong>ZMQ Development</strong> — UX/UI Designer, 2024<br />Designed interfaces for nonprofit technology with research, product, and engineering.</p>
-        <p><strong>Qaff Technology</strong> — Mobile App Developer Intern, 2023<br />Android in Java/Kotlin; load times down about 30%.</p>
-        <h4>Skills</h4>
-        <p>Figma, user research, UI design, React, HTML/CSS, Python, Swift, Java</p>
-      </div>`,
-  },
   "about-mac": {
-    title: "About this Mac",
+    title: "About this portfolio",
     width: 420,
     height: 280,
     html: `
       <div class="about-card">
-        <h3>Sumairah’s Mac</h3>
-        <p>A first boot, then a desktop, then folders that are actually the work. Low-key grid paper. High-key motion.</p>
+        <h3>Sumairah’s desktop</h3>
+        <p>Open a folder to explore my academic work, professional experience, or life outside computer science.</p>
       </div>`,
   },
   contact: {
@@ -923,32 +777,7 @@ const content = {
         <p><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></p>
       </div>`,
   },
-  trash: {
-    title: "Don’t Look",
-    width: 420,
-    height: 260,
-    html: `
-      <div class="about-card">
-        <h3>Told you.</h3>
-        <p>Old Framer tabs, abandoned type samples, and three versions of this desktop. Nothing to see. Close the window.</p>
-      </div>`,
-  },
 };
-
-function finder(place, empty) {
-  return `
-    <div class="finder">
-      <aside class="sidebar">
-        <strong>Favorites</strong>
-        <button type="button" class="is-on">${place}</button>
-        <button type="button" data-open="personal">Personal</button>
-        <button type="button" data-open="resume">Resume</button>
-      </aside>
-      <div class="files">
-        <p class="empty">${empty}</p>
-      </div>
-    </div>`;
-}
 
 function tickClock() {
   const now = new Date();
@@ -964,7 +793,7 @@ function tickClock() {
 function openWindow(id, origin) {
   if (openIds.has(id)) {
     const existing = openIds.get(id);
-    existing.classList.remove("is-min");
+    existing.hidden = false;
     focusWindow(existing);
     return;
   }
@@ -974,6 +803,7 @@ function openWindow(id, origin) {
 
   const node = template.content.firstElementChild.cloneNode(true);
   node.dataset.id = id;
+  node.setAttribute("aria-label", spec.title);
   const area = windowsRoot.getBoundingClientRect();
   const left = Math.max(16, Math.min((area.width - spec.width) / 2 + openIds.size * 28, area.width - spec.width - 16));
   node.style.width = spec.width + "px";
@@ -985,7 +815,7 @@ function openWindow(id, origin) {
   windowsRoot.appendChild(node);
   openIds.set(id, node);
   focusWindow(node);
-  bindWindow(node);
+  bindWindow(node, origin);
 
   if (origin) {
     const r = origin.getBoundingClientRect();
@@ -1006,19 +836,29 @@ function closeWindow(id) {
   openIds.delete(id);
 }
 
-function bindWindow(node) {
+function bindWindow(node, origin) {
   const id = node.dataset.id;
-  node.addEventListener("mousedown", () => focusWindow(node));
-
-  node.querySelector('[data-action="close"]').addEventListener("click", () => closeWindow(id));
-  node.querySelector('[data-action="min"]').addEventListener("click", () => {
-    node.classList.add("is-min");
-    setTimeout(() => {
-      node.style.display = "none";
-    }, 280);
+  node.addEventListener("pointerdown", () => {
+    node.style.zIndex = String(++z);
   });
-  node.querySelector('[data-action="max"]').addEventListener("click", () => {
-    node.classList.toggle("is-max");
+
+  function close() {
+    closeWindow(id);
+    origin?.focus();
+  }
+
+  node.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+  node.querySelector('[data-action="close"]').addEventListener("click", close);
+  node.querySelector('[data-action="min"]').addEventListener("click", () => {
+    node.hidden = true;
+    origin?.focus();
+  });
+  const maximize = node.querySelector('[data-action="max"]');
+  maximize.setAttribute("aria-pressed", "false");
+  maximize.addEventListener("click", () => {
+    maximize.setAttribute("aria-pressed", String(node.classList.toggle("is-max")));
   });
 
   const bar = node.querySelector(".titlebar");
@@ -1033,91 +873,24 @@ function bindWindow(node) {
   });
   bar.addEventListener("pointermove", (event) => {
     if (!drag) return;
-    node.style.left = event.clientX - drag.x + "px";
-    node.style.top = Math.max(28, event.clientY - drag.y) + "px";
+    const maxLeft = Math.max(8, windowsRoot.clientWidth - node.offsetWidth - 8);
+    const maxTop = Math.max(28, windowsRoot.clientHeight - bar.offsetHeight - 8);
+    node.style.left = Math.max(8, Math.min(maxLeft, event.clientX - drag.x)) + "px";
+    node.style.top = Math.max(28, Math.min(maxTop, event.clientY - drag.y)) + "px";
   });
   bar.addEventListener("pointerup", () => {
     drag = null;
   });
 }
 
-function onOpenClick(event) {
-  const trigger = event.currentTarget;
-  const id = trigger.dataset.open;
-  const icon = trigger.closest(".desk-icon");
-  if (icon) {
-    document.querySelectorAll(".desk-icon").forEach((el) => el.classList.remove("is-selected"));
-    icon.classList.add("is-selected");
-    if (event.detail < 2 && !window.matchMedia("(pointer: coarse)").matches) {
-      return;
-    }
-  }
-  openWindow(id, trigger);
-}
-
-function wireOpens(root = document) {
-  root.querySelectorAll("[data-open]").forEach((el) => {
-    el.addEventListener("click", onOpenClick);
-  });
-}
-
-function startDesktop() {
-  if (awake) return;
-  awake = true;
-  clearTimeout(helloTimer);
-  boot.classList.add("is-done");
-  boot.setAttribute("aria-hidden", "true");
-}
-
-function wait(ms) {
-  return new Promise((resolve) => {
-    helloTimer = setTimeout(resolve, ms);
-  });
-}
-
-async function runHello() {
-  tickClock();
-  setInterval(tickClock, 1000);
-  await document.fonts.ready;
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    helloWord.style.fontFamily = `"${HELLOS[0].font}"`;
-    helloWord.textContent = HELLOS[0].text;
-    helloWord.classList.add("is-on");
-    await wait(1200);
-    startDesktop();
-    return;
-  }
-
-  for (const item of HELLOS) {
-    if (awake) return;
-    helloWord.style.fontFamily = `"${item.font}"`;
-    helloWord.textContent = item.text;
-    helloWord.classList.toggle("is-rtl", Boolean(item.rtl));
-    helloWord.classList.add("is-on");
-    await wait(1400);
-    if (awake) return;
-    helloWord.classList.remove("is-on");
-    await wait(380);
-  }
-
-  startDesktop();
-}
-
-document.getElementById("skip-boot").addEventListener("click", startDesktop);
-document.querySelector(".wallpaper").addEventListener("click", () => {
-  document.querySelectorAll(".desk-icon").forEach((el) => el.classList.remove("is-selected"));
+const stage = document.getElementById("stage");
+stage.addEventListener("click", (event) => {
+  const trigger = event.target.closest("[data-open]");
+  if (trigger) openWindow(trigger.dataset.open, trigger);
 });
+tickClock();
+setInterval(tickClock, 1000);
 
-windowsRoot.addEventListener("click", (event) => {
-  const nested = event.target.closest("[data-open]");
-  if (!nested) return;
-  event.preventDefault();
-  openWindow(nested.dataset.open, nested);
-});
-
-wireOpens();
-runHello();
     </script>
   </body>
 </html>

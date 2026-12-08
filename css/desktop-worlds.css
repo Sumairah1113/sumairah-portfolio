@@ -1,0 +1,70 @@
+[hidden] { display: none !important; }
+.wallpaper { background-image: linear-gradient(135deg, #101d38ef, #304e80b5 70%, #101d38db), url("../assets/monterey-flow.svg"); }
+.desktop-main {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100% - 9rem);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1.25rem, 5vh, 4rem);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: #faf6ed;
+}
+.desktop-intro h1 { margin: 0; font: clamp(2.8rem, 9.4vw, 8.5rem)/1.13 "Pinyon Script", "Snell Roundhand", "Brush Script MT", cursive; }
+.desktop-intro p { margin-block: .65rem 0; color: #e5edf8; }
+.worlds { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem clamp(.4rem, 4vw, 3rem); }
+.worlds a {
+  display: grid;
+  justify-items: center;
+  gap: .25rem;
+  min-width: 6rem;
+  padding: .7rem .45rem;
+  border: 1px solid transparent;
+  border-radius: .6rem;
+  color: inherit;
+  text-decoration: none;
+}
+.worlds a:hover { border-color: #ffffff6b; background: #ffffff14; }
+.worlds a > span:last-child { font-size: .8rem; color: #e5edf8; }
+.folder {
+  position: relative;
+  display: block;
+  width: clamp(3.2rem, 8vw, 5rem);
+  aspect-ratio: 1.32;
+  margin: .55rem 0 .3rem;
+  border-radius: .4rem;
+  background: var(--folder-color);
+  box-shadow: inset 0 -4px #0002, 0 6px 14px #101d3880;
+}
+.folder::before {
+  content: "";
+  position: absolute;
+  top: -.34rem;
+  left: 0;
+  width: 48%;
+  height: .75rem;
+  border-radius: .3rem .6rem 0 0;
+  background: inherit;
+}
+.folder.thinker { --folder-color: #c8ddf1; }
+.folder.builder { --folder-color: #a8b8a0; }
+.folder.human { --folder-color: #f8e6a0; }
+.menubar a { color: inherit; }
+.dock a { color: inherit; }
+.dock-item:focus-visible .dock-label { opacity: 1; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 500px) {
+  .menubar-left .menu-app, .menubar-right .status-glyph { display: none; }
+}
+@media (max-height: 490px) {
+  .desktop { overflow: auto; }
+  .desktop-main { min-height: auto; }
+  .dock-wrap { position: relative; inset: auto; transform: none; padding-block: 0 .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-item { transition: none; }
+  .dock-item:hover { transform: none; }
+}
