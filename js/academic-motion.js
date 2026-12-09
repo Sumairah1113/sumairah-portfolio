@@ -95,32 +95,3 @@ for (const color of ['blue', 'green']) {
   const route = transit.querySelector(`.route-${color}`);
   transit.querySelector(`.train-${color}`).style.offsetPath = `path("${route.getAttribute('d')}")`;
 }
-
-for (const form of document.querySelectorAll('.demo')) {
-  const panel = form.closest('.friction-panel');
-  const original = () => form.elements.version.value === 'original';
-  const mark = () => panel.toggleAttribute('data-annotated', original());
-  form.addEventListener('change', event => {
-    if (event.target.name === 'version') panel.removeAttribute('data-annotated');
-    if (event.target.name === 'travel' && event.target.value === 'yes') panel.removeAttribute('data-annotated');
-  });
-
-  switch (form.dataset.demo) {
-    case 'trip':
-      form.addEventListener('invalid', () => {
-        if (form.elements.travel.value === 'no') mark();
-      }, true);
-      break;
-    case 'restart':
-      form.addEventListener('submit', () => panel.toggleAttribute('data-annotated', original() && !form.querySelector('[data-restore]').hidden));
-      form.querySelector('[data-restore]').addEventListener('click', () => panel.removeAttribute('data-annotated'));
-      break;
-    case 'trust':
-      form.querySelector('[data-reserve]').addEventListener('click', mark);
-      break;
-    case 'count':
-      form.addEventListener('submit', () => panel.toggleAttribute('data-annotated', original() && form.elements.response.getAttribute('aria-invalid') === 'true'));
-      form.elements.response.addEventListener('input', () => panel.removeAttribute('data-annotated'));
-      break;
-  }
-}

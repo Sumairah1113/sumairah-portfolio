@@ -12,14 +12,14 @@
 <meta property="og:url" content="https://sumairahrahman.com/academic/">
 <link rel="icon" href="../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/editorial.css">
-<link rel="stylesheet" href="../css/academic.css">
+<link rel="stylesheet" href="../css/academic.css?v=3c4cb19af938">
 <link rel="stylesheet" href="../css/academic-motion.css">
 <link rel="stylesheet" href="../css/bottoms-up.css">
 <link rel="stylesheet" href="../css/nutricart-ai.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap">
 <script src="../js/folder-arrival.js"></script>
-<script defer src="../js/academic.js"></script>
-<script defer src="../js/academic-motion.js"></script>
+<script defer src="../js/academic.js?v=7bf55f566331"></script>
+<script defer src="../js/academic-motion.js?v=a358c39016d0"></script>
 </head>
 <body class="academic">
 <a class="skip" href="#main">Skip to content</a>
@@ -226,59 +226,94 @@
 <div class="friction-list">
   <details open>
     <summary><span class="index-no">001</span>The trip I wasn’t taking.</summary>
-    <div class="friction-panel"><div class="prose">
-      <p>An application made me enter a return date after I said I wasn’t travelling. Its validation treated a conditional question as mandatory.</p>
-      <p>Show the date field only when the applicant selects Yes and require a date only then.</p>
-      <p class="open-question">How much confidence does a small validation error cost an applicant?</p>
-      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#question"/></svg>A date for a trip that isn’t happening.</span>
+    <div class="friction-panel">
+      <p class="friction-problem">An application made me enter a return date after I said I wasn’t travelling. Its validation treated a conditional question as mandatory.</p>
+      <div class="friction-comparison">
+        <form class="demo" method="dialog" data-demo="trip" data-variant="original" aria-labelledby="trip-original-heading">
+          <h3 id="trip-original-heading">Original</h3>
+          <label for="trip-original-travel">Will you travel before your start date?</label><select id="trip-original-travel" name="travel"><option value="no">No</option><option value="yes">Yes</option></select>
+          <div data-return><label for="trip-original-return-date">Return date (required)</label><input id="trip-original-return-date" name="returnDate" type="date" required></div>
+          <button type="submit">Check answer</button><p id="trip-original-status" role="status"></p>
+        </form>
+        <form class="demo" method="dialog" data-demo="trip" data-variant="improved" aria-labelledby="trip-improved-heading">
+          <h3 id="trip-improved-heading">Redesign</h3>
+          <label for="trip-improved-travel">Will you travel before your start date?</label><select id="trip-improved-travel" name="travel"><option value="no">No</option><option value="yes">Yes</option></select>
+          <div data-return hidden><label for="trip-improved-return-date">Return date (required)</label><input id="trip-improved-return-date" name="returnDate" type="date" disabled></div>
+          <button type="submit">Check answer</button><p id="trip-improved-status" role="status"></p>
+        </form>
+      </div>
+      <div class="friction-tools"><button type="button" class="friction-reset">Reset both examples</button><span class="friction-reset-status" role="status"></span><span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#question"/></svg>A date for a trip that isn’t happening.</span></div>
+      <div class="prose">
+        <p>Show the date field only when the applicant selects Yes and require a date only then.</p>
+        <p class="open-question">How much confidence does a small validation error cost an applicant?</p>
+      </div>
     </div>
-    <form class="demo" method="dialog" data-demo="trip">
-      <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
-      <label for="travel">Will you travel before your start date?</label><select id="travel" name="travel"><option value="no">No</option><option value="yes">Yes</option></select>
-      <div data-return><label for="return-date">Return date (required)</label><input id="return-date" name="returnDate" type="date" required></div>
-      <button type="submit">Check answer</button><p role="status"></p>
-    </form></div>
   </details>
   <details>
     <summary><span class="index-no">002</span>Congratulations. Start again.</summary>
-    <div class="friction-panel"><div class="prose">
-      <p>A mistake in an earlier step forced me to restart a multi-page form. The system discarded valid answers along with the one that needed correcting.</p>
-      <p>Return to the field that needs attention and keep every answer. The original simulation includes an undo button so you can recover your example.</p>
-      <p class="open-question">What kind of recovery message helps someone pick up where they left off?</p>
-      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#back"/></svg>The earlier answer sends the whole form back.</span>
+    <div class="friction-panel">
+      <p class="friction-problem">A mistake in an earlier step forced me to restart a multi-page form. The system discarded valid answers along with the one that needed correcting.</p>
+      <div class="friction-comparison">
+        <form class="demo" method="dialog" data-demo="restart" data-variant="original" aria-labelledby="restart-original-heading" novalidate>
+          <h3 id="restart-original-heading">Original</h3>
+          <div data-step="1"><label for="restart-original-example-name">Step 1 · Example name</label><input id="restart-original-example-name" name="exampleName" value="Alex"><label for="restart-original-example-code">Reference code (three digits)</label><input id="restart-original-example-code" name="code" value="AB" inputmode="numeric"><button type="button" data-next>Continue to step 2</button></div>
+          <div data-step="2" hidden><label for="restart-original-example-note">Step 2 · Example note</label><textarea id="restart-original-example-note" name="note" rows="2">Available on Tuesday.</textarea><div class="actions"><button type="button" data-back>Back</button><button type="submit">Check answers</button></div></div>
+          <button type="button" data-restore hidden>Restore my example</button><p id="restart-original-restart-status" role="status"></p>
+        </form>
+        <form class="demo" method="dialog" data-demo="restart" data-variant="improved" aria-labelledby="restart-improved-heading" novalidate>
+          <h3 id="restart-improved-heading">Redesign</h3>
+          <div data-step="1"><label for="restart-improved-example-name">Step 1 · Example name</label><input id="restart-improved-example-name" name="exampleName" value="Alex"><label for="restart-improved-example-code">Reference code (three digits)</label><input id="restart-improved-example-code" name="code" value="AB" inputmode="numeric"><button type="button" data-next>Continue to step 2</button></div>
+          <div data-step="2" hidden><label for="restart-improved-example-note">Step 2 · Example note</label><textarea id="restart-improved-example-note" name="note" rows="2">Available on Tuesday.</textarea><div class="actions"><button type="button" data-back>Back</button><button type="submit">Check answers</button></div></div><p id="restart-improved-restart-status" role="status"></p>
+        </form>
+      </div>
+      <div class="friction-tools"><button type="button" class="friction-reset">Reset both examples</button><span class="friction-reset-status" role="status"></span><span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#back"/></svg>The earlier answer sends the whole form back.</span></div>
+      <div class="prose">
+        <p>Return to the field that needs attention and keep every answer. The original simulation includes an restore button so you can recover your example.</p>
+        <p class="open-question">What kind of recovery message helps someone pick up where they left off?</p>
+      </div>
     </div>
-    <form class="demo" method="dialog" data-demo="restart" novalidate>
-      <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
-      <div data-step="1"><label for="example-name">Step 1 · Example name</label><input id="example-name" name="exampleName" value="Alex"><label for="example-code">Reference code (three digits)</label><input id="example-code" name="code" value="AB" inputmode="numeric"><button type="button" data-next>Continue to step 2</button></div>
-      <div data-step="2" hidden><label for="example-note">Step 2 · Example note</label><textarea id="example-note" name="note" rows="2">Available on Tuesday.</textarea><div class="actions"><button type="button" data-back>Back</button><button type="submit">Check answers</button></div></div>
-      <button type="button" data-restore hidden>Restore my example</button><p id="restart-status" role="status"></p>
-    </form></div>
   </details>
   <details>
     <summary><span class="index-no">003</span>Do I trust this website?</summary>
-    <div class="friction-panel"><div class="prose">
-      <p>I have hesitated on sites where I couldn’t tell who operated the service or what would happen next. Visual hierarchy can make that information easier to locate.</p>
-      <p>The two versions present the same information with different emphasis. A polished design cannot establish who operates a site or whether it is secure.</p>
-      <p class="open-question">Which cues help people distinguish perceived credibility from verified trustworthiness?</p>
-      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#lens"/></svg>Where would you look for context?</span>
+    <div class="friction-panel">
+      <p class="friction-problem">I have hesitated on sites where I couldn’t tell who operated the service or what would happen next. Visual hierarchy can make that information easier to locate.</p>
+      <div class="friction-comparison">
+        <form class="demo" method="dialog" data-demo="trust" data-variant="original" aria-labelledby="trust-original-heading">
+          <h3 id="trust-original-heading">Original</h3>
+          <div class="trust-sample"><h4>Neighbourhood workshop</h4><p class="trust-organizer">Hosted by the workshop team.</p><p>Registration reserves a place. Your confirmation arrives by email.</p><button type="button" data-reserve>Preview registration</button></div><p id="trust-original-status" role="status"></p>
+        </form>
+        <form class="demo" method="dialog" data-demo="trust" data-variant="improved" aria-labelledby="trust-improved-heading">
+          <h3 id="trust-improved-heading">Redesign</h3>
+          <div class="trust-sample"><h4>Neighbourhood workshop</h4><p class="trust-organizer">Hosted by the workshop team.</p><p>Registration reserves a place. Your confirmation arrives by email.</p><button type="button" data-reserve>Preview registration</button></div><p id="trust-improved-status" role="status"></p>
+        </form>
+      </div>
+      <div class="friction-tools"><button type="button" class="friction-reset">Reset both examples</button><span class="friction-reset-status" role="status"></span><span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#lens"/></svg>Where would you look for context?</span></div>
+      <div class="prose">
+        <p>The two versions present the same information with different emphasis. A polished design cannot establish who operates a site or whether it is secure.</p>
+        <p class="open-question">Which cues help people distinguish perceived credibility from verified trustworthiness?</p>
+      </div>
     </div>
-    <form class="demo" method="dialog" data-demo="trust">
-      <fieldset class="mode"><legend>Compare layouts</legend><label><input type="radio" name="version" value="original" checked> Flat hierarchy</label><label><input type="radio" name="version" value="improved"> Clear hierarchy</label></fieldset>
-      <div class="trust-sample"><h3>Neighbourhood workshop</h3><p>Hosted by the workshop team. Registration reserves a place. Your confirmation arrives by email.</p><button type="button" data-reserve>Preview registration</button></div><p role="status"></p>
-    </form></div>
   </details>
   <details>
     <summary><span class="index-no">004</span>200 what, exactly?</summary>
-    <div class="friction-panel"><div class="prose">
-      <p>A form told me my response needed to be within “0–200” without saying whether it counted words or characters.</p>
-      <p>State the unit beside the field and show a live count. Keep the text intact so visitors can edit it.</p>
-      <p class="open-question">When does a live constraint help someone write, and when does it interrupt them?</p>
-      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#circle"/></svg>The unit is missing.<svg class="demo-eyes" viewBox="187 113 432 205" aria-hidden="true"><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#outlines"/><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#pupils"/></svg></span>
+    <div class="friction-panel">
+      <p class="friction-problem">A form told me my response needed to be within “0–200” without saying whether it counted words or characters.</p>
+      <div class="friction-comparison">
+        <form class="demo" method="dialog" data-demo="count" data-variant="original" aria-labelledby="count-original-heading">
+          <h3 id="count-original-heading">Original</h3>
+          <label for="count-original-example-response">Example response</label><p class="demo-hint">0–200</p><textarea id="count-original-example-response" name="response" rows="4"></textarea><button type="submit">Check length</button><p id="count-original-status" role="status"></p>
+        </form>
+        <form class="demo" method="dialog" data-demo="count" data-variant="improved" aria-labelledby="count-improved-heading">
+          <h3 id="count-improved-heading">Redesign</h3>
+          <label for="count-improved-example-response">Example response</label><p id="count-improved-count-limit">Maximum 200 characters. <output id="count-improved-counter" for="count-improved-example-response">0 characters used</output></p><textarea id="count-improved-example-response" name="response" aria-describedby="count-improved-count-limit" rows="4"></textarea><button type="submit">Check length</button><p id="count-improved-status" role="status"></p>
+        </form>
+      </div>
+      <div class="friction-tools"><button type="button" class="friction-reset">Reset both examples</button><span class="friction-reset-status" role="status"></span><span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#circle"/></svg>The unit is missing.<svg class="demo-eyes" viewBox="187 113 432 205" aria-hidden="true"><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#outlines"/><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#pupils"/></svg></span></div>
+      <div class="prose">
+        <p>State the unit beside the field and show a live count. Keep the text intact so visitors can edit it.</p>
+        <p class="open-question">When does a live constraint help someone write, and when does it interrupt them?</p>
+      </div>
     </div>
-    <form class="demo" method="dialog" data-demo="count">
-      <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
-      <label for="example-response">Example response</label><p id="count-limit" hidden>Maximum 200 characters. <output for="example-response">0 characters used</output></p><textarea id="example-response" name="response" rows="4"></textarea><button type="submit">Check length</button><p role="status"></p>
-    </form></div>
   </details>
 </div>
 
@@ -296,26 +331,36 @@
   <header class="section-head"><h2>Beyond the classroom.</h2><p><a href="https://www.linkedin.com/in/sumairahrahman/">Find me on LinkedIn</a></p></header>
   <div class="credential-groups">
     <section aria-labelledby="honors-heading">
-      <h3 id="honors-heading"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M20 6h24v10c0 12-5 17-12 17s-12-5-12-17Zm0 4H9c0 11 6 14 13 15m22-15h11c0 11-6 14-13 15M32 33v9m-11 0h22"/></svg>Honors and recognition</h3>
+      <h3 id="honors-heading"><svg width="26" height="20" class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M20 6h24v10c0 12-5 17-12 17s-12-5-12-17Zm0 4H9c0 11 6 14 13 15m22-15h11c0 11-6 14-13 15M32 33v9m-11 0h22"/></svg>Honors and recognition</h3>
       <ul class="credentials credentials-ledger" data-draw>
-        <li><a href="research/nutricart-ai/#award">Second Place, Category Award</a> — GeorgeHacks 2026 × UN Reboot the Earth.<span>Team project: NutriCart AI.</span></li>
-        <li><strong>No Back-Log Certificate</strong> — <a href="#education">Amity University</a>.<time datetime="2024-06">June 2024</time><span>Recognition for completing my bachelor’s degree without academic backlogs.</span></li>
-        <li><a href="#education">CJMMUN 2019</a> — Chargé d’Affaires.<time datetime="2019-10">October 2019</time><span>Organizing committee certificate and trophy for serving in the Senior Secretariat of the inaugural CJMMUN.</span></li>
+        <li><a href="research/nutricart-ai/#award">Second Place, Category Award</a> — GeorgeHacks 2026 × UN Reboot the Earth.
+          <span>Team project: NutriCart AI.</span></li>
+        <li><strong>No Back-Log Certificate</strong> — <a href="#education">Amity University</a>.
+          <time datetime="2024-06">June 2024</time>
+          <span>Recognition for completing my bachelor’s degree without academic backlogs.</span></li>
+        <li><a href="#education">CJMMUN 2019</a> — Chargé d’Affaires.
+          <time datetime="2019-10">October 2019</time>
+          <span>Organizing committee certificate and trophy for serving in the Senior Secretariat of the inaugural CJMMUN.</span></li>
       </ul>
     </section>
     <section aria-labelledby="training-heading">
-      <h3 id="training-heading"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 6h48v31H39m-10 0H8V6Zm9 10h29m-29 6h21m-21 6h10"/><circle cx="37" cy="32" r="5"/><path d="m33 36-1 8 5-3 4 3-1-8"/></svg>Training and certificates</h3>
+      <h3 id="training-heading"><svg width="26" height="20" class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 6h48v31H39m-10 0H8V6Zm9 10h29m-29 6h21m-21 6h10"/><circle cx="37" cy="32" r="5"/><path d="m33 36-1 8 5-3 4 3-1-8"/></svg>Training and certificates</h3>
       <ul class="credentials credentials-ledger" data-draw>
-        <li><strong>AWS Academy Graduate — Cloud Developing</strong><span>Training badge · <time datetime="2026-12">December 2026</time></span></li>
-        <li><strong>AWS Academy Graduate — Cloud Security Foundations</strong><span>Training badge · <time datetime="2026-09">September 2026</time></span></li>
-        <li><strong>Google — Start the UX Design Process: Empathize, Define, and Ideate</strong><span>Course certificate · <time datetime="2025-07">July 2025</time></span></li>
-        <li><strong>Google — Foundations of User Experience (UX) Design</strong><span>Course certificate · <time datetime="2025-07">July 2025</time></span></li>
+        <li><strong>AWS Academy Graduate — Cloud Developing</strong>
+          <span>Training badge · <time datetime="2026-12">December 2026</time></span></li>
+        <li><strong>AWS Academy Graduate — Cloud Security Foundations</strong>
+          <span>Training badge · <time datetime="2026-09">September 2026</time></span></li>
+        <li><strong>Google — Start the UX Design Process: Empathize, Define, and Ideate</strong>
+          <span>Course certificate · <time datetime="2025-07">July 2025</time></span></li>
+        <li><strong>Google — Foundations of User Experience (UX) Design</strong>
+          <span>Course certificate · <time datetime="2025-07">July 2025</time></span></li>
       </ul>
     </section>
     <section aria-labelledby="membership-heading">
-      <h3 id="membership-heading"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#flag"/></svg>Membership and leadership</h3>
+      <h3 id="membership-heading"><svg width="26" height="20" class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#flag"/></svg>Membership and leadership</h3>
       <ul class="credentials credentials-ledger" data-draw>
-        <li><strong>National Society of Leadership and Success</strong><span>Member since <time datetime="2025-09">September 2025</time>.</span></li>
+        <li><strong>National Society of Leadership and Success</strong>
+          <span>Member since <time datetime="2025-09">September 2025</time>.</span></li>
         <li>George Washington University student events experience.</li>
         <li>Baking for Better participation.</li>
       </ul>
@@ -333,11 +378,11 @@
     <p class="cv-meta">PDF · 2 pages · Updated December 2026</p>
     <div class="cv-actions">
       <a class="button cv-download" href="../assets/academic/Sumairah_Rahman_Academic_CV.pdf" download>Download academic CV</a>
-      <a class="button" href="../assets/academic/Sumairah_Rahman_Academic_CV.pdf" target="_blank" rel="noopener">View CV <span aria-hidden="true">↗</span><span class="cv-visually-hidden"> (opens in a new tab)</span></a>
+      <a class="button" href="../assets/academic/Sumairah_Rahman_Academic_CV.pdf" target="_blank" rel="noopener" aria-label="View CV (opens in a new tab)">View CV ↗</a>
     </div>
     <a class="cv-inquiries" href="mailto:Sumairahrahman02@gmail.com?subject=Research%20inquiry">Email for research inquiries</a>
   </div>
-  <svg class="cv-illustration" viewBox="0 0 260 216" aria-hidden="true" fill="none">
+  <svg class="cv-illustration" width="160" height="133" viewBox="0 0 260 216" aria-hidden="true" fill="none">
     <path d="M52 32 181 17l21 158-130 16Z" fill="#304e80" stroke="#88aace"/>
     <path d="M76 32h100l29 29v137H76z" fill="#faf6ed" stroke="#c8ddf1"/>
     <path d="M176 32v29h29" fill="#c8ddf1" stroke="#90accd" stroke-linejoin="round"/>
