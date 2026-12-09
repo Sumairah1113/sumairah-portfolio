@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 388" width="780" height="388">
+  <title>Recommendation flow illustrated from the SwiftUI source</title>
+  <defs>
+    <pattern id="paper" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M0 20V0h20" stroke="#c9d1c2" stroke-width="1" fill="none" opacity=".55"/>
+    </pattern>
+    <linearGradient id="art" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#a8b8a0"/><stop offset="1" stop-color="#193f35"/>
+    </linearGradient>
+  </defs>
+  <rect width="780" height="388" fill="#eef0e7"/>
+  <rect x="1" y="1" width="778" height="386" fill="url(#paper)" stroke="#a8b8a0"/>
+  <g fill="#101b17" font-family="ui-monospace, monospace" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="141" y="46">RecommendationScreen</text><text x="390" y="46">PlaylistView</text><text x="639" y="46">SongRow</text>
+  </g>
+  <g fill="#faf6ed" stroke="#193f35" stroke-width="2">
+    <rect x="58" y="70" width="166" height="255" rx="16"/><rect x="307" y="70" width="166" height="255" rx="16"/><rect x="540" y="152" width="198" height="85" rx="8"/>
+  </g>
+  <g fill="url(#art)">
+    <rect x="73" y="123" width="136" height="47" rx="5"/><rect x="73" y="179" width="136" height="47" rx="5"/><rect x="73" y="235" width="136" height="47" rx="5"/>
+    <rect x="321" y="91" width="138" height="104" rx="5"/><rect x="556" y="168" width="53" height="53" rx="5"/>
+  </g>
+  <g fill="none" stroke="#193f35" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M246 190h35m-8-7 8 7-8 7m222-7h29m-8-7 8 7-8 7" stroke-width="2"/>
+    <path d="M84 108h114m124 107h96m-96 12h72m-72 45h117m-117 20h117m165-105h60m-60 14h39" stroke-width="3" opacity=".65"/>
+    <path d="M322 251h136m-136 31h136" opacity=".45"/>
+    <circle cx="711" cy="194" r="13"/><path d="m709 190 5 4-5 4z" fill="#193f35"/>
+  </g>
+  <g fill="#193f35" font-family="ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <text x="141" y="354">Stacked mood cards</text><text x="390" y="354">Header and filtered tracks</text><text x="639" y="354">Artwork, artist and control</text>
+  </g>
+</svg>

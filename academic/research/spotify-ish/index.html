@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spotify-ish | Sumairah Rahman</title>
-<meta name="description" content="A native iOS course prototype for browsing music and finding recommendations.">
-<meta name="theme-color" content="#101d38">
+<meta name="description" content="A collaborative SwiftUI music discovery prototype for Software Paradigms, Spring 2025.">
+<meta name="theme-color" content="#101B17">
 <link rel="canonical" href="https://sumairahrahman.com/academic/research/spotify-ish/">
 <meta property="og:title" content="Spotify-ish | Sumairah Rahman">
-<meta property="og:description" content="A native iOS course prototype for browsing music and finding recommendations.">
+<meta property="og:description" content="A collaborative SwiftUI music discovery prototype for Software Paradigms, Spring 2025.">
 <meta property="og:url" content="https://sumairahrahman.com/academic/research/spotify-ish/">
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
 <link rel="stylesheet" href="../../../css/academic.css">
+<link rel="stylesheet" href="../../../css/spotify-ish.css">
+<script defer src="../../../js/spotify-ish.js"></script>
 </head>
-<body class="academic">
+<body class="academic sp-case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead">
   <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
@@ -26,26 +28,98 @@
 </div></header>
 <main id="main" tabindex="-1">
 
-<section class="hero project-hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">George Washington University · Spring 2025</p><h1>Spotify-ish</h1><p class="case-subtitle">Music discovery and recommendations</p></div>
-  <div class="hero-aside"><p class="eyebrow">Collaborative Software Paradigms course project</p><p>A native iOS course prototype for browsing music and finding recommendations.</p></div>
-</div></section>
-<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../#work">← Selected academic work</a><a href="#overview">Overview</a><a href="#approach">Technical approach</a><a href="#looking-ahead">Looking ahead</a></div></nav>
-<section class="wrap section case-layout" id="overview">
-  <div class="prose">
-    <h2>Making discovery easier to navigate.</h2>
-    <p>Spotify-ish was a collaborative iOS prototype for Software Paradigms in Spring 2025. The application explored browsing, recommendations, playlists and music playback. The available recommendation source and repository history date to April 2025.</p>
-    <h3>My contributions</h3>
-    <p>I worked on the recommendation experience and its interface components, including mood selection, playlist layouts and song rows. The project’s other areas were shared team work.</p>
-    <h3 id="approach">Technical approach</h3>
-    <p>The app combined Swift and SwiftUI with UIKit integration. The recommendation views organized mood and playlist content into reusable interface components and gave listeners a path from a recommendation to individual songs.</p>
-    <h3 id="looking-ahead">What makes a recommendation useful?</h3>
-    <p>I’d like to compare mood-based browsing with a flow that explains why a playlist appears. That would help explore how explanation, browsing control and interface hierarchy influence whether people investigate a recommendation or move on.</p>
-
+<section id="overview" class="sp-hero sp-dark" data-sp-motion><div class="wrap sp-grid">
+  <div class="sp-hero-copy">
+    <p class="eyebrow">Spring 2025 · Software Paradigms</p>
+    <h1>Spotify-ish.</h1>
+    <p class="sp-subtitle">Finding the right sound.</p>
+    <p>A collaborative native iOS prototype for music discovery, developed at The George Washington University.</p>
+    <p class="sp-stack">Swift · SwiftUI · UIKit integration</p>
+    <div class="sp-actions"><a class="sp-primary" href="#showcase">Explore the demo ↓</a><button class="sp-pause" type="button" hidden aria-pressed="false">Pause decorative motion</button></div>
   </div>
-  <aside class="case-evidence" aria-label="Project visuals"><figure class="evidence discovery"><div class="sketch" aria-label="Recommendation flow from mood selection to a playlist and song list"><span>Choose a mood</span><span>Find a playlist</span><span>Browse songs</span></div><figcaption>Recommendation flow interpreted from the Swift source. Editorial diagram.</figcaption></figure></aside>
+  <figure class="sp-turntable">
+    <div class="sp-deck" aria-hidden="true">
+      <div class="sp-vinyl"><div class="sp-label"><span>spotify-ish</span><small>33⅓ RPM</small></div></div>
+      <svg class="sp-stylus" viewBox="0 0 150 210" fill="none"><path d="M116 37 108 107 54 161" stroke="#0b1410" stroke-width="16" stroke-linecap="round"/><path d="M116 37 108 107 54 161" stroke="#9da997" stroke-width="7" stroke-linecap="round"/><circle cx="116" cy="37" r="25" fill="#101b17" stroke="#a8b8a0"/><circle cx="116" cy="37" r="13" stroke="#a8b8a0" opacity=".7"/><path d="m60 158-15 17-7-6 15-17Z" fill="#f8e6a0"/></svg>
+      <div class="sp-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <figcaption>Vinyl illustration adapted from The Thinker’s project cover</figcaption>
+  </figure>
+</div></section>
+
+<nav class="quickbar sp-nav" aria-label="Case study navigation"><div class="wrap quicklinks">
+  <a href="#motivation">Motivation</a><a href="#contributions">My contributions</a><a href="#showcase">Interactive demo</a><a href="#approach">Architecture</a><a href="#evidence">Project evidence</a><a href="#reflection">HCI reflection</a><a href="#looking-ahead">Future research</a>
+</div></nav>
+
+<section class="wrap section sp-grid" id="motivation">
+  <header><p class="eyebrow">Project motivation</p><h2>Discovery should <em>feel effortless.</em></h2></header>
+  <div class="prose"><p>What do you look for when you know how you want to feel, but don’t have a song in mind? Spotify-ish explored how an iOS prototype could organize browsing, recommendations and playlists around that starting point.</p><p>For Software Paradigms, that question became an engineering problem: represent moods in a data model, carry the selected mood between SwiftUI views and use the same song row for different playlists.</p></div>
 </section>
-<div class="wrap case-next"><a href="../nutricart-ai/">← Previous case study · NutriCart AI</a> · <a href="../../#work">Back to the archive</a> · <a href="../intervals/">Next case study · Intervals →</a></div>
+
+<section class="section sp-tint" id="contributions"><div class="wrap sp-grid">
+  <header><p class="eyebrow">Individual contributions</p><h2>My work on <em>recommendations.</em></h2></header>
+  <div class="prose"><p>I built the recommendation screen and mood cards, the playlist layout and header, and the reusable song rows. My April 2025 commits also document the mood model and the link between the recommendation list and playlist screen.</p><p>I connected the song rows to recommendation playback state and added a UIKit share-sheet wrapper. The wrapper exists in the source as a separate component. The broader app, including account flows, browsing, library and player screens, was a collaborative team project.</p></div>
+</div></section>
+
+<section class="section sp-dark sp-showcase" id="showcase"><div class="wrap sp-grid">
+  <div class="sp-demo-copy"><p class="eyebrow">Interactive application showcase</p><h2>Pick a mood. <em>Find a track.</em></h2><p>Browser-based reconstruction of the original SwiftUI recommendation interface.</p><p>Choose a mood to open its playlist, then select any song to see its details. The demo uses fictional tracks and original artwork and runs silently.</p>
+  <noscript><p>The prototype’s recommendation flow opened a playlist from a selected mood. Each playlist filtered its song list using the mood’s title or category and displayed the matches in reusable rows.</p></noscript></div>
+  <div class="sp-phone" role="region" aria-label="Interactive recommendation demo" hidden data-sp-phone>
+    <div class="sp-phone-screen">
+      <div class="sp-phone-top"><button type="button" data-sp-back hidden>← Back</button><span>Spotify-ish</span></div>
+      <div class="sp-screen" data-sp-screen="moods"><h3 tabindex="-1">Recommendations for you</h3><div class="sp-moods" data-sp-moods></div></div>
+      <div class="sp-screen" data-sp-screen="playlist" hidden><div class="sp-art" data-sp-playlist-art aria-hidden="true"></div><h3 tabindex="-1" data-sp-playlist-title></h3><p data-sp-playlist-description></p><ul class="sp-songs" data-sp-songs></ul></div>
+      <div class="sp-screen" data-sp-screen="track" hidden><div class="sp-art" data-sp-track-art aria-hidden="true"></div><p class="eyebrow">Selected track</p><h3 tabindex="-1" data-sp-track-title></h3><p data-sp-track-artist></p><p class="sp-track-note">Fictional track · Silent preview</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap section" id="approach" data-sp-motion>
+  <header class="sp-section-head"><p class="eyebrow">Software design and architecture</p><h2>From mood <em>to music.</em></h2><p>Source-derived diagram of the recommendation flow. Open each stage to see how the native views passed data and rendered their interface.</p></header>
+  <div class="sp-architecture" role="group" aria-label="Interactive recommendation architecture">
+    <details name="sp-architecture" open><summary>Mood model <code>Mood</code></summary><p>A <code>Codable</code>, <code>Identifiable</code> value holds an ID, title, description, image name and category. This shape supports decoding, list identity and consistent data across the views.</p></details>
+    <details name="sp-architecture"><summary>Recommendation list <code>RecommendationScreen</code></summary><p>The screen stores the list in <code>@State</code>. It attempts an asynchronous fetch and falls back to a bundled list on failure. Inside a <code>NavigationStack</code>, each mood card is a link that passes its <code>Mood</code> into the playlist.</p></details>
+    <details name="sp-architecture"><summary>Playlist discovery <code>PlaylistView</code></summary><p>The playlist combines a reusable artwork header and description with tracks filtered by a case-insensitive genre match against the mood title or category. It shows an empty state when no songs match.</p></details>
+    <details name="sp-architecture"><summary>Reusable song rows <code>SongRow</code></summary><p>Each row renders artwork, title and artist from a track value. The playlist owns a player manager as a <code>@StateObject</code> and passes it through the environment so each row can reflect the current playback state.</p></details>
+  </div>
+  <p class="sp-uikit"><strong>SwiftUI ↔ UIKit.</strong> The source includes an <code>ActivityViewController</code> wrapper that exposes UIKit’s share sheet to SwiftUI through <code>UIViewControllerRepresentable</code>. In this revision, the playlist’s share button logs a message. Elsewhere in the team app, a separate wrapper embeds the UIKit welcome controller in SwiftUI.</p>
+</section>
+
+<section class="section sp-tint" id="evidence"><div class="wrap sp-grid">
+  <div>
+    <header><p class="eyebrow">Project evidence</p><h2>From the <em>Swift source.</em></h2><p>The April 2025 recommendation branch uses stacked mood cards, a tall playlist header and reusable song rows.</p><p class="sp-evidence-note">The two native screenshots were captured in an iPhone Simulator using a local test profile.</p></header>
+    <figure class="sp-evidence sp-source-image">
+      <a href="../../../assets/academic/spotify-ish/recommendation-flow.svg"><img src="../../../assets/academic/spotify-ish/recommendation-flow.svg" width="780" height="388" loading="lazy" alt="Three source-derived sketches showing the native recommendation list’s stacked image cards, the playlist’s tall header and description, and reusable rows with artwork, title, artist and playback control."><span>Open the full illustration ↗</span></a>
+      <figcaption>Source-derived illustration of the original SwiftUI views</figcaption>
+    </figure>
+  </div>
+  <div class="sp-gallery" role="group" aria-label="Original iOS prototype screenshots">
+    <figure class="sp-evidence sp-native">
+      <a href="../../../assets/academic/spotify-ish/native-recommendations.jpg"><img src="../../../assets/academic/spotify-ish/native-recommendations.jpg" width="432" height="940" loading="lazy" alt="Original native recommendation screen with stacked Country, Dance and Rock artwork cards above the tab bar."><span>Open screenshot ↗</span></a>
+      <figcaption>Original iOS prototype · Recommendations</figcaption>
+    </figure>
+    <figure class="sp-evidence sp-native">
+      <a href="../../../assets/academic/spotify-ish/native-playlist.jpg"><img src="../../../assets/academic/spotify-ish/native-playlist.jpg" width="432" height="940" loading="lazy" alt="Original Country playlist with its artwork header, playlist controls and two song rows."><span>Open screenshot ↗</span></a>
+      <figcaption>Original iOS prototype · Country playlist</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="wrap section sp-grid" id="reflection">
+  <div class="prose"><p class="eyebrow">Retrospective HCI reflection</p><h2>Why this <em>recommendation?</em></h2><p>Could a single line clarify how a playlist ended up here? It might help visitors decide whether to explore a recommendation or change their mood. It could also add reading effort or suggest a degree of personalization the system never had.</p><p>This is a new design comparison for the portfolio. The original Software Paradigms project didn’t implement or evaluate these alternatives.</p></div>
+  <fieldset class="sp-comparison">
+    <legend>Compare two versions</legend>
+    <div class="sp-comparison-controls"><label><input type="radio" name="sp-comparison" value="simple" checked> A · Label</label><label><input type="radio" name="sp-comparison" value="reason"> B · Label and explanation</label></div>
+    <div class="sp-comparison-card"><div class="sp-art sp-art-jazz" aria-hidden="true"></div><div><p class="eyebrow">Recommended</p><h3>After Hours</h3><p>Jazz · 3 tracks</p><p class="sp-why">Shown because you selected Jazz.</p></div></div>
+  </fieldset>
+</section>
+
+<section class="section sp-dark" id="looking-ahead"><div class="wrap sp-grid">
+  <header><p class="eyebrow">Limitations and future research</p><h2>What makes a <em>recommendation useful?</em></h2></header>
+  <div class="prose"><p>Spotify-ish was a course prototype. Its recommendation view filtered a fixed song list, so this case study documents the interface and its implementation.</p><p class="sp-question">How does the presentation of a recommendation influence whether people trust it, explore it or dismiss it?</p><p>I’d like to compare browsing decisions across interfaces that disclose different amounts of context. That research would connect my interests in human-centered computing, personalization and how interface decisions shape human behaviour.</p></div>
+</div></section>
+
+<nav class="wrap sp-end" aria-label="More academic work"><a href="../nutricart-ai/">← Previous case study · NutriCart AI</a><a href="../../#work">Return to The Thinker</a><a href="../intervals/">Next case study · Intervals →</a></nav>
 </main>
 <footer class="site-footer" id="contact"><div class="wrap">
   <p>Sumairah Rahman · The Thinker</p>
