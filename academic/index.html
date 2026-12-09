@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://sumairahrahman.com/academic/">
 <link rel="icon" href="../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/editorial.css">
-<link rel="stylesheet" href="../css/academic.css?v=3c4cb19af938">
+<link rel="stylesheet" href="../css/academic.css?v=d5845c25a4c4">
 <link rel="stylesheet" href="../css/academic-motion.css">
 <link rel="stylesheet" href="../css/bottoms-up.css">
 <link rel="stylesheet" href="../css/nutricart-ai.css">
@@ -20,6 +20,8 @@
 <script src="../js/folder-arrival.js"></script>
 <script defer src="../js/academic.js?v=7bf55f566331"></script>
 <script defer src="../js/academic-motion.js?v=a358c39016d0"></script>
+<link rel="stylesheet" href="../css/academic-carousel.css?v=1497037a272f">
+<script defer src="../js/academic-carousel.js?v=9ff9d4ae3b1e"></script>
 </head>
 <body class="academic">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,9 +75,14 @@
     <p>My research interests lie at the intersection of human-computer interaction, human-centered design and artificial intelligence. I want to understand how emerging technologies influence human behaviour and how thoughtful design can make technological progress more accessible, meaningful and beneficial to society.</p>
   </div>
 </section>
-<section class="section archive-band" id="work"><div class="wrap">
-  <header class="section-head"><h2>Selected academic work.</h2></header>
-  <div class="project-collection nutri-collection">
+<section class="section archive-band" id="work" aria-labelledby="academic-work-heading"><div class="wrap">
+  <header class="section-head"><h2 id="academic-work-heading">Selected academic work.</h2></header>
+  <div class="academic-carousel" data-project-carousel>
+    <div class="carousel-toolbar" hidden>
+      <button type="button" data-carousel-mode aria-controls="academic-projects" aria-expanded="false">View all projects</button>
+    </div>
+    <div class="carousel-stage">
+      <div class="project-collection nutri-collection" id="academic-projects" tabindex="-1">
     <article class="project-entry project-lead">
       <figure class="project-cover cover-iris"><svg viewBox="0 0 640 290" aria-hidden="true">
   <path class="iris-grid" d="M0 55h640M0 105h640M0 155h640M0 205h640M0 255h640M70 0v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290"/>
@@ -188,6 +195,17 @@
         <a class="text-link" href="research/intervals/">Read the Intervals case study <span aria-hidden="true">↗</span></a>
       </div>
     </article>
+      </div>
+    </div>
+    <div class="carousel-navigation" hidden>
+      <button type="button" data-carousel-step="-1" aria-label="Previous project">←</button>
+      <div class="carousel-selection">
+        <div class="carousel-indicators" role="group" aria-label="Choose a project"></div>
+        <span class="carousel-counter" aria-hidden="true"></span>
+      </div>
+      <button type="button" data-carousel-step="1" aria-label="Next project">→</button>
+    </div>
+    <p class="carousel-status" role="status"></p>
   </div>
 </div></section>
 <section class="wrap section split" id="presentations">
