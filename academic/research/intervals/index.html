@@ -4,53 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intervals | Sumairah Rahman</title>
-<meta name="description" content="A SwiftUI exhibition that explores 2010, 2015, 2020 and 2025 as rooms in a gallery.">
-<meta name="theme-color" content="#101d38">
-<link rel="canonical" href="https://sumairahrahman.com/academic/research/intervals/">
+<meta name="description" content="An individual SwiftUI multimedia project exploring four moments in digital culture through a spatial gallery.">
+<meta name="theme-color" content="#231914">
 <meta property="og:title" content="Intervals | Sumairah Rahman">
-<meta property="og:description" content="A SwiftUI exhibition that explores 2010, 2015, 2020 and 2025 as rooms in a gallery.">
-<meta property="og:url" content="https://sumairahrahman.com/academic/research/intervals/">
+<meta property="og:description" content="Four moments. One hallway. An interactive exploration of time, technology and digital culture.">
+<link rel="canonical" href="https://sumairahrahman.com/academic/research/intervals/">
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
 <link rel="stylesheet" href="../../../css/academic.css">
+<link rel="stylesheet" href="../../../css/intervals.css">
+<script defer src="../../../js/intervals.js"></script>
 </head>
-<body class="academic">
+<body class="academic int-case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead">
   <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
-  <nav class="site-nav" aria-label="Portfolio worlds">
-    <a href="../../../academic/" >The Thinker</a>
-    <a href="../../../professional/">The Builder</a>
-    <a href="../../../about/">The Human</a>
-  </nav>
+  <nav class="site-nav" aria-label="Portfolio worlds"><a href="../../">The Thinker</a><a href="../../../professional/">The Builder</a><a href="../../../about/">The Human</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-
-<section class="hero project-hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">George Washington University · Spring 2026</p><h1>Intervals</h1><p class="case-subtitle">Four moments in digital culture</p></div>
-  <div class="hero-aside"><p class="eyebrow">Individual multimedia course project</p><p>A SwiftUI exhibition that explores 2010, 2015, 2020 and 2025 as rooms in a gallery.</p></div>
+<section class="int-hero" id="overview"><div class="wrap int-hero-grid">
+  <div><p class="eyebrow">The George Washington University · Spring 2026</p><h1>Intervals</h1>
+  <p class="int-subtitle">Four moments. One hallway.</p>
+  <p>An interactive exploration of time, technology and digital culture.</p>
+  <p class="int-metadata">Individual multimedia project · Swift and SwiftUI<br>Four interactive time capsules</p>
+  <div class="actions"><a class="int-button" href="#exhibition">Visit the exhibition <span aria-hidden="true">↓</span></a><button class="int-motion" type="button" aria-pressed="false" hidden>Pause decorative motion</button></div></div>
+  <figure class="int-hero-art int-architecture-space" data-int-motion><div class="int-doorway" aria-hidden="true">
+  <div class="int-reveal"><span></span><span></span><span></span><span></span></div>
+  <div class="int-door int-left"></div><div class="int-door int-right"></div>
+</div><figcaption>Editorial reconstruction of the original opening doors.</figcaption></figure>
 </div></section>
-<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../#work">← Selected academic work</a><a href="#overview">Overview</a><a href="#approach">Technical approach</a><a href="#looking-ahead">Looking ahead</a></div></nav>
-<section class="wrap section case-layout" id="overview">
-  <div class="prose">
-    <h2>Four periods, one hallway.</h2>
-    <p>I independently designed and built Intervals as a SwiftUI multimedia prototype. It explores the aesthetics, technologies and emotional textures of 2010, 2015, 2020 and 2025 through an interactive gallery.</p>
-    <h3>My contributions</h3>
-    <p>I developed the exhibition concept, period palettes, opening door sequence, spatial navigation and time-capsule interactions. The source includes areas for fashion and aesthetics, sound, technology and social life, and visual culture.</p>
-    <h3 id="approach">Technical approach</h3>
-    <p>SwiftUI view state coordinates the opening gates, gallery hallway and room selection. A period model supplies each capsule’s colour palette and tone. The prototype uses depth and animated transitions to give visitors a sense of moving through rooms.</p>
-    <h3 id="looking-ahead">Designing for orientation</h3>
-    <p>The source includes prototype exhibit areas. I’d like to test whether visitors can tell where they are, return to the hallway, and navigate using a reduced-motion alternative. It raises a question I’m interested in more broadly: when does an expressive interface help people build a mental model of a space?</p>
+<nav class="quickbar int-nav" aria-label="Intervals case study sections"><div class="wrap quicklinks"><a href="#overview">Overview</a><a href="#exhibition">Exhibition</a><a href="#design">Design process</a><a href="#colours">Colour studies</a><a href="#contributions">Contributions</a><a href="#evidence">Original evidence</a><a href="#approach">Technical approach</a><a href="#reflection">HCI reflection</a><a href="#looking-ahead">Future research</a></div></nav>
 
+<section class="int-exhibition" id="exhibition" aria-label="Interactive exhibition"><div class="wrap">
+  <header class="int-exhibit-intro"><p class="eyebrow">Browser-based exhibition reconstruction</p><h2>Enter the exhibition.</h2><p>The hallway, period palettes and exhibit categories come from the SwiftUI prototype. The exhibits you can open here are new, silent visual interpretations of areas that remained placeholders in the native source.</p></header>
+  <div class="int-experience" data-int-experience hidden>
+    <div class="int-experience-bar"><p id="int-breadcrumb" aria-live="polite">Intervals · Entrance</p><div class="int-bar-actions"><button type="button" data-int-action="restart">Restart exhibition</button><button type="button" data-int-action="exit">Exit exhibition</button></div></div>
+    <section class="int-gate int-architecture-space" data-int-view="gate" aria-labelledby="int-gate-title">
+      <div class="int-doorway" aria-hidden="true">
+  <div class="int-reveal"><span></span><span></span><span></span><span></span></div>
+  <div class="int-door int-left"></div><div class="int-door int-right"></div>
+</div>
+      <div class="int-gate-label"><h3 id="int-gate-title" tabindex="-1">The entrance</h3><button type="button" data-int-action="enter" class="int-button">Enter the exhibition</button></div>
+    </section>
+    <section class="int-hall int-architecture-space" data-int-view="hall" aria-labelledby="int-hall-title" hidden>
+      <div class="int-hall-arrival"><div class="int-doorway" aria-hidden="true">
+  <div class="int-reveal"><span></span><span></span><span></span><span></span></div>
+  <div class="int-door int-left"></div><div class="int-door int-right"></div>
+</div></div>
+      <p class="int-hall-title">INTERVALS</p>
+      <h3 id="int-hall-title" tabindex="-1">The gallery hallway</h3>
+      <div class="int-portals"><button type="button" class="int-portal" data-int-year="2010" data-interval-year="2010"><span class="int-portal-frame" aria-hidden="true"></span><strong>2010</strong><small>Playful</small></button>
+<button type="button" class="int-portal" data-int-year="2015" data-interval-year="2015"><span class="int-portal-frame" aria-hidden="true"></span><strong>2015</strong><small>Aesthetic</small></button>
+<button type="button" class="int-portal" data-int-year="2020" data-interval-year="2020"><span class="int-portal-frame" aria-hidden="true"></span><strong>2020</strong><small>Heavy</small></button>
+<button type="button" class="int-portal" data-int-year="2025" data-interval-year="2025"><span class="int-portal-frame" aria-hidden="true"></span><strong>2025</strong><small>Reflective</small></button></div>
+      <p>Choose a time capsule.</p>
+    </section>
+    <section class="int-room" data-int-view="room" aria-labelledby="int-room-title" hidden>
+      <div class="int-room-top"><button type="button" data-int-action="hall">← Return to hallway</button><p class="eyebrow">Time capsule</p></div>
+      <div class="int-room-layout"><div>
+        <h3 id="int-room-title" tabindex="-1"></h3><p class="int-room-mood"></p><p class="int-room-vibe"></p>
+        <div class="int-wall-choices" aria-label="Exhibits"><button type="button" data-int-exhibit="fashion">Fashion &amp; aesthetic</button><button type="button" data-int-exhibit="sound">Sound</button><button type="button" data-int-exhibit="tech">Tech &amp; social life</button><button type="button" data-int-exhibit="visual">Visual culture</button></div>
+      </div><div class="int-room-art" aria-hidden="true"><span></span><span></span><span></span></div></div>
+      <section id="int-exhibit-note" class="int-exhibit-note" aria-labelledby="int-exhibit-title" hidden>
+        <div class="int-exhibit-art" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">New portfolio interpretation</p><h4 id="int-exhibit-title" tabindex="-1"></h4><p id="int-exhibit-copy"></p><button type="button" data-int-action="close-exhibit">← Back to room exhibits</button></div>
+      </section>
+      <nav class="int-year-nav" aria-label="Time capsule navigation"><button type="button" data-int-action="previous">← Previous year</button><button type="button" data-int-action="next">Next year →</button></nav>
+    </section>
   </div>
-  <aside class="case-evidence" aria-label="Project visuals"><figure class="evidence periods"><div class="swatches" aria-label="Period colours from the SwiftUI source"><div><b>2010</b></div><div><b>2015</b></div><div><b>2020</b></div><div><b>2025</b></div></div><figcaption>Palette study from the SwiftUI source. Editorial illustration.</figcaption></figure><figure class="evidence"><a href="../../../assets/academic/intervals-wireframes.jpg"><img src="../../../assets/academic/intervals-wireframes.jpg" width="1022" height="234" loading="lazy" alt="View the full planning wireframes for the entrance, year selection, room menu, content view and return to the hallway"></a><figcaption>Wireframes from my original course presentation.</figcaption></figure>
-</aside>
+  <noscript><p>The spatial exhibition uses JavaScript. The <a href="#colours">four colour studies</a> and <a href="#design">original wireframes</a> below are available without it.</p></noscript>
+</div></section>
+
+<section class="wrap section int-split" id="behind">
+  <header><p class="eyebrow">Project overview</p><h2>Behind the <em>exhibition.</em></h2></header>
+  <div class="prose"><p>I independently designed and developed Intervals in SwiftUI for my Multimedia course. I wanted to explore digital culture as a place you could move through. A hallway gave people a familiar starting point, and each capsule let me change the visual language while keeping a shared route back.</p><p>The project brought together computer science, visual design and creative expression. Motion gives the doors and room changes a sense of direction. Colour, light and the arrangement of objects let me explore how a digital space can suggest a mood.</p><p>The native project is a prototype. Its four exhibit walls were selectable, while their content remained at the planning stage.</p></div>
 </section>
-<div class="wrap case-next"><a href="../spotify-ish/">← Previous case study · Spotify-ish</a> · <a href="../../#work">Back to the archive</a></div>
+<section class="section int-tint" id="design"><div class="wrap">
+  <header class="int-section-head"><p class="eyebrow">Original course presentation</p><h2>Before the <em>doors opened.</em></h2><p>The original wireframes trace the path from the entrance to a year, through the room menu and an exhibit, and back to the hallway.</p></header>
+  <figure class="int-overview-wire"><a href="../../../assets/academic/intervals-wireframes.jpg" data-int-enlarge data-caption="Original wireframe sequence from the course presentation"><img src="../../../assets/academic/intervals-wireframes.jpg" width="1022" height="234" loading="lazy" alt="Six original wireframes showing the entrance, gallery, room menu, exhibit and return navigation"><span>Enlarge the full wireframe sequence ↗</span></a></figure>
+  <div class="int-wire-grid"><figure><a href="../../../assets/academic/intervals/entrance.jpg" data-int-enlarge data-caption="Exhibition entrance · Original course presentation"><img src="../../../assets/academic/intervals/entrance.jpg" loading="lazy" alt="Original Intervals title screen and entrance wireframe."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Exhibition entrance</figcaption></figure>
+<figure><a href="../../../assets/academic/intervals/year-selection.jpg" data-int-enlarge data-caption="Year selection · Original course presentation"><img src="../../../assets/academic/intervals/year-selection.jpg" loading="lazy" alt="Original gallery wireframe showing all four year choices."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Year selection</figcaption></figure>
+<figure><a href="../../../assets/academic/intervals/room-menu.jpg" data-int-enlarge data-caption="Room menu · Original course presentation"><img src="../../../assets/academic/intervals/room-menu.jpg" loading="lazy" alt="Original room wireframe with a menu of exhibit categories."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Room menu</figcaption></figure>
+<figure><a href="../../../assets/academic/intervals/content.jpg" data-int-enlarge data-caption="Exhibit content · Original course presentation"><img src="../../../assets/academic/intervals/content.jpg" loading="lazy" alt="Original wireframe of a music exhibit and its planned playback controls."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Exhibit content</figcaption></figure>
+<figure><a href="../../../assets/academic/intervals/back-to-menu.jpg" data-int-enlarge data-caption="Return to room menu · Original course presentation"><img src="../../../assets/academic/intervals/back-to-menu.jpg" loading="lazy" alt="Original wireframe showing how an exhibit returns to its room menu."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Return to room menu</figcaption></figure>
+<figure><a href="../../../assets/academic/intervals/back-to-hallway.jpg" data-int-enlarge data-caption="Return to hallway · Original course presentation"><img src="../../../assets/academic/intervals/back-to-hallway.jpg" loading="lazy" alt="Original wireframe returning from a room to the gallery hallway."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Return to hallway</figcaption></figure></div>
+</div></section>
+<section class="wrap section" id="colours">
+  <header class="int-section-head"><p class="eyebrow">Colour studies</p><h2>What does a <em>year feel like?</em></h2><p>The mood lines and swatches come from the SwiftUI period model. The notes below describe how I used those colours in this browser reconstruction.</p></header>
+  <div class="int-studies"><details name="int-studies" id="study-2010" data-study="2010" open>
+  <summary data-interval-year="2010"><strong>2010</strong><span class="int-mood">Playful / Loud / Neon</span></summary>
+  <div><p class="int-vibe">“Life’s fun, let’s go out, don’t think too hard.”</p><p>I use the bright pink and cyan as competing highlights against a dark, violet room.</p>
+    <ul class="int-palette" aria-label="2010 accent and hallway colours">
+      <li><span style="--swatch:#FF4FA3"></span><code>#FF4FA3</code></li><li><span style="--swatch:#46D7FF"></span><code>#46D7FF</code></li><li><span style="--swatch:#8E5BFF"></span><code>#8E5BFF</code></li><li><span style="--swatch:#14061A"></span><code>#14061A</code></li><li><span style="--swatch:#3A0F3B"></span><code>#3A0F3B</code></li><li><span style="--swatch:#0E2B3D"></span><code>#0E2B3D</code></li>
+    </ul><a href="#exhibition" data-int-room-link="2010">Visit the 2010 room <span aria-hidden="true">↗</span></a>
+  </div></details>
+<details name="int-studies" id="study-2015" data-study="2015">
+  <summary data-interval-year="2015"><strong>2015</strong><span class="int-mood">Aesthetic / Tumblr / Soft chaos</span></summary>
+  <div><p class="int-vibe">“I’m figuring myself out, but make it aesthetic.”</p><p>I read the lilac, blush and warm neutral as a palette for arranging and curating images.</p>
+    <ul class="int-palette" aria-label="2015 accent and hallway colours">
+      <li><span style="--swatch:#B084F5"></span><code>#B084F5</code></li><li><span style="--swatch:#F2B6C6"></span><code>#F2B6C6</code></li><li><span style="--swatch:#E9DCCF"></span><code>#E9DCCF</code></li><li><span style="--swatch:#1A1320"></span><code>#1A1320</code></li><li><span style="--swatch:#4B3557"></span><code>#4B3557</code></li><li><span style="--swatch:#6D5566"></span><code>#6D5566</code></li>
+    </ul><a href="#exhibition" data-int-room-link="2015">Visit the 2015 room <span aria-hidden="true">↗</span></a>
+  </div></details>
+<details name="int-studies" id="study-2020" data-study="2020">
+  <summary data-interval-year="2020"><strong>2020</strong><span class="int-mood">Heavy / Emotional / Uncertain</span></summary>
+  <div><p class="int-vibe">“I don’t know what’s happening, but I’m feeling everything.”</p><p>I pair slate and muted blue with a narrower pool of light, leaving more space around each object.</p>
+    <ul class="int-palette" aria-label="2020 accent and hallway colours">
+      <li><span style="--swatch:#6C8EBF"></span><code>#6C8EBF</code></li><li><span style="--swatch:#8FA7A3"></span><code>#8FA7A3</code></li><li><span style="--swatch:#4D5D73"></span><code>#4D5D73</code></li><li><span style="--swatch:#0F1720"></span><code>#0F1720</code></li><li><span style="--swatch:#243342"></span><code>#243342</code></li><li><span style="--swatch:#3C4E5D"></span><code>#3C4E5D</code></li>
+    </ul><a href="#exhibition" data-int-room-link="2020">Visit the 2020 room <span aria-hidden="true">↗</span></a>
+  </div></details>
+<details name="int-studies" id="study-2025" data-study="2025">
+  <summary data-interval-year="2025"><strong>2025</strong><span class="int-mood">Reflective / Intentional / Grounded</span></summary>
+  <div><p class="int-vibe">“I know too much, I feel deeply, and I’m trying to live intentionally.”</p><p>I use moss, sand and olive with warmer light and fewer visual elements to suggest a quieter pace.</p>
+    <ul class="int-palette" aria-label="2025 accent and hallway colours">
+      <li><span style="--swatch:#7E9C6B"></span><code>#7E9C6B</code></li><li><span style="--swatch:#DCCFB8"></span><code>#DCCFB8</code></li><li><span style="--swatch:#4F5D39"></span><code>#4F5D39</code></li><li><span style="--swatch:#11150F"></span><code>#11150F</code></li><li><span style="--swatch:#3F4A34"></span><code>#3F4A34</code></li><li><span style="--swatch:#837C67"></span><code>#837C67</code></li>
+    </ul><a href="#exhibition" data-int-room-link="2025">Visit the 2025 room <span aria-hidden="true">↗</span></a>
+  </div></details></div>
+</section>
+<section class="section int-tint" id="contributions"><div class="wrap int-split">
+  <header><p class="eyebrow">Individual project</p><h2>My work <em>on Intervals.</em></h2></header>
+  <dl class="int-credits"><div><dt>Concept and visual direction</dt><dd>I developed the four-period exhibition, its visual identity and period-specific palettes.</dd></div><div><dt>Spatial interaction</dt><dd>I designed the opening sequence, curved hallway, period navigation and selectable capsule walls.</dd></div><div><dt>Development</dt><dd>I built the SwiftUI prototype and authored the door motion, transitions and reusable exhibit views.</dd></div></dl>
+</div></section>
+<section class="wrap section" id="evidence">
+  <header class="int-section-head"><p class="eyebrow">Original project evidence</p><h2>From the <em>course archive.</em></h2><p>Cropped planning artifacts from the original course presentation. The exhibition above is a browser reconstruction of the SwiftUI prototype.</p></header>
+  <div class="int-evidence-grid"><figure><a href="../../../assets/academic/intervals/room-sketches.jpg" data-int-enlarge data-caption="Period room sketches · Original course presentation"><img src="../../../assets/academic/intervals/room-sketches.jpg" loading="lazy" alt="Four original room sketches showing planned period palettes and gallery staging."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Period room sketches</figcaption></figure><figure><a href="../../../assets/academic/intervals/task-flow.jpg" data-int-enlarge data-caption="Exhibition task flow · Original course presentation"><img src="../../../assets/academic/intervals/task-flow.jpg" loading="lazy" alt="The original flow from splash screen to a selected year, room menus, content and back navigation."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Exhibition task flow</figcaption></figure></div>
+</section>
+<section class="section int-tint" id="approach"><div class="wrap int-split">
+  <header><p class="eyebrow">Technical approach</p><h2>Building a place <em>inside an interface.</em></h2><p>An editorial interpretation of the SwiftUI source. The web exhibition uses HTML, CSS and JavaScript.</p></header>
+  <div class="int-tech" role="group" aria-label="Interactive SwiftUI architecture diagram"><details name="int-architecture" open><summary><span class="eyebrow">01</span>Opening sequence</summary><p>IntroGateView holds an opened state. On activation, the two door panels move apart before ContentView switches to the hallway.</p></details>
+<details name="int-architecture"><summary><span class="eyebrow">02</span>Main gallery</summary><p>HallwayView uses a curved gallery wall, the selected year’s gradient, and Mood, Media and Memory posters. Previous and next controls update the selected index.</p></details>
+<details name="int-architecture"><summary><span class="eyebrow">03</span>Selected period</summary><p>YearCapsule stores each period’s accent colours, hallway gradient, wall and floor tints, and mood and voice lines.</p></details>
+<details name="int-architecture"><summary><span class="eyebrow">04</span>Exhibition room</summary><p>ContentView switches between intro, hallway and capsule states. SwiftUI conditionally renders the active environment and animates changes in the selected index.</p></details>
+<details name="int-architecture"><summary><span class="eyebrow">05</span>Exhibit content</summary><p>CapsulePlaceholderView tracks the selected wall and highlights it through a reusable WallView. The four wall categories are visible in the source, while their content areas remain placeholders.</p></details>
+<details name="int-architecture"><summary><span class="eyebrow">06</span>Return navigation</summary><p>The room’s Back action switches the app to hallway mode. The selected year stays with the gallery because its index belongs to ContentView.</p></details></div>
+</div></section>
+<section class="wrap section" id="reflection">
+  <div class="int-split">
+    <header><p class="eyebrow">HCI reflection</p><h2>Can an interface <em>feel like a place?</em></h2></header>
+    <div class="prose"><p>A hallway can give visitors a mental model before they choose a room. Doorways suggest destinations, repeated labels help maintain orientation, and lighting and colour invite exploration. The same cues can add effort if their meaning is unclear or if motion makes it harder to keep track of where you are.</p><p>I used the museum metaphor as a creative interaction design approach. I would want to find out which cues help visitors understand where they started, where they are now and how to return.</p></div>
+  </div>
+  <div class="int-comparison">
+    <h3>Same destinations, two ways to get there</h3><p>This new design comparison uses the same four destinations in a list and a gallery. It hasn’t been formally evaluated.</p>
+    <fieldset><legend class="int-hidden">Choose a navigation style</legend><div class="int-comparison-choices"><label><input type="radio" name="int-comparison" id="int-compare-list" checked><span>A · Conventional list</span></label><label><input type="radio" name="int-comparison" id="int-compare-gallery"><span>B · Spatial gallery</span></label></div>
+    <ol class="int-comparison-periods"><li data-interval-year="2010"><a href="#study-2010" data-int-room-link="2010">2010</a></li>
+<li data-interval-year="2015"><a href="#study-2015" data-int-room-link="2015">2015</a></li>
+<li data-interval-year="2020"><a href="#study-2020" data-int-room-link="2020">2020</a></li>
+<li data-interval-year="2025"><a href="#study-2025" data-int-room-link="2025">2025</a></li></ol></fieldset>
+    <p>A list makes the destinations quick to scan and simple to reach by keyboard. A gallery can offer a stronger sense of place, but the visitor still needs clear choices, stable orientation cues and a direct route back. I’d compare discoverability, cognitive effort and emotional engagement without assuming one approach fits everyone.</p>
+  </div>
+</section>
+<section class="section int-dark" id="looking-ahead"><div class="wrap int-split">
+  <header><p class="eyebrow">Proposed future research</p><h2>Beyond <em>the screen.</em></h2></header>
+  <div class="prose"><p class="int-research-question">When does an expressive interface help people build a meaningful mental model of a digital space?</p><p>I’d like to compare spatial and conventional interfaces through navigation tasks, orientation questions and usability feedback. I would include keyboard and reduced-motion routes, and ask people to find a room, revisit it and explain where they are in relation to the entrance.</p><p>That connects my interests in HCI, creative computing and accessible interaction to a question about human behaviour: how does the way we move through an interface change what we notice, remember or feel invited to explore?</p></div>
+</div></section>
+<nav class="wrap int-end" aria-label="More academic work"><a href="../spotify-ish/">← Previous case study · Spotify-ish</a><a href="../../#work">Return to The Thinker</a></nav>
 </main>
-<footer class="site-footer" id="contact"><div class="wrap">
-  <p>Sumairah Rahman · The Thinker</p>
-  <div class="footer-links"><a href="mailto:Sumairahrahman02@gmail.com">Email</a><a href="https://github.com/Sumairah1113">GitHub</a><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></div>
-</div></footer>
+<footer class="site-footer"><div class="wrap"><p>Sumairah Rahman · The Thinker</p><div class="footer-links"><a href="mailto:Sumairahrahman02@gmail.com">Email</a><a href="https://github.com/Sumairah1113">GitHub</a><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></div></div></footer>
+<dialog class="int-viewer" aria-labelledby="int-viewer-title"><div><header><p id="int-viewer-title">Original design artifact</p><form method="dialog"><button type="submit">Close ×</button></form></header><img alt=""></div></dialog>
 </body>
 </html>
