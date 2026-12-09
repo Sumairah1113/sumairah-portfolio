@@ -1,43 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-folder-theme="thinker">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind the Gap | Sumairah Rahman</title>
-<meta name="description" content="Mind the Gap is a graduate machine learning course project on transit equity at George Washington University.">
+<meta name="description" content="An investigation of relative access to transit and essential services across São Paulo.">
 <meta name="theme-color" content="#101d38">
 <link rel="canonical" href="https://sumairahrahman.com/academic/research/mind-the-gap/">
-<meta property="og:type" content="website">
 <meta property="og:title" content="Mind the Gap | Sumairah Rahman">
-<meta property="og:description" content="Mind the Gap is a graduate machine learning course project on transit equity at George Washington University.">
-<meta property="og:image" content="https://sumairahrahman.com/assets/academic/portfolio-social.png">
-<meta property="og:image:alt" content="Sumairah Rahman. A work in progress. With documentation.">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="An investigation of relative access to transit and essential services across São Paulo.">
 <meta property="og:url" content="https://sumairahrahman.com/academic/research/mind-the-gap/">
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
+<link rel="stylesheet" href="../../../css/academic.css">
 </head>
-<body class="">
+<body class="academic">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead">
-  <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, home">Sumairah Rahman</a>
-  <nav class="site-nav" aria-label="Portfolio worlds"><a href="../../../academic/">The Thinker</a> <a href="../../../professional/">The Builder</a> <a href="../../../about/">The Human</a></nav>
+  <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
+  <nav class="site-nav" aria-label="Portfolio worlds">
+    <a href="../../../academic/" >The Thinker</a>
+    <a href="../../../professional/">The Builder</a>
+    <a href="../../../about/">The Human</a>
+  </nav>
 </div></header>
 <main id="main" tabindex="-1">
-<div class="hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">The Thinker · Graduate course project</p><h1>Mind the Gap</h1></div>
-  <div class="hero-aside"><p>Machine learning and transit equity</p><p>George Washington University · Fall 2025</p></div>
-</div></div>
-<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../">Back to The Thinker</a><a href="#overview">Overview</a></div></nav>
-<section class="wrap section split" id="overview">
-  <div class="prose"><h2>Project overview</h2><p>Mind the Gap was a semester project for CSCI 6364 — Machine Learning, taught by Professor John Sipple.</p>
-  <p>The project focused on machine learning and transit equity. It used Python and a dashboard, and was presented at the Inter-American Development Bank headquarters in Washington, DC.</p></div>
-  <figure class="case-art"><img src="../../../assets/academic/transit-study.svg" width="620" height="380" alt=""><figcaption>Illustrative transit diagram</figcaption></figure>
+
+<section class="hero project-hero"><div class="wrap hero-inner">
+  <div><p class="eyebrow">George Washington University · Fall 2025</p><h1>Mind the Gap</h1><p class="case-subtitle">A machine learning approach to understanding public transit accessibility and equity</p></div>
+  <div class="hero-aside"><p class="eyebrow">Collaborative graduate machine learning project</p><p>An investigation of relative access to transit and essential services across São Paulo.</p></div>
+</div></section>
+<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../#work">← Selected academic work</a><a href="#overview">Overview</a><a href="#approach">Technical approach</a><a href="#looking-ahead">Looking ahead</a></div></nav>
+<section class="wrap section case-layout" id="overview">
+  <div class="prose">
+    <h2>Access varies across a city.</h2>
+    <p>This graduate project examined how the distribution of transit and essential services relates to the people who rely on them in São Paulo. It grew out of CSCI 6364, Machine Learning, taught by Professor John Sipple.</p>
+    <h3>My role</h3>
+    <p>I worked on the collaborative course project and presented it at the Inter-American Development Bank headquarters in Washington, DC.</p>
+    <h3 id="approach">Technical approach</h3>
+    <p>The team combined scheduled GTFS transit data, essential service locations from OpenStreetMap, and Brazilian census demographics. We engineered 37 input features across 26,889 census tracts, applied principal component analysis, and grouped tracts into four derived accessibility clusters. Supervised classifiers then predicted those cluster labels.</p>
+    <p>The classification task measures how well a model recovers the cluster assignments derived from the project data. Those assignments are a relative description of patterns in the dataset. A traveller’s actual access can differ.</p>
+    <h3 id="looking-ahead">What the data leaves out</h3>
+    <p>Static schedules omit delays and service disruptions. The framework also leaves out fares and disability access. I’d like to explore how people interpret the limits of a map or dashboard when using it to make a decision about public services.</p>
+
+  </div>
+  <aside class="case-evidence" aria-label="Project visuals"><figure class="evidence"><img src="../../../assets/academic/transit-study.svg" width="620" height="380" alt=""><figcaption>Illustrative transit diagram</figcaption></figure></aside>
 </section>
-<!-- Add verified methods, results, individual contributions, and cleared materials when available. -->
+<div class="wrap case-next"><a href="../../#work">← Back to the archive</a></div>
 </main>
 <footer class="site-footer" id="contact"><div class="wrap">
-  <p class="footer-tagline">A work in progress. <em>With documentation.</em></p>
+  <p>Sumairah Rahman · The Thinker</p>
   <div class="footer-links"><a href="mailto:Sumairahrahman02@gmail.com">Email</a><a href="https://github.com/Sumairah1113">GitHub</a><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></div>
 </div></footer>
 </body>
