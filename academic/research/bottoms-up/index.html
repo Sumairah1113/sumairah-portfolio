@@ -11,8 +11,8 @@
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
 <link rel="stylesheet" href="../../../css/academic.css">
-<link rel="stylesheet" href="../../../css/bottoms-up.css">
-<script type="module" src="../../../js/bottoms-up.js"></script>
+<link rel="stylesheet" href="../../../css/bottoms-up.css?v=33796d009e61">
+<script type="module" src="../../../js/bottoms-up.js?v=8e675afbeba7"></script>
 </head>
 <body class="academic bu-case">
 <a class="skip" href="#main">Skip to content</a>
@@ -67,12 +67,12 @@
   <dl class="bu-credit">
     <div><dt>Credited in the project recording</dt><dd>HomeScreen, EventCard, About, Saved, Settings and Events. My work covered interface development for browsing and presenting events, along with supporting screens and event content.</dd></div>
     <div><dt>Visible in my development branch</dt><dd>An event-browsing screen with category filtering, a reusable swipeable card, tab navigation and an earlier Saved screen populated with mock events.</dd></div>
-    <div><dt>Team-developed flows</dt><dd>We worked together on the design decisions. The integrated group-planning and chat flows were team work. The recording credits Alice for chat components and Krithika for feed, navigation and event-detail components.</dd></div>
+    <div><dt>Team-developed flows</dt><dd>We worked together on the design decisions. The integrated archive documents how the team’s work fit together. The original recording and individual branch establish my contributions. The recording credits Alice for chat components and Krithika for feed, navigation and event-detail components.</dd></div>
   </dl>
 </section>
 
 <section class="section bu-exhibition" id="exhibit"><div class="wrap bu-split">
-  <header><p class="eyebrow">Interactive application</p><h2>Make a plan. <em>See what happens.</em></h2><p>Browser-based reconstruction of the original React Native application. Try the individual flow to browse, save and RSVP. In Groups, try voting on events and sending the positive selections to a sample chat.</p><p>The events and group are fictional. Actions stay in this browser session. RSVPs and shares are simulations.</p>
+  <header><p class="eyebrow">Interactive application</p><h2>Make a plan. <em>See what happens.</em></h2><p>Browser-based reconstruction of the original React Native application. Search and filter the feed, save an event, or RSVP and undo it. In Groups, create a local group and try swipe-based planning. Chats and event shares stay in the demo.</p><p>The demo uses fictional events, groups and profile details. Saved items, notes and simulated conversations stay in this browser session.</p>
     <button class="bu-reset" type="button" data-bu-reset hidden>Reset demo</button>
   </header>
   <div class="bu-phone" aria-label="BottomsUp! interactive demonstration">
@@ -84,7 +84,7 @@
 </div></section>
 
 <section class="wrap section" id="evidence">
-  <header class="bu-section-head"><p class="eyebrow">Original application evidence</p><h2>Inside the <em>native prototype.</em></h2><p>App-only crops from the original team recording. The application footage documents the integrated prototype. The demo above uses separate, fictional content.</p></header>
+  <header class="bu-section-head"><p class="eyebrow">Original application evidence</p><h2>Inside the <em>native prototype.</em></h2><p>App-only crops from the original team recording document the integrated prototype. The browser reconstruction uses separate, fictional content.</p></header>
   <div class="bu-gallery">    <figure><a href="../../../assets/academic/bottoms-up/discovery.jpg" data-bu-enlarge data-caption="Event discovery"><img src="../../../assets/academic/bottoms-up/discovery.jpg" width="281" height="575" loading="lazy" alt="Original For You event feed with stacked charcoal event rows."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Event discovery</figcaption></figure>
     <figure><a href="../../../assets/academic/bottoms-up/details.jpg" data-bu-enlarge data-caption="Event details"><img src="../../../assets/academic/bottoms-up/details.jpg" width="281" height="329" loading="lazy" alt="Original detail view with reserve, save and share controls."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Event details</figcaption></figure>
     <figure><a href="../../../assets/academic/bottoms-up/saved.jpg" data-bu-enlarge data-caption="Saved events"><img src="../../../assets/academic/bottoms-up/saved.jpg" width="281" height="559" loading="lazy" alt="Original Saved screen with distinct Saved and RSVP tabs."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Saved events</figcaption></figure>
@@ -94,11 +94,20 @@
 </section>
 
 <section class="section bu-peach" id="technical"><div class="wrap">
-  <header class="bu-section-head"><p class="eyebrow">Technical implementation</p><h2>Two paths <em>through one app.</em></h2><p>React Native and Expo let us implement gesture handling and render the effects of a choice across screens. The available branch shows JSX and TypeScript files, local component state, Expo Router tabs, and a reusable swipeable event card.</p><p>The original recording and report document the integrated prototype. The public branches show development snapshots. <a href="https://github.com/Alice-Dragnea/foggy-bottom-events-app/tree/sumairah">Inspect my development branch</a>.</p></header>
+  <header class="bu-section-head"><p class="eyebrow">Technical implementation</p><h2>Two paths <em>through one app.</em></h2><p>The recovered integrated project targets iOS and Android and specifies React Native 0.82.1, React 19.1.1 and AsyncStorage. <code>App.tsx</code> uses React state to switch between Home, Saved, Chat, Settings and About after the splash screen. Custom bottom tabs call into that state, and the app passes pending event shares and planning selections between screens. <a href="https://github.com/Alice-Dragnea/foggy-bottom-events-app/tree/sumairah">Inspect my development branch</a>.</p></header>
   <h3 class="bu-lane-title">Individual discovery</h3>
-  <div class="bu-arch-lane" data-bu-motion><details name="bu-arch-0"><summary>Event discovery</summary><p>A React Native event feed displays event cards. The individual branch shows category filtering and a reusable swipeable card.</p></details><details name="bu-arch-0"><summary>Event details</summary><p>The integrated recording shows an event detail view with reserve, save and share actions.</p></details><details name="bu-arch-0"><summary>Saved events / RSVP</summary><p>The earlier branch contains a Saved screen with mock data. The integrated recording and report show separate saved and RSVP states and filtering.</p></details></div>
-  <h3 class="bu-lane-title">Collaborative planning</h3>
-  <div class="bu-arch-lane" data-bu-motion><details name="bu-arch-1"><summary>Planning group</summary><p>The team prototype starts a session from a selected planning group.</p></details><details name="bu-arch-1"><summary>Swipe-based voting</summary><p>A left or right gesture records a no or yes vote. The browser reconstruction also exposes those choices as named buttons.</p></details><details name="bu-arch-1"><summary>Selected events</summary><p>Positive votes determine which events appear in the planning summary.</p></details><details name="bu-arch-1"><summary>Group chat summary</summary><p>The recording shows selected-event summaries in the group conversation. Alice’s branch documents work on the group-chat route and components.</p></details></div>
+  <div class="bu-arch-lane" data-bu-motion>
+    <details name="bu-arch-0"><summary>Feed and reusable cards</summary><p>The feed renders local event data and filters by title, time and tags. Card mode reuses the filtered set. The app uses React Native’s <code>PanResponder</code> and <code>Animated</code> APIs for swipeable feed rows and cards. In individual card mode, swiping right toggles the saved state and swiping left skips the event.</p></details>
+    <details name="bu-arch-0"><summary>Event details and notes</summary><p>A draggable detail sheet exposes save, RSVP, undo RSVP and share actions. Event notes are associated with an event ID and can be added, edited or deleted locally.</p></details>
+    <details name="bu-arch-0"><summary>Saved events and persistence</summary><p>The app wraps its screens in a shared React provider. The integrated feed and Saved screen also subscribe to local storage changes. Separate saved and RSVP lists and event notes are stored as JSON through AsyncStorage, with an in-memory fallback. The RSVP state records a prototype choice on the device. The detail sheet can display an externally generated QR image after an RSVP. That image represents a demo ticket.</p></details>
+  </div>
+  <h3 class="bu-lane-title">Group planning and chat</h3>
+  <div class="bu-arch-lane" data-bu-motion>
+    <details name="bu-arch-1"><summary>Planning group</summary><p>Chat can generate a local group and code. Entering an unfamiliar code adds a local group entry. Starting a plan passes the selected group back to Home, where the app opens card mode.</p></details>
+    <details name="bu-arch-1"><summary>Swipe-based voting</summary><p>Left skips. Right toggles saved status and queues a positive selection for the group. The app passes queued selections to Chat when that screen opens. The browser reconstruction also offers keyboard and button controls.</p></details>
+    <details name="bu-arch-1"><summary>Group and direct chat</summary><p>Chat adds a planning message for each queued selection and tracks swipe counts in React state. It also supports drafting and sending messages into local group and sample direct threads. The detail sheet can hand off an event to the in-app share picker or fall back to the device share sheet where no callback is provided.</p></details>
+    <details name="bu-arch-1"><summary>Prototype boundary</summary><p>Groups, codes and conversation history live in component state. They can reset when Chat unmounts. The recovered implementation does not establish networked multi-user delivery, live Firebase synchronization, production reservations or a working AI feature.</p></details>
+  </div>
 </div></section>
 
 <section class="wrap section" id="reflection">

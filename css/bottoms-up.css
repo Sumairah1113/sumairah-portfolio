@@ -205,3 +205,14 @@
   .bu-arch-lane { grid-auto-flow: row; gap: .5rem; }
   .bu-arch-lane details::before, .bu-arch-lane details::after { display: none; }
 }
+
+.bu-phone .bu-app-content { background: #f1f3f5; }
+.bu-phone .bu-app-tabs { flex-wrap: wrap; }
+.bu-phone .bu-feed-filters { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .5rem; margin-block: .4rem .65rem; }
+.bu-phone :is(#bu-search,.bu-feed-filters select,#bu-message) {
+  min-width: 0; min-height: 2.65rem; width: 100%; padding: .35rem .5rem;
+  border: 1px solid #987d69; border-radius: .38rem; background: white; color: var(--bu-charcoal); font: inherit;
+}
+.bu-phone #bu-message { flex: 1 1 9rem; }
+.bu-phone .bu-chat-message { overflow-wrap: anywhere; }
+.bu-phone .bu-group-entry + [data-action="about"] { margin-top: .7rem; }

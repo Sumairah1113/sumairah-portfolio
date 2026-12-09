@@ -5,7 +5,7 @@ const events = [
   { id: 'market', title: 'Sunday makers market', date: 'Later · 11 a.m.', place: 'Community hall', category: 'Market', art: 'market', description: 'Browse small stalls and see what local makers have been working on.' },
 ];
 const key = 'bottoms-up-demo-v1';
-const fresh = () => ({ saved: [], rsvp: [], notes: {}, shared: [], summary: [] });
+const fresh = () => ({ saved: [], rsvp: [], notes: {}, shared: [], summary: [], groupSummaries: {}, groupShares: {}, groups: [], messages: [] });
 const app = document.querySelector('#bu-app');
 const status = document.querySelector('#bu-status');
 let stored = fresh();
@@ -15,6 +15,13 @@ let mode = '';
 let eventId;
 let returnPage = 'discover';
 let filter = 'all';
+let feedTime = 'all';
+let feedCategory = 'all';
+let search = '';
+const defaultGroup = { id: 'crew', name: 'Campus Crew' };
+const groups = () => [defaultGroup, ...stored.groups];
+let group = defaultGroup;
+const groupName = () => group.name;
 let votes = [];
 const noteDrafts = new Map();
 let drag;
@@ -57,11 +64,11 @@ function detail() {
     <div class="bu-app-actions">
       <button class="bu-app-primary" data-action="rsvp">${rsvp ? 'Undo RSVP' : 'RSVP'}</button>
       <button data-action="save" aria-pressed="${saved}">${saved ? 'Unsave' : 'Save'}</button>
-      <button data-action="share">Share to sample chat</button>
+      <button data-action="share">Share to ${groupName()} chat</button>
     </div>
     <label for="bu-note">Note for this demo</label>
     <textarea id="bu-note" rows="2" maxlength="300" placeholder="What should we remember?"></textarea>
-    <button data-action="note">Save note</button></div>`;
+    <div class="bu-app-actions"><button data-action="note">Save note</button><button data-action="note-delete">Delete note</button></div></div>`;
 }
 
 function savedScreen() {
@@ -74,12 +81,40 @@ function savedScreen() {
     </div><p class="bu-event-meta">${stored.saved.length} saved · ${stored.rsvp.length} RSVP’d</p>${eventList(items)}`;
 }
 
+function feedResults() {
+  const results = events.filter(event =>
+    (feedTime === 'all' || event.date.toLowerCase().startsWith(feedTime)) &&
+    (feedCategory === 'all' || event.category === feedCategory) &&
+    event.title.toLowerCase().includes(search.trim().toLowerCase())
+  );
+  return eventList(results);
+}
+
+function feedScreen() {
+  return `<h3 data-screen-title tabindex="-1">For You</h3>
+    <label for="bu-search">Search events</label><input id="bu-search" type="search" placeholder="Search by event name">
+    <div class="bu-feed-filters">
+      <label for="bu-feed-time">When<select id="bu-feed-time">${['all', 'today', 'tomorrow', 'later'].map(time =>
+        `<option value="${time}" ${feedTime === time ? 'selected' : ''}>${time[0].toUpperCase() + time.slice(1)}</option>`).join('')}</select></label>
+      <label for="bu-feed-category">Category<select id="bu-feed-category"><option value="all">All categories</option>
+        ${events.map(event => `<option ${feedCategory === event.category ? 'selected' : ''}>${event.category}</option>`).join('')}</select></label>
+    </div><div data-feed-results>${feedResults()}</div>`;
+}
+
+function settingsScreen() {
+  if (page === 'about') {
+    return '<button class="bu-back" data-action="settings">← Settings</button><h3 data-screen-title tabindex="-1">About the app</h3><p>BottomsUp! was a collaborative HCI course prototype for finding events, saving plans and deciding what to do together.</p><p>This browser reconstruction uses fictional events and a local sample profile.</p>';
+  }
+  return '<button class="bu-back" data-action="nav" data-value="discover">← Home</button><h3 data-screen-title tabindex="-1">Settings</h3><div class="bu-group-entry"><strong>Demo profile</strong><small>Local browser session</small></div><button data-action="about">About the App →</button>';
+}
+
 function groupScreen() {
-  if (!mode) return '<h3 data-screen-title tabindex="-1">Groups</h3><p>Open a sample group to try the team’s planning flow.</p><button class="bu-group-entry" data-action="enter"><strong>Campus Crew</strong><small>Open sample group</small></button>';
-  if (mode === 'ready') return '<button class="bu-back" data-action="leave">← Back to groups</button><h3 data-screen-title tabindex="-1">Campus Crew</h3><p>Vote on four fictional events and review the yes votes before sharing a summary.</p><button class="bu-app-primary" data-action="start">Start planning</button>';
+  if (!mode) return `<h3 data-screen-title tabindex="-1">Groups</h3><button class="bu-app-primary" data-action="create">Create local group</button>
+    ${groups().map(entry => `<button class="bu-group-entry" data-action="enter" data-value="${entry.id}"><strong>${entry.name}</strong><small>${entry.id === 'crew' ? 'Open sample group' : 'Local group'}</small></button>`).join('')}`;
+  if (mode === 'ready') return `<button class="bu-back" data-action="leave">← Back to groups</button><h3 data-screen-title tabindex="-1">${groupName()}</h3><p>Vote on four fictional events and review the yes votes before sharing a summary.</p><button class="bu-app-primary" data-action="start">Start planning</button>`;
   if (mode === 'vote') {
     const event = events[votes.length];
-    return `<h3 data-screen-title tabindex="-1">Campus Crew · Plan</h3>
+    return `<h3 data-screen-title tabindex="-1">${groupName()} · Plan</h3>
       <p class="bu-event-meta">Event ${votes.length + 1} of ${events.length}</p>
       <p id="bu-swipe-help">Drag left to skip or right to vote yes. You can also use the arrow keys on the card or the buttons below.</p>
       <div class="bu-swipe-zone"><article class="bu-swipe-card" tabindex="0" aria-label="${event.title}" aria-describedby="bu-swipe-help" aria-keyshortcuts="ArrowLeft ArrowRight">
@@ -94,22 +129,36 @@ function groupScreen() {
       ${yes.length ? eventList(events.filter(event => yes.includes(event.id))) : ''}
       <div class="bu-app-actions"><button class="bu-app-primary" data-action="summary">Show chat summary</button><button data-action="start">Plan again</button></div>`;
   }
-  return `<h3 data-screen-title tabindex="-1">Campus Crew · Sample chat</h3><p>This chat is a local preview.</p>
-    <div class="bu-chat-message"><strong>Planning summary</strong>${stored.summary.length
-      ? `<ul>${events.filter(event => stored.summary.includes(event.id)).map(event => `<li>${event.title} · ${event.date}</li>`).join('')}</ul>`
+  const summary = stored.groupSummaries[group.id] ?? (group.id === 'crew' ? stored.summary : []);
+  const shares = stored.groupShares[group.id] ?? (group.id === 'crew' ? stored.shared : []);
+  return `<h3 data-screen-title tabindex="-1">${groupName()} · Sample chat</h3><p>This chat is a local preview.</p>
+    <div class="bu-chat-message"><strong>Planning summary</strong>${summary.length
+      ? `<ul>${events.filter(event => summary.includes(event.id)).map(event => `<li>${event.title} · ${event.date}</li>`).join('')}</ul>`
       : '<p>No selected events have been shared.</p>'}</div>
-    ${stored.shared.length ? `<div class="bu-chat-message"><strong>Shared events</strong><ul>${events.filter(event => stored.shared.includes(event.id)).map(event => `<li>${event.title}</li>`).join('')}</ul></div>` : ''}
-    <button data-action="enter">Back to planning group</button>`;
+    ${shares.length ? `<div class="bu-chat-message"><strong>Shared events</strong><ul>${events.filter(event => shares.includes(event.id)).map(event => `<li>${event.title}</li>`).join('')}</ul></div>` : ''}
+    <div data-chat-messages></div>
+    <form data-chat-compose><label for="bu-message">Message this sample group</label><div class="bu-app-actions"><input id="bu-message" maxlength="160" required><button type="submit">Send</button></div></form>
+    <button data-action="enter" data-value="${group.id}">Back to planning group</button>`;
 }
 
 function render(focusTarget) {
-  const nav = [['discover', 'For You'], ['saved', 'Saved'], ['groups', 'Groups'], ['chat', 'Chat']];
+  const nav = [['discover', 'For You'], ['saved', 'Saved'], ['groups', 'Groups'], ['chat', 'Chat'], ['settings', 'Settings']];
   const content = page === 'detail' ? detail()
     : page === 'saved' ? savedScreen()
     : page === 'groups' || page === 'chat' ? groupScreen()
-    : `<h3 data-screen-title tabindex="-1">All events</h3>${eventList(events)}`;
+    : page === 'settings' || page === 'about' ? settingsScreen() : feedScreen();
   app.innerHTML = `<nav class="bu-app-tabs" aria-label="Demo screens">${nav.map(([id,label]) =>
     `<button data-action="nav" data-value="${id}" aria-pressed="${page === id}">${label}</button>`).join('')}</nav><div class="bu-app-content">${content}</div>`;
+  if (page === 'discover') app.querySelector('#bu-search').value = search;
+  if (page === 'chat') {
+    const messages = app.querySelector('[data-chat-messages]');
+    for (const message of stored.messages.filter(entry => entry.groupId === group.id)) {
+      const bubble = document.createElement('p');
+      bubble.className = 'bu-chat-message';
+      bubble.textContent = message.text;
+      messages.append(bubble);
+    }
+  }
   if (page === 'detail') app.querySelector('#bu-note').value = noteDrafts.get(eventId) ?? stored.notes[eventId] ?? '';
   if (focusTarget) app.querySelector(focusTarget)?.focus({ preventScroll: true });
 }
@@ -159,6 +208,12 @@ app.addEventListener('click', event => {
       announce('');
       render(title);
       break;
+    case 'settings':
+    case 'about':
+      page = action;
+      announce('');
+      render(title);
+      break;
     case 'detail':
       returnPage = page;
       page = 'detail';
@@ -186,17 +241,37 @@ app.addEventListener('click', event => {
       persist();
       announce('Note saved for this demo session.');
       break;
-    case 'share':
-      if (!stored.shared.includes(eventId)) stored.shared.push(eventId);
+    case 'note-delete':
+      delete stored.notes[eventId];
+      noteDrafts.delete(eventId);
+      app.querySelector('#bu-note').value = '';
+      persist();
+      announce('Note removed.');
+      break;
+    case 'share': {
+      const shares = stored.groupShares[group.id] ?? (group.id === 'crew' ? stored.shared : []);
+      if (!shares.includes(eventId)) stored.groupShares[group.id] = [...shares, eventId];
       persist();
       announce(`Added ${current.title} to the sample chat.`);
       break;
+    }
     case 'filter':
       filter = value;
       announce('');
       render(`[data-value="${value}"]`);
       break;
+    case 'create': {
+      const count = groups().length + 1;
+      group = { id: `group-${count}`, name: `Group ${count}` };
+      stored.groups.push(group);
+      persist();
+      mode = 'ready';
+      render(title);
+      announce('Local group created.');
+      break;
+    }
     case 'enter':
+      group = groups().find(entry => entry.id === value) ?? defaultGroup;
       page = 'groups';
       mode = 'ready';
       announce('');
@@ -217,7 +292,7 @@ app.addEventListener('click', event => {
       finishVote(action === 'yes');
       break;
     case 'summary':
-      stored.summary = votes.filter(vote => vote.yes).map(vote => vote.id);
+      stored.groupSummaries[group.id] = votes.filter(vote => vote.yes).map(vote => vote.id);
       persist();
       page = mode = 'chat';
       render(title);
@@ -262,8 +337,30 @@ app.addEventListener('keydown', event => {
   finishVote(event.key === 'ArrowRight', true);
 });
 
-app.addEventListener("input", event => {
-  if (event.target.id === "bu-note") noteDrafts.set(eventId, event.target.value);
+app.addEventListener('input', event => {
+  if (event.target.id === 'bu-note') noteDrafts.set(eventId, event.target.value);
+  if (event.target.id === 'bu-search') {
+    search = event.target.value;
+    app.querySelector('[data-feed-results]').innerHTML = feedResults();
+  }
+});
+
+app.addEventListener('change', event => {
+  if (event.target.id === 'bu-feed-time') feedTime = event.target.value;
+  else if (event.target.id === 'bu-feed-category') feedCategory = event.target.value;
+  else return;
+  app.querySelector('[data-feed-results]').innerHTML = feedResults();
+});
+
+app.addEventListener('submit', event => {
+  if (!event.target.matches('[data-chat-compose]')) return;
+  event.preventDefault();
+  const text = app.querySelector('#bu-message').value.trim();
+  if (!text) return;
+  stored.messages.push({ groupId: group.id, text });
+  persist();
+  render('#bu-message');
+  announce('Message added to this local chat.');
 });
 
 const reset = document.querySelector('[data-bu-reset]');
@@ -276,7 +373,9 @@ reset.addEventListener('click', () => {
   page = 'discover';
   mode = '';
   eventId = undefined;
-  filter = 'all';
+  filter = feedTime = feedCategory = 'all';
+  search = '';
+  group = defaultGroup;
   votes = [];
   persist();
   render();

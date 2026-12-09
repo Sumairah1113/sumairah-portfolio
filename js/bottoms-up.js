@@ -1,4 +1,4 @@
-import './bottoms-up-demo.js';
+import './bottoms-up-demo.js?v=36cbb7032734';
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const pauseButton = document.querySelector('.bu-motion-toggle');
