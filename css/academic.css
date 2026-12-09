@@ -105,3 +105,23 @@
   .academic .lab-branches { border-block-start: 1px solid var(--oxford); }
   .academic .archive-list summary { gap: .35rem .6rem; }
 }
+
+.academic .credential-groups { display: grid; gap: 1.75rem; }
+.academic .credential-groups h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: .55rem; font-size: clamp(1.22rem, 2.1vw, 1.6rem); text-wrap: initial; }
+.academic .credential-groups .notebook-icon { flex: 0 0 1.9rem; width: 1.9rem; color: var(--oxford); }
+.academic .credential-groups li > span { display: block; color: #344a66; font-size: .92rem; }
+.academic .credential-groups li > time { display: block; color: #344a66; font: .79rem/1.5 var(--font-mono); }
+.academic .cv-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .55fr); gap: 1.5rem 3rem; align-items: center; }
+.academic .cv-copy > p:first-of-type { margin-top: .75rem; max-width: 52ch; }
+.academic .cv-meta { margin-top: .8rem; color: var(--blue); font: .82rem/1.4 var(--font-mono); }
+.academic .cv-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.15rem; }
+.academic .cv-actions .button { margin: 0; }
+.academic .cv-actions a:focus-visible, .academic .cv-inquiries:focus-visible { outline-color: var(--blue); }
+.academic .cv-download { background: var(--blue); border-color: var(--blue); color: var(--navy); }
+.academic .cv-inquiries { display: inline-block; margin-top: .85rem; }
+.academic .cv-illustration { width: min(100%, 16rem); justify-self: center; }
+.academic .cv-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .academic .cv-layout { grid-template-columns: minmax(0, 1fr); }
+  .academic .cv-illustration { width: min(100%, 11rem); justify-self: start; }
+}
