@@ -4,49 +4,154 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mind the Gap | Sumairah Rahman</title>
-<meta name="description" content="An investigation of relative access to transit and essential services across São Paulo.">
+<meta name="description" content="A graduate machine learning project investigating relative public transit accessibility and equity across São Paulo, Brazil.">
 <meta name="theme-color" content="#101d38">
 <link rel="canonical" href="https://sumairahrahman.com/academic/research/mind-the-gap/">
 <meta property="og:title" content="Mind the Gap | Sumairah Rahman">
-<meta property="og:description" content="An investigation of relative access to transit and essential services across São Paulo.">
+<meta property="og:description" content="Transit access, derived accessibility clusters and what classification accuracy can tell us.">
 <meta property="og:url" content="https://sumairahrahman.com/academic/research/mind-the-gap/">
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
 <link rel="stylesheet" href="../../../css/academic.css">
+<link rel="stylesheet" href="../../../css/mind-the-gap.css">
+<script defer src="../../../js/mind-the-gap.js"></script>
 </head>
-<body class="academic">
+<body class="academic gap-case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead">
   <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
-  <nav class="site-nav" aria-label="Portfolio worlds">
-    <a href="../../../academic/" >The Thinker</a>
-    <a href="../../../professional/">The Builder</a>
-    <a href="../../../about/">The Human</a>
-  </nav>
+  <nav class="site-nav" aria-label="Portfolio worlds"><a href="../../">The Thinker</a><a href="../../../professional/">The Builder</a><a href="../../../about/">The Human</a></nav>
 </div></header>
 <main id="main" tabindex="-1">
-
-<section class="hero project-hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">George Washington University · Fall 2025</p><h1>Mind the Gap</h1><p class="case-subtitle">A machine learning approach to understanding public transit accessibility and equity</p></div>
-  <div class="hero-aside"><p class="eyebrow">Collaborative graduate machine learning project</p><p>An investigation of relative access to transit and essential services across São Paulo.</p></div>
-</div></section>
-<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../#work">← Selected academic work</a><a href="#overview">Overview</a><a href="#approach">Technical approach</a><a href="#looking-ahead">Looking ahead</a></div></nav>
-<section class="wrap section case-layout" id="overview">
-  <div class="prose">
-    <h2>Access varies across a city.</h2>
-    <p>This graduate project examined how the distribution of transit and essential services relates to the people who rely on them in São Paulo. It grew out of CSCI 6364, Machine Learning, taught by Professor John Sipple.</p>
-    <h3>My role</h3>
-    <p>I worked on the collaborative course project and presented it at the Inter-American Development Bank headquarters in Washington, DC.</p>
-    <h3 id="approach">Technical approach</h3>
-    <p>The team combined scheduled GTFS transit data, essential service locations from OpenStreetMap, and Brazilian census demographics. We engineered 37 input features across 26,889 census tracts, applied principal component analysis, and grouped tracts into four derived accessibility clusters. Supervised classifiers then predicted those cluster labels.</p>
-    <p>The classification task measures how well a model recovers the cluster assignments derived from the project data. Those assignments are a relative description of patterns in the dataset. A traveller’s actual access can differ.</p>
-    <h3 id="looking-ahead">What the data leaves out</h3>
-    <p>Static schedules omit delays and service disruptions. The framework also leaves out fares and disability access. I’d like to explore how people interpret the limits of a map or dashboard when using it to make a decision about public services.</p>
-
+<section class="gap-hero">
+  <div class="wrap gap-hero-grid">
+    <div>
+      <p class="eyebrow">George Washington University · Fall 2025</p>
+      <h1>Mind the Gap.</h1>
+      <p class="gap-subtitle">A Machine Learning Approach to Understanding Public Transit Accessibility and Equity.</p>
+      <dl class="gap-meta">
+        <div><dt>Project</dt><dd>Collaborative graduate machine learning course project</dd></div>
+        <div><dt>Course</dt><dd>CSCI 6364, Machine Learning · Professor John Sipple</dd></div>
+        <div><dt>Presented at</dt><dd><a href="#presentation">Inter-American Development Bank headquarters, Washington, DC</a></dd></div>
+      </dl>
+      <button class="gap-motion-toggle" type="button" aria-pressed="false" hidden>Pause decorative motion</button>
+    </div>
+    <figure class="gap-network" data-gap-motion>
+      <svg viewBox="0 0 620 437" aria-hidden="true">
+        <defs><pattern id="gap-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#304e80" stroke-opacity=".17"/></pattern></defs>
+        <path d="M0 0h620v437H0z" fill="url(#gap-grid)"/>
+        <path class="gap-map-guide" d="M28 92h150l58 63h133l69-80h154M22 358h143l78-76h271l71-92M71 36v347m373-348v378M323 32v374"/>
+        <g fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="7">
+          <path id="gap-route-blue" class="gap-route gap-route-blue" pathLength="1" d="M41 111h131l106 107h123l103-107h72"/>
+          <path id="gap-route-sage" class="gap-route gap-route-sage" pathLength="1" d="M44 335h140l94-117h74l100 110h127"/>
+          <path id="gap-route-gold" class="gap-route gap-route-gold" pathLength="1" d="M71 176h114l74 93h140l103-103h73"/>
+        </g>
+        <g class="gap-stations">
+          <circle cx="41" cy="111" r="6"/><circle cx="172" cy="111" r="8"/><circle cx="278" cy="218" r="12"/><circle cx="401" cy="218" r="8"/><circle cx="504" cy="111" r="7"/><circle cx="576" cy="111" r="6"/><circle cx="184" cy="335" r="7"/><circle cx="452" cy="328" r="7"/><circle cx="579" cy="328" r="6"/><circle cx="185" cy="176" r="6"/><circle cx="399" cy="269" r="7"/><circle cx="575" cy="166" r="6"/>
+        </g>
+        <circle class="gap-train" data-track="gap-route-blue" r="7"/><circle class="gap-train" data-track="gap-route-sage" r="7"/><circle class="gap-train" data-track="gap-route-gold" r="7"/>
+      </svg>
+      <figcaption>Editorial transit illustration. The routes and stations are schematic.</figcaption>
+    </figure>
   </div>
-  <aside class="case-evidence" aria-label="Project visuals"><figure class="evidence"><img src="../../../assets/academic/transit-study.svg" width="620" height="380" alt=""><figcaption>Illustrative transit diagram</figcaption></figure></aside>
 </section>
-<div class="wrap case-next"><a href="../../#work">← Back to the archive</a></div>
+<nav class="quickbar gap-nav" aria-label="Mind the Gap case study sections"><div class="wrap quicklinks">
+  <a href="#overview">Research overview</a><a href="#approach">Methodology</a><a href="#models">Model comparison</a><a href="#findings">Findings</a><a href="#presentation">Presentation</a><a href="#limitations">Limitations</a><a href="#looking-ahead">Future research</a>
+</div></nav>
+
+<section class="wrap section" id="overview">
+  <div class="gap-split">
+    <header><p class="eyebrow">Research motivation</p><h2>Access is not <em>evenly distributed.</em></h2>
+      <svg class="gap-trace" viewBox="0 0 180 30" aria-hidden="true" data-gap-motion><path pathLength="1" d="M3 23c39-13 62-13 92-10s47 10 81-3"/></svg>
+    </header>
+    <div class="prose">
+      <p>This project investigated relative public transit accessibility and equity across census tracts in São Paulo, Brazil. We considered where scheduled transport operates, where essential services are located, and how those patterns relate to census demographics.</p>
+      <p>Hospitals, schools and grocery stores represent different everyday needs. A tract can be well connected to the transit network while still being far from the services its residents need. Looking at the network and service locations together gives a more informative picture than counting stops alone.</p>
+      <p>The analysis compares tracts under a common set of assumptions. An individual’s trip can look different depending on where and when they travel, what they can afford, and whether the route meets their access needs.</p>
+    </div>
+  </div>
+  <dl class="gap-stats" aria-label="Scope of the analysis">
+    <div><dt>Census tracts</dt><dd>26,889</dd></div><div><dt>Input features</dt><dd>37</dd></div><div><dt>Derived accessibility clusters</dt><dd>4</dd></div>
+  </dl>
+</section>
+
+<section class="gap-tint section" id="approach"><div class="wrap">
+  <header class="gap-section-title"><p class="eyebrow">Research methodology</p><h2>From schedules <em>to cluster labels.</em></h2><p>An editorial interpretation of the documented workflow. Select a stage to explore the methods.</p></header>
+  <fieldset class="gap-choice gap-pipeline">
+    <legend class="gap-sr-only">Methodology stages</legend>
+    <div class="gap-steps" data-gap-motion>
+      <label><input type="radio" name="method" id="method-data" aria-controls="method-note-data" checked><span><small>01</small>Data sources</span></label>
+      <label><input type="radio" name="method" id="method-features" aria-controls="method-note-features"><span><small>02</small>Feature engineering</span></label>
+      <label><input type="radio" name="method" id="method-reduction" aria-controls="method-note-reduction"><span><small>03</small>Dimensionality reduction</span></label>
+      <label><input type="radio" name="method" id="method-cluster" aria-controls="method-note-cluster"><span><small>04</small>Clustering</span></label>
+      <label><input type="radio" name="method" id="method-classify" aria-controls="method-note-classify"><span><small>05</small>Supervised classification</span></label>
+    </div>
+    <div class="gap-notes" aria-live="polite">
+      <article id="method-note-data"><h3>Three views of the city</h3><p><strong>GTFS</strong> supplied scheduled services and routes. <strong>OpenStreetMap</strong> supplied the locations of hospitals, schools and grocery stores. <strong>IBGE</strong>, Brazil’s national statistics agency, supplied census demographics.</p></article>
+      <article id="method-note-features"><h3>From sources to tract-level features</h3><p>The team combined transit service characteristics, demographic variables, and spatial accessibility measures into 37 inputs per tract. Features were standardized before dimensionality reduction so variables on different scales could be compared.</p></article>
+      <article id="method-note-reduction"><h3>Two ways to compress 37 features</h3><p>Principal component analysis (PCA) summarizes variance with linear combinations of features. A nonlinear autoencoder learned to compress and reconstruct the same inputs, using the architecture <strong class="gap-layer-sequence">37 → 20 → 10 → 5 → 10 → 20 → 37</strong>.</p><p>Both approaches produced five-dimensional representations. PCA had slightly lower reconstruction error on the held-out data, and the team selected it for downstream clustering because its components were interpretable and efficient to compute.</p></article>
+      <article id="method-note-cluster"><h3>Three algorithms, four final groups</h3><p>The team compared K-means, agglomerative hierarchical clustering and DBSCAN using Silhouette and Davies–Bouldin scores, alongside how interpretable the groups were. DBSCAN scored highest on Silhouette. K-means scored best on Davies–Bouldin and yielded four groups the team judged more useful to interpret, so it supplied the final labels.</p><p>The manuscript used Gemini to suggest interpretations from aggregated cluster profiles. Those descriptions helped name patterns and were separate from independent validation.</p></article>
+      <article id="method-note-classify"><h3>Predicting the labels we derived</h3><p>Supervised models learned to assign tracts to the derived accessibility groups from tract-level features. The comparison included multinomial logistic regression, random forest and neural networks with different optimizers and activations. The reported experiment used an 80% training and 20% testing split.</p></article>
+    </div>
+  </fieldset>
+</div></section>
+
+<section class="wrap section" id="models">
+  <header class="gap-section-title"><p class="eyebrow">Model comparison · Manuscript Table 3</p><h2>What the accuracy <em>actually measures.</em></h2><p>Accuracy means agreement with the accessibility-cluster assignments derived from the project data. These scores describe performance on the documented evaluation split. They do not measure how accurately a model predicts a person’s trip or how equitable a city’s transit system is.</p></header>
+  <fieldset class="gap-choice gap-models">
+    <legend class="gap-sr-only">Test accuracy for predicting derived cluster labels, 0 to 100 percent</legend>
+    <div class="gap-chart" role="group" aria-label="Select a model to read how it was evaluated">
+      <div class="gap-axis" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+      <label class="gap-chart-row"><input type="radio" name="model" id="model-logistic" aria-controls="model-note-logistic" checked><span class="gap-model-name">Logistic regression</span><span class="gap-bar" aria-hidden="true"><span style="--accuracy:99.63%"></span></span><strong>99.63%</strong></label>
+      <label class="gap-chart-row"><input type="radio" name="model" id="model-sgd" aria-controls="model-note-sgd"><span class="gap-model-name">Neural network <small>SGD + Tanh</small></span><span class="gap-bar" aria-hidden="true"><span style="--accuracy:99.46%"></span></span><strong>99.46%</strong></label>
+      <label class="gap-chart-row"><input type="radio" name="model" id="model-adam" aria-controls="model-note-adam"><span class="gap-model-name">Neural network <small>Adam + ReLU</small></span><span class="gap-bar" aria-hidden="true"><span style="--accuracy:99.14%"></span></span><strong>99.14%</strong></label>
+      <label class="gap-chart-row"><input type="radio" name="model" id="model-forest" aria-controls="model-note-forest"><span class="gap-model-name">Random forest</span><span class="gap-bar" aria-hidden="true"><span style="--accuracy:97.69%"></span></span><strong>97.69%</strong></label>
+    </div>
+    <div class="gap-notes" aria-live="polite">
+      <article id="model-note-logistic"><h3>Logistic regression</h3><p>The multinomial linear baseline had the highest reported accuracy for reproducing the derived labels on this split.</p></article>
+      <article id="model-note-sgd"><h3>Neural network · SGD + Tanh</h3><p>This configuration used stochastic gradient descent with momentum and Tanh activations. It scored highest among the neural network configurations reported in the manuscript.</p></article>
+      <article id="model-note-adam"><h3>Neural network · Adam + ReLU</h3><p>The neural network baseline used the Adam optimizer and ReLU activations. The score describes agreement with the derived labels on the evaluation split.</p></article>
+      <article id="model-note-forest"><h3>Random forest</h3><p>This model used an ensemble of 300 decision trees. It recovered most of the derived labels, with the lowest reported accuracy among the four models shown here.</p></article>
+    </div>
+  </fieldset>
+  <aside class="gap-method-note" aria-labelledby="method-consideration"><h3 id="method-consideration">A methodological consideration</h3><p>The clusters were defined from features related to those used for classification. High agreement is informative about how well the model reconstructs that grouping. Validating accessibility itself would require independent measurements, such as observed travel times or evidence about whether travellers can actually reach a service. Evaluation in another city would be a separate question.</p></aside>
+</section>
+
+<section class="gap-tint section" id="findings"><div class="wrap gap-split">
+  <header><p class="eyebrow">Findings and interpretation</p><h2>Four different <em>kinds of evidence.</em></h2></header>
+  <div>
+    <p>The team reported that central tracts tended to have higher measured access to essential services in this framework, while some peripheral areas had fewer measured transit options. These are relative patterns in the features and schedules studied. They do not establish what caused the differences.</p>
+    <dl class="gap-interpretation">
+      <div><dt>Identify relative patterns</dt><dd>Compare how scheduled transit and nearby services are distributed across tracts.</dd></div>
+      <div><dt>Group similar tracts</dt><dd>Use unsupervised clustering to group observations with similar feature profiles.</dd></div>
+      <div><dt>Predict derived labels</dt><dd>Check whether a classifier can recover those assignments on held-out tracts from the same dataset.</dd></div>
+      <div><dt>Validate accessibility</dt><dd>Compare the framework with independent observations of access and test how well it represents diverse travellers’ experiences.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="gap-dark section" id="presentation"><div class="wrap gap-split">
+  <header><p class="eyebrow">Graduate academic project presentation</p><h2>Presenting <em>Mind the Gap.</em></h2></header>
+  <div class="gap-presentation-copy"><p>I contributed to this collaborative machine learning course project and presented our work at the Inter-American Development Bank headquarters in Washington, DC.</p><p>The presentation shared the course project’s methods, results and limitations.</p></div>
+</div></section>
+
+<section class="wrap section" id="limitations">
+  <header class="gap-section-title"><p class="eyebrow">Limitations and critical reflection</p><h2>What the data <em>leaves out.</em></h2><p>Several conditions that affect whether a trip is possible sit outside the project’s inputs.</p></header>
+  <div class="gap-limit-grid">
+    <article><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M7 9h50v33H7zM7 19h50M19 4v11M45 4v11M17 28h8m6 0h8m6 0h7m-35 7h8m6 0h8"/></svg><h3>Static schedules</h3><p>GTFS describes planned services. It doesn’t show what actually ran on a particular day.</p></article>
+    <article><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 32h14l11-12h10m9 0h10M37 12l-8 18m17-18-8 18M10 29v6m43-18v6"/></svg><h3>Delays and disruptions</h3><p>Missed connections, cancelled trips and delays can make a scheduled journey impractical.</p></article>
+    <article><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M6 11h52v9c-8 0-8 8 0 8v9H6v-9c8 0 8-8 0-8zM38 13v5m0 5v4m0 5v3M17 20h12m-12 7h8"/></svg><h3>Fare affordability</h3><p>A service can be geographically close and still be out of reach if the total fare is unaffordable.</p></article>
+    <article><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 41h54M6 35h13l15-17h22M14 33V15h22M24 15v10M43 18v17m12-17v17"/></svg><h3>Disability access</h3><p>The analysis did not model step-free routes, station access or other disability-related constraints.</p></article>
+  </div>
+</section>
+
+<section class="gap-dark section" id="looking-ahead"><div class="wrap gap-split">
+  <header><p class="eyebrow">Future HCI research</p><h2>Beyond <em>the prediction.</em></h2></header>
+  <div class="prose"><p class="gap-research-question">How can we design data-driven interfaces that help people understand not only what a model predicts, but also what it cannot tell them?</p>
+    <p>I’d like to study how people read accessibility maps and use decision-support tools when the data is incomplete. That could mean asking people with different travel and access needs to interpret the same map, then comparing ways of communicating uncertainty and missing information.</p><p>These are future research interests in human-centered computing, accessible information design, appropriate trust and inclusive technology. I’m interested in what happens when people use these outputs to make decisions about services that affect their communities.</p>
+  </div>
+</div></section>
+<nav class="wrap gap-end" aria-label="More academic work"><a href="../iris/">← Previous case study · I.R.I.S.</a><a href="../../#work">Return to The Thinker</a><a href="../spotify-ish/">Next case study · Spotify-ish →</a></nav>
 </main>
 <footer class="site-footer" id="contact"><div class="wrap">
   <p>Sumairah Rahman · The Thinker</p>
