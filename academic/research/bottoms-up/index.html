@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-folder-theme="thinker">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BottomsUp! | Sumairah Rahman</title>
+<meta name="description" content="A collaborative Human-Computer Interaction project exploring event discovery and group planning.">
+<meta property="og:title" content="BottomsUp! | Sumairah Rahman">
+<meta property="og:description" content="From FigJam and paper sketches to a functional React Native prototype.">
+<link rel="canonical" href="https://sumairahrahman.com/academic/research/bottoms-up/">
+<link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../css/editorial.css">
+<link rel="stylesheet" href="../../../css/academic.css">
+<link rel="stylesheet" href="../../../css/bottoms-up.css">
+<script type="module" src="../../../js/bottoms-up.js"></script>
+</head>
+<body class="academic bu-case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap masthead">
+  <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
+  <nav class="site-nav" aria-label="Portfolio worlds"><a href="../../">The Thinker</a><a href="../../../professional/">The Builder</a><a href="../../../about/">The Human</a></nav>
+</div></header>
+<main id="main" tabindex="-1">
+
+<section class="bu-hero" id="overview">
+  <div class="wrap bu-hero-grid">
+    <div><p class="eyebrow">The George Washington University · Fall 2025</p><h1>BottomsUp!</h1>
+      <p class="bu-subtitle">Less planning. More living.</p>
+      <p>A collaborative mobile application exploring how people discover events, coordinate plans and make social decisions together.</p>
+      <p class="bu-course">CSCI 6561 — Human-Computer Interaction<br>Collaborative high-fidelity mobile prototype</p>
+      <div class="actions"><a class="bu-primary" href="#exhibit">Try the reconstruction <span aria-hidden="true">↘</span></a><button class="bu-motion-toggle" type="button" aria-pressed="false" hidden>Pause decorative motion</button></div>
+    </div>
+    <figure class="bu-hero-figure" data-bu-motion><div class="bu-card-illustration" aria-hidden="true">
+  <div class="bu-sketch-orbit"></div>
+  <div class="bu-hero-card bu-card-back"><div class="bu-art bu-art-film"></div><span>Film on the lawn</span><small>Tomorrow · Outdoor screening</small></div>
+  <div class="bu-hero-card bu-card-middle"><div class="bu-art bu-art-print"></div><span>Open print studio</span><small>Today · Workshop</small></div>
+  <div class="bu-hero-card bu-card-swipe bu-card-yes"><div class="bu-art bu-art-music"></div><span>Courtyard sessions</span><small>Today · Live music</small><b>✓ Yes</b></div>
+  <div class="bu-hero-card bu-card-swipe bu-card-no"><div class="bu-art bu-art-film"></div><span>Film on the lawn</span><small>Tomorrow · Outdoor screening</small><b>× Skip</b></div>
+</div>
+<figcaption>Illustrated event cards inspired by the original prototype.</figcaption></figure>
+  </div>
+</section>
+<nav class="quickbar bu-nav" aria-label="BottomsUp! case study sections"><div class="wrap quicklinks"><a href="#overview">Overview</a><a href="#motivation">Motivation</a><a href="#process">Design process</a><a href="#contributions">My contributions</a><a href="#exhibit">Interactive application</a><a href="#evidence">Original evidence</a><a href="#technical">Implementation</a><a href="#reflection">Reflection</a><a href="#future">Future research</a></div></nav>
+
+<section class="wrap section bu-split" id="motivation">
+  <header><p class="eyebrow">Design motivation</p><h2>Making plans shouldn’t be <em>another chore.</em></h2></header>
+  <div class="prose"><p>Finding a local event and making a plan are different tasks. On your own, you might want to scan what’s nearby, keep an interesting event for later, or decide to go. In a group, you also need to communicate preferences and see which ideas moved forward.</p><p>BottomsUp! explored keeping those decisions connected, from discovery and saved events through voting and a shared summary.</p><p class="bu-expressive">How can an interface make social planning feel easier, more intuitive and less overwhelming?</p></div>
+</section>
+
+<section class="section bu-peach" id="process"><div class="wrap bu-split">
+  <header><p class="eyebrow">Iterative design</p><h2>From a sketch <em>to something we could use.</em></h2><p>Classroom feedback revealed that our initial Figma prototype couldn’t represent some of the interactions we wanted to explore. We changed course and built the flows in React Native.</p>
+    <figure class="bu-notebook" data-bu-motion><svg viewBox="0 0 340 164" aria-hidden="true"><path d="M15 19l103-6 5 115-104 7zM28 38l68-3m-66 19 70-3m-67 20 46-3m-43 18 23-1M141 81q43-29 75-1m-11-17 12 17-17 10M244 18l75 4-5 119-75-4zM250 37l60 3-3 57-60-3zm3 72 45 2m-45 10 25 1"/></svg><figcaption>Editorial sketch of the shift from paper to an interactive screen.</figcaption></figure>
+  </header>
+  <div class="bu-timeline" data-bu-motion>    <details name="bu-stages" open><summary><span class="eyebrow">01</span>FigJam brainstorming</summary><p>We used an open FigJam session to gather ideas before committing to a particular interface.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">02</span>Audience and feature exploration</summary><p>We discussed who would use the app, which planning tasks mattered, and what visual style would fit.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">03</span>Paper prototypes</summary><p>We sketched early flows on paper so the team could change how people moved through the app before investing in detailed screens.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">04</span>Low-fidelity sketches</summary><p>We worked through screen layouts and navigation with whiteboard sketches and early wireframes.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">05</span>Structured Figma wireframes</summary><p>We brought the screens together in Figma to examine how discovery and group planning might work as a single experience.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">06</span>In-class feedback</summary><p>Classroom feedback prompted us to reconsider how the interactions were represented, particularly where a static prototype could only suggest behaviour.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">07</span>Limits of the Figma prototype</summary><p>Our initial Figma approach couldn’t express some of the interactions we had designed. This was a limitation of our prototype approach, and it changed what we chose to build.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">08</span>Pivot to React Native</summary><p>We moved the project into React Native so we could implement the interactions and see how they behaved as a working flow.</p></details>
+    <details name="bu-stages"><summary><span class="eyebrow">09</span>High-fidelity prototype</summary><p>The resulting course prototype demonstrated individual event browsing, saved events, group planning, and a chat summary.</p></details></div>
+</div></section>
+
+<section class="wrap section bu-split" id="contributions">
+  <header><p class="eyebrow">Individual contributions</p><h2>My part <em>in the build.</em></h2><p>I worked with Alice Dragnea and Krithika Sangireddy on the collaborative design and prototype.</p></header>
+  <dl class="bu-credit">
+    <div><dt>Credited in the project recording</dt><dd>HomeScreen, EventCard, About, Saved, Settings and Events. My work covered interface development for browsing and presenting events, along with supporting screens and event content.</dd></div>
+    <div><dt>Visible in my development branch</dt><dd>An event-browsing screen with category filtering, a reusable swipeable card, tab navigation and an earlier Saved screen populated with mock events.</dd></div>
+    <div><dt>Team-developed flows</dt><dd>We worked together on the design decisions. The integrated group-planning and chat flows were team work. The recording credits Alice for chat components and Krithika for feed, navigation and event-detail components.</dd></div>
+  </dl>
+</section>
+
+<section class="section bu-exhibition" id="exhibit"><div class="wrap bu-split">
+  <header><p class="eyebrow">Interactive application</p><h2>Make a plan. <em>See what happens.</em></h2><p>Browser-based reconstruction of the original React Native application. Try the individual flow to browse, save and RSVP. In Groups, try voting on events and sending the positive selections to a sample chat.</p><p>The events and group are fictional. Actions stay in this browser session. RSVPs and shares are simulations.</p>
+    <button class="bu-reset" type="button" data-bu-reset hidden>Reset demo</button>
+  </header>
+  <div class="bu-phone" aria-label="BottomsUp! interactive demonstration">
+    <div class="bu-phone-brand"><strong>BottomsUp!</strong><span>Local demo</span></div>
+    <div id="bu-app" class="bu-app"></div>
+    <p class="bu-app-status" id="bu-status" role="status"></p>
+    <noscript><p class="bu-no-script">The interactive demo requires JavaScript. <a href="#evidence">Browse the original app screenshots</a>, or read the two flows in the <a href="#technical">implementation section</a>.</p></noscript>
+  </div>
+</div></section>
+
+<section class="wrap section" id="evidence">
+  <header class="bu-section-head"><p class="eyebrow">Original application evidence</p><h2>Inside the <em>native prototype.</em></h2><p>App-only crops from the original team recording. The application footage documents the integrated prototype. The demo above uses separate, fictional content.</p></header>
+  <div class="bu-gallery">    <figure><a href="../../../assets/academic/bottoms-up/discovery.jpg" data-bu-enlarge data-caption="Event discovery"><img src="../../../assets/academic/bottoms-up/discovery.jpg" width="281" height="575" loading="lazy" alt="Original For You event feed with stacked charcoal event rows."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Event discovery</figcaption></figure>
+    <figure><a href="../../../assets/academic/bottoms-up/details.jpg" data-bu-enlarge data-caption="Event details"><img src="../../../assets/academic/bottoms-up/details.jpg" width="281" height="329" loading="lazy" alt="Original detail view with reserve, save and share controls."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Event details</figcaption></figure>
+    <figure><a href="../../../assets/academic/bottoms-up/saved.jpg" data-bu-enlarge data-caption="Saved events"><img src="../../../assets/academic/bottoms-up/saved.jpg" width="281" height="559" loading="lazy" alt="Original Saved screen with distinct Saved and RSVP tabs."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Saved events</figcaption></figure>
+    <figure><a href="../../../assets/academic/bottoms-up/groups.jpg" data-bu-enlarge data-caption="Groups"><img src="../../../assets/academic/bottoms-up/groups.jpg" width="281" height="267" loading="lazy" alt="Original Groups view with controls to create or join a group."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Groups</figcaption></figure>
+    <figure><a href="../../../assets/academic/bottoms-up/planning.jpg" data-bu-enlarge data-caption="Swipe-based planning"><img src="../../../assets/academic/bottoms-up/planning.jpg" width="281" height="427" loading="lazy" alt="Original Plan screen with the All, Today, Tomorrow and Later filters above an event card."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Swipe-based planning</figcaption></figure>
+    <figure><a href="../../../assets/academic/bottoms-up/summary.jpg" data-bu-enlarge data-caption="Group chat summary"><img src="../../../assets/academic/bottoms-up/summary.jpg" width="227" height="255" loading="lazy" alt="Original chat excerpt showing summaries for selected events."><span>Enlarge <span aria-hidden="true">↗</span></span></a><figcaption>Group chat summary</figcaption></figure></div>
+</section>
+
+<section class="section bu-peach" id="technical"><div class="wrap">
+  <header class="bu-section-head"><p class="eyebrow">Technical implementation</p><h2>Two paths <em>through one app.</em></h2><p>React Native and Expo let us implement gesture handling and render the effects of a choice across screens. The available branch shows JSX and TypeScript files, local component state, Expo Router tabs, and a reusable swipeable event card.</p><p>The original recording and report document the integrated prototype. The public branches show development snapshots. <a href="https://github.com/Alice-Dragnea/foggy-bottom-events-app/tree/sumairah">Inspect my development branch</a>.</p></header>
+  <h3 class="bu-lane-title">Individual discovery</h3>
+  <div class="bu-arch-lane" data-bu-motion><details name="bu-arch-0"><summary>Event discovery</summary><p>A React Native event feed displays event cards. The individual branch shows category filtering and a reusable swipeable card.</p></details><details name="bu-arch-0"><summary>Event details</summary><p>The integrated recording shows an event detail view with reserve, save and share actions.</p></details><details name="bu-arch-0"><summary>Saved events / RSVP</summary><p>The earlier branch contains a Saved screen with mock data. The integrated recording and report show separate saved and RSVP states and filtering.</p></details></div>
+  <h3 class="bu-lane-title">Collaborative planning</h3>
+  <div class="bu-arch-lane" data-bu-motion><details name="bu-arch-1"><summary>Planning group</summary><p>The team prototype starts a session from a selected planning group.</p></details><details name="bu-arch-1"><summary>Swipe-based voting</summary><p>A left or right gesture records a no or yes vote. The browser reconstruction also exposes those choices as named buttons.</p></details><details name="bu-arch-1"><summary>Selected events</summary><p>Positive votes determine which events appear in the planning summary.</p></details><details name="bu-arch-1"><summary>Group chat summary</summary><p>The recording shows selected-event summaries in the group conversation. Alice’s branch documents work on the group-chat route and components.</p></details></div>
+</div></section>
+
+<section class="wrap section" id="reflection">
+  <div class="bu-split">
+    <header><p class="eyebrow">HCI course reflection</p><h2>What this project <em>taught me about design.</em></h2></header>
+    <div class="prose"><p>The course made me pay closer attention to how an interaction feels to the person using it. BottomsUp! put that into practice. We had to listen to feedback, let go of parts of an approach we liked, and support each other through a technically harder pivot.</p><p>Working on the prototype also made me think more carefully about what an interface communicates after an action. If someone saves an event, they should be able to tell that their choice mattered and find a way back if it was a mistake.</p></div>
+  </div>
+  <figure class="bu-quote"><blockquote>“Something that looks beautiful to us as designers may not be intuitive or meaningful to users.”</blockquote><figcaption>Sumairah Rahman — HCI course reflection, 2025.</figcaption></figure>
+  <div class="bu-split bu-feedback">
+    <div><h3>What does a save feel like?</h3><p>This is a new illustrative design exploration. Try the same action with quiet feedback and with a visible saved state. Clear status can support confidence, and undo makes an accidental choice easier to recover from. These effects have not been formally evaluated here.</p></div>
+    <div class="bu-feedback-demo"><fieldset><legend>Choose a feedback design</legend><label><input name="bu-feedback" type="radio" value="quiet" checked> A · Minimal feedback</label><label><input name="bu-feedback" type="radio" value="clear"> B · Confirmation and undo</label></fieldset><strong>Courtyard sessions</strong><button type="button" data-bu-feedback-save disabled>Save event</button><p data-bu-feedback-status role="status"></p><button type="button" data-bu-feedback-undo hidden>Undo save</button><button type="button" data-bu-feedback-reset disabled>Reset comparison</button></div>
+  </div>
+</section>
+
+<section class="section bu-exhibition" id="future"><div class="wrap bu-split">
+  <header><p class="eyebrow">Future HCI research</p><h2>Designing for decisions, <em>not just interactions.</em></h2></header>
+  <div class="prose"><p>I’d like to investigate how gestures change which options people consider, and when reducing effort helps a decision or encourages someone to rush it. Immediate feedback raises another question: does it give people confidence in what they chose, or only confidence that the system accepted the action?</p><p>Group planning makes those questions more complex. A future study could compare how different voting and summary interfaces represent competing preferences, including for people who can’t use swipe gestures.</p></div>
+</div></section>
+<nav class="wrap bu-end" aria-label="More academic work"><a href="../mind-the-gap/">← Previous case study · Mind the Gap</a><a href="../../#work">Return to The Thinker</a><a href="../spotify-ish/">Next case study · Spotify-ish →</a></nav>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Sumairah Rahman · The Thinker</p><div class="footer-links"><a href="mailto:Sumairahrahman02@gmail.com">Email</a><a href="https://github.com/Sumairah1113">GitHub</a><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></div></div></footer>
+<dialog class="bu-viewer" aria-labelledby="bu-viewer-title"><div><header><p id="bu-viewer-title">Project screenshot</p><form method="dialog"><button type="submit">Close ×</button></form></header><img alt=""></div></dialog>
+</body>
+</html>
