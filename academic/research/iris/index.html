@@ -4,56 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I.R.I.S. | Sumairah Rahman</title>
-<meta name="description" content="Conversational desktop computing through speech, text and generative AI.">
-<meta name="theme-color" content="#101d38">
+<meta name="description" content="I.R.I.S. is an Amity University capstone exploring conversational desktop computing through speech, text and generative AI.">
+<meta name="theme-color" content="#0c1628">
 <link rel="canonical" href="https://sumairahrahman.com/academic/research/iris/">
 <meta property="og:title" content="I.R.I.S. | Sumairah Rahman">
-<meta property="og:description" content="Conversational desktop computing through speech, text and generative AI.">
+<meta property="og:description" content="Design, technical implementation and research reflection from my undergraduate capstone on conversational desktop computing.">
 <meta property="og:url" content="https://sumairahrahman.com/academic/research/iris/">
 <link rel="icon" href="../../../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../../css/editorial.css">
 <link rel="stylesheet" href="../../../css/academic.css">
+<link rel="stylesheet" href="../../../css/iris.css">
+<script defer src="../../../js/iris.js"></script>
 </head>
-<body class="academic">
+<body class="academic iris-case">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap masthead">
   <a class="wordmark" href="../../../" aria-label="Sumairah Rahman, portfolio desktop">sr.</a>
   <nav class="site-nav" aria-label="Portfolio worlds">
-    <a href="../../../academic/" >The Thinker</a>
+    <a href="../../">The Thinker</a>
     <a href="../../../professional/">The Builder</a>
     <a href="../../../about/">The Human</a>
   </nav>
 </div></header>
 <main id="main" tabindex="-1">
-
-<section class="hero project-hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">Amity University · 2023–2024</p><h1>I.R.I.S.</h1><p class="case-subtitle">Intelligent Reference Interface System</p></div>
-  <div class="hero-aside"><p class="eyebrow">Collaborative undergraduate B.Tech. capstone</p><p>Conversational desktop computing through speech, text and generative AI.</p></div>
-</div></section>
-<nav class="quickbar" aria-label="Case study navigation"><div class="wrap quicklinks"><a href="../../#work">← Selected academic work</a><a href="#overview">Overview</a><a href="#approach">Technical approach</a><a href="#looking-ahead">Looking ahead</a></div></nav>
-<section class="wrap section case-layout" id="overview">
-  <div class="prose">
-    <h2>From command to conversation.</h2>
-    <p>I.R.I.S. explored how a personal desktop assistant could let someone speak or type a request and receive a useful response. I built the capstone with Ashwin Kumar Shrivastava under the supervision of Dr. Supriya Raheja.</p>
-    <h3>My contributions</h3>
-    <p>I originated the concept and project vision, developed the branding and interface, and built the Figma prototype. I contributed to the background research, literature review, manuscript, capstone report and technical implementation. I also presented the work at MMCITRE 2024.</p>
-    <h3 id="approach">Technical approach</h3>
-    <p>The prototype combined Python, speech recognition, the OpenAI API and text-to-speech with a front-end interface. The Figma flow explored onboarding, suggested prompts and a conversation combining text and voice input.</p>
-    <h3>Conference presentation</h3>
-    <p>The project was accepted for oral presentation at MMCITRE 2024, hosted by Manipal University Jaipur, May 29–31, 2024. Manuscript ID <code>MMCITRE2024/033</code>.</p>
-    <h3 id="looking-ahead">A future I.R.I.S. 2.0</h3>
-    <p>The original code is unavailable and the archived evaluation cannot be independently reproduced. A proposed independent reimplementation would let me test whether people can tell when the assistant has misheard them, recover from errors, and choose when to switch between voice and text.</p>
-
+<section class="iris-hero" id="overview">
+  <div class="wrap iris-hero-grid">
+    <div class="iris-intro">
+      <p class="eyebrow">Amity University · Undergraduate capstone · 2023–2024</p>
+      <h1>I.R.I.S.</h1>
+      <p class="iris-title">Intelligent Reference Interface System</p>
+      <p class="iris-question">What if interacting with a computer felt more like a conversation?</p>
+      <p>I.R.I.S. was a personal desktop assistant prototype that explored using speech, text and generative AI to make everyday computer interaction more intuitive.</p>
+      <dl class="iris-hero-meta">
+        <div><dt>Project</dt><dd>Collaborative B.Tech. capstone</dd></div>
+        <div><dt>My role</dt><dd>Concept, design, research and partial implementation</dd></div>
+        <div><dt>Presented at</dt><dd><a href="#conference">MMCITRE 2024 · Oral presentation</a></dd></div>
+      </dl>
+      <button class="iris-motion-toggle" type="button" aria-pressed="false" hidden>Pause decorative motion</button>
+    </div>
+    <figure class="iris-radar" data-iris-motion>
+      <svg viewBox="0 0 500 500" fill="none" aria-hidden="true">
+        <path class="iris-crosshair" d="M22 250h456M250 22v456M69 69l362 362M431 69 69 431"/>
+        <circle class="iris-fixed-ring" cx="250" cy="250" r="205"/>
+        <circle class="iris-fixed-ring" cx="250" cy="250" r="116"/>
+        <circle class="iris-spin iris-spin-outer" cx="250" cy="250" r="224" pathLength="360" stroke-dasharray="1 5"/>
+        <circle class="iris-spin iris-spin-mid" cx="250" cy="250" r="178" pathLength="360" stroke-dasharray="95 22 37 16 55 26 79 30"/>
+        <circle class="iris-spin iris-spin-inner" cx="250" cy="250" r="141" pathLength="360" stroke-dasharray="56 17 59 18 85 29 67 29"/>
+        <path class="iris-register" d="M17 32V17h16m434 0h16v15M17 468v15h16m434 0h16v-15"/>
+      </svg>
+      <img src="../../../assets/academic/iris/brand.png" width="150" height="209" alt="Original gold I.R.I.S. brand mark">
+    </figure>
   </div>
-  <aside class="case-evidence" aria-label="Project visuals"><figure class="evidence"><img src="../../../assets/academic/iris-flow.jpg" width="828" height="539" alt="I.R.I.S. interface flow from the original project report"><figcaption>I.R.I.S. · Original branding and Figma interface flow</figcaption></figure><figure class="evidence"><img src="../../../assets/academic/iris-implementation.jpg" width="742" height="464" loading="lazy" alt="The project’s implementation flow from Python and the OpenAI API through the interface and speech engine"><figcaption>Original implementation diagram from the capstone report.</figcaption></figure>
-<figure class="evidence"><img src="../../../assets/academic/iris-desktop.jpg" width="720" height="673" loading="lazy" alt="Original I.R.I.S. desktop prototype with an input field and Ask, Send and Delete controls"><figcaption>Original desktop prototype. The interface study above shows a separate Figma design.</figcaption></figure>
-</aside>
 </section>
-<div class="wrap case-next"><a href="../../#work">← Back to the archive</a></div>
+<nav class="quickbar iris-nav" aria-label="I.R.I.S. case study sections"><div class="wrap quicklinks">
+  <a href="../../#work">← The Thinker</a><a href="#overview">Overview</a><a href="#motivation">Research motivation</a><a href="#contributions">My contributions</a><a href="#design">Original design</a><a href="#approach">Technical approach</a><a href="#conference">Conference</a><a href="#reflection">Reflection</a><a href="#looking-ahead">Future work</a>
+</div></nav>
+
+<section class="wrap section iris-split" id="motivation">
+  <header><p class="eyebrow">Research motivation</p><h2>From command <em>to conversation.</em></h2>
+    <svg class="iris-annotation" viewBox="0 0 160 27" aria-hidden="true"><path d="M3 18C44 6 84 6 155 13m-79 9c24-5 48-5 73-3"/></svg>
+  </header>
+  <div class="prose">
+    <p>Command-based interfaces can make people learn a system’s vocabulary before they can ask it for help. I wanted to explore what changes when someone can say or type a request in their own words and receive an answer as text or speech.</p>
+    <p>As an undergraduate studying computer science with a focus on multimedia, I was interested in how visual design, sound and software could work together in a single interaction. I.R.I.S. gave me a way to bring those interests into the same project.</p>
+    <h3>What we investigated</h3>
+    <p>The capstone’s literature review looked at Siri and Alexa as examples of voice interaction for routine tasks, and at ChatGPT as an example of more open-ended dialogue. We considered where conversational tools can lose context, why people may have to repeat requests, and what privacy questions voice interaction raises. Those concerns helped frame the prototype’s combination of speech recognition, text-to-speech and generative AI.</p>
+  </div>
+</section>
+
+<section class="iris-tint section" id="contributions"><div class="wrap iris-split">
+  <header><p class="eyebrow">Individual contributions</p><h2>What I brought <em>to the project.</em></h2>
+    <p>I completed the capstone with Ashwin Kumar Shrivastava under the supervision of Dr. Supriya Raheja.</p>
+  </header>
+  <dl class="iris-credits">
+    <div><dt>Concept and identity</dt><dd>Originated the project concept and vision, shaped the creative direction, and designed the I.R.I.S. branding.</dd></div>
+    <div><dt>Interface and prototype</dt><dd>Designed the interface and built the Figma prototypes. Contributed to parts of the technical implementation.</dd></div>
+    <div><dt>Research and writing</dt><dd>Conducted background research and literature review, wrote the academic manuscript, and prepared the capstone report as part of the collaboration.</dd></div>
+    <div><dt>Presentation</dt><dd>Presented the work at MMCITRE 2024.</dd></div>
+  </dl>
+</div></section>
+
+<section class="iris-dark section" id="design"><div class="wrap">
+  <header class="iris-section-head"><p class="eyebrow">Original design</p><h2>The interface <em>we imagined.</em></h2>
+    <p>The Figma prototype explored how someone might enter the assistant, discover what to ask, and carry on a conversation. The <a href="#desktop-prototype">desktop prototype</a> had a separate interface.</p>
+  </header>
+  <figure class="iris-evidence iris-flow">
+    <a class="iris-image-link" href="../../../assets/academic/iris-flow.jpg" data-enlarge data-caption="Original Figma interface flow from the capstone report.">
+      <img src="../../../assets/academic/iris-flow.jpg" width="828" height="539" loading="lazy" alt="Four linked Figma screens showing I.R.I.S. branding, onboarding, suggested prompts and a sample conversation">
+      <span>Enlarge original Figma flow <span aria-hidden="true">↗</span></span>
+    </a>
+    <figcaption>Original branding and Figma interface flow from the capstone report.</figcaption>
+  </figure>
+  <div class="iris-screen-grid">
+    <figure><a class="iris-image-link" href="../../../assets/academic/iris/branding.jpg" data-enlarge data-caption="Branding · The original opening screen."><img src="../../../assets/academic/iris/branding.jpg" width="165" height="354" loading="lazy" alt="Opening screen with the gold I.R.I.S. logo"><span>Enlarge branding <span aria-hidden="true">↗</span></span></a><figcaption>01 · Branding</figcaption></figure>
+    <figure><a class="iris-image-link" href="../../../assets/academic/iris/onboarding.jpg" data-enlarge data-caption="Onboarding · A greeting introduces the assistant."><img src="../../../assets/academic/iris/onboarding.jpg" width="165" height="354" loading="lazy" alt="Onboarding screen with a greeting and search field"><span>Enlarge onboarding <span aria-hidden="true">↗</span></span></a><figcaption>02 · Onboarding</figcaption></figure>
+    <figure><a class="iris-image-link" href="../../../assets/academic/iris/prompts.jpg" data-enlarge data-caption="Suggested prompts · The interface offers examples of what to ask."><img src="../../../assets/academic/iris/prompts.jpg" width="165" height="354" loading="lazy" alt="Suggested prompts for weather, an alarm and a quiz"><span>Enlarge prompts <span aria-hidden="true">↗</span></span></a><figcaption>03 · Suggested prompts</figcaption></figure>
+    <figure><a class="iris-image-link" href="../../../assets/academic/iris/conversation.jpg" data-enlarge data-caption="Conversation · The Figma design shows an example exchange."><img src="../../../assets/academic/iris/conversation.jpg" width="165" height="354" loading="lazy" alt="Chat design with separate message bubbles for the user and assistant"><span>Enlarge conversation <span aria-hidden="true">↗</span></span></a><figcaption>04 · Conversation</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="wrap section" id="approach">
+  <header class="iris-section-head"><p class="eyebrow">Technical approach</p><h2>How a request <em>became a response.</em></h2><p>This simplified editorial diagram interprets the documented prototype. Select a step to see its role.</p></header>
+  <fieldset class="iris-choice iris-architecture">
+    <legend class="iris-visually-hidden">Explore the conceptual system flow</legend>
+    <div class="iris-steps" data-iris-motion>
+      <label><input type="radio" name="architecture" id="step-input" aria-controls="note-input" checked><span><small>01</small>User input</span></label>
+      <label><input type="radio" name="architecture" id="step-processing" aria-controls="note-processing"><span><small>02</small>Input processing</span></label>
+      <label><input type="radio" name="architecture" id="step-python" aria-controls="note-python"><span><small>03</small>Python and AI integration</span></label>
+      <label><input type="radio" name="architecture" id="step-output" aria-controls="note-output"><span><small>04</small>Text or spoken response</span></label>
+    </div>
+    <div class="iris-notes" aria-live="polite">
+      <article id="note-input"><h3>User input</h3><p>A person starts with a spoken or typed request. These two routes let the project explore how someone might ask for help without learning a command syntax.</p></article>
+      <article id="note-processing"><h3>Input processing</h3><p>Speech recognition converts spoken input to text. Typed input already supplies text for the application to handle.</p></article>
+      <article id="note-python"><h3>Python and AI integration</h3><p>The Python application connects interaction handling to the OpenAI API, which generates a text response to the request.</p></article>
+      <article id="note-output"><h3>Text or spoken response</h3><p>The interface presents the response as text. Text-to-speech provides a way to hear it aloud.</p></article>
+    </div>
+  </fieldset>
+  <figure class="iris-evidence iris-original-diagram">
+    <a class="iris-image-link" href="../../../assets/academic/iris-implementation.jpg" data-enlarge data-caption="Original implementation diagram from the capstone report.">
+      <img src="../../../assets/academic/iris-implementation.jpg" width="742" height="464" loading="lazy" alt="The original implementation flowchart links Python and the OpenAI API to the interface and speech engine">
+      <span>Enlarge original diagram <span aria-hidden="true">↗</span></span>
+    </a>
+    <figcaption>Original implementation diagram from the capstone report.</figcaption>
+  </figure>
+</section>
+
+<section class="iris-tint section" id="desktop-prototype"><div class="wrap iris-split">
+  <header><p class="eyebrow">Implemented prototype</p><h2>The desktop <em>we built.</em></h2>
+    <p>This original screenshot shows the desktop prototype’s input and response areas, alongside its Ask, Send and Delete controls. The Figma flow covers a broader design exploration, and some of those concepts remained in Figma.</p>
+    <p>The original application source is unavailable.</p>
+  </header>
+  <figure class="iris-evidence">
+    <a class="iris-image-link" href="../../../assets/academic/iris-desktop.jpg" data-enlarge data-caption="Original desktop prototype screenshot."><img src="../../../assets/academic/iris-desktop.jpg" width="720" height="673" loading="lazy" alt="Original I.R.I.S. desktop window with an input field and Ask, Send and Delete buttons"><span>Enlarge desktop screenshot <span aria-hidden="true">↗</span></span></a>
+    <figcaption>Original I.R.I.S. desktop prototype.</figcaption>
+  </figure>
+</div></section>
+
+<section class="iris-dark section" id="conference"><div class="wrap iris-split">
+  <header><p class="eyebrow">Oral conference presentation</p><h2>MMCITRE <em>2024.</em></h2>
+    <p><strong>I.R.I.S.: Intelligent Reference Interface System</strong></p>
+    <p>Accepted for oral presentation and presented at the 4th International Conference on Mathematical Modeling, Computational Intelligence Techniques and Renewable Energy.</p>
+    <dl class="iris-conference-meta">
+      <div><dt>Host</dt><dd>Manipal University Jaipur, India</dd></div>
+      <div><dt>Dates</dt><dd>May 29–31, 2024</dd></div>
+      <div><dt>Manuscript ID</dt><dd><code>MMCITRE2024/033</code></dd></div>
+    </dl>
+  </header>
+  <figure class="iris-evidence iris-letter"><a class="iris-image-link" href="../../../assets/academic/iris/conference-excerpt.jpg" data-enlarge data-caption="Cropped acceptance letter showing the conference, manuscript ID and oral presentation decision."><img src="../../../assets/academic/iris/conference-excerpt.jpg" width="548" height="548" loading="lazy" alt="Excerpt from the official MMCITRE 2024 invitation confirming I.R.I.S. was accepted for oral presentation"><span>Enlarge acceptance excerpt <span aria-hidden="true">↗</span></span></a>
+    <figcaption>Cropped original acceptance letter. The excerpt omits contact details, payment information and signatures.</figcaption>
+  </figure>
+</div></section>
+
+<section class="wrap section iris-split" id="reflection">
+  <header><p class="eyebrow">Research reflection</p><h2>What would I do <em>differently today?</em></h2>
+    <p>I would start with how people notice and recover from a misunderstanding. A response can sound fluent even when the assistant has guessed the wrong person, time or task.</p>
+    <p>I’d explore when to ask a clarifying question, how to make an interpretation visible before acting, and how letting people choose voice or text might improve accessibility and control.</p>
+  </header>
+  <div class="iris-comparison">
+    <p class="eyebrow">Proposed illustrative design experiment</p>
+    <p>The examples below are hypothetical. They create no reminders and report no research findings.</p>
+    <p class="iris-example"><strong>User request</strong> “Remind me about the meeting later.”</p>
+    <fieldset class="iris-choice iris-response">
+      <legend class="iris-visually-hidden">Compare two hypothetical assistant responses</legend>
+      <div class="iris-response-options">
+        <label><input type="radio" name="response" id="response-assume" aria-controls="note-assume" checked><span>A · Assume a time</span></label>
+        <label><input type="radio" name="response" id="response-clarify" aria-controls="note-clarify"><span>B · Ask for clarification</span></label>
+      </div>
+      <div class="iris-notes" aria-live="polite">
+        <article id="note-assume"><h3>Assume a time</h3><p>“I’ll remind you at 5 p.m.”</p><p>The reply sounds decisive while leaving the meeting and time unconfirmed.</p></article>
+        <article id="note-clarify"><h3>Ask for clarification</h3><p>“Which meeting do you mean, and when would you like the reminder?”</p><p>The reply makes both uncertainties visible and gives the person a chance to resolve them.</p></article>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="iris-tint section" id="limitations"><div class="wrap iris-split">
+  <header><p class="eyebrow">Limitations</p><h2>What the archive <em>can show.</em></h2></header>
+  <div class="prose"><p>The design flow, implementation diagram and desktop screenshot document different stages of the work. They give a record of the design and prototype, while leaving open which of the proposed interactions could be tested end to end.</p><p>The original source code is unavailable, and the archived evaluation cannot currently be reproduced independently. A future evaluation would need documented tasks, a reproducible method and a way to distinguish speech-recognition errors from interpretation errors.</p></div>
+</div></section>
+
+<section class="iris-dark section" id="looking-ahead"><div class="wrap iris-split">
+  <header><p class="eyebrow">Proposed future work</p><h2>I.R.I.S. <em>2.0.</em></h2></header>
+  <div class="prose"><p>I would revisit the concept in a separate, independent codebase. My focus would be human–AI interaction: how an assistant communicates what it understood, how context shapes a request, and how people can correct or override what the system proposes.</p><p>That would give me a way to investigate transparency, appropriate trust, accessibility and human agency through decisions people actually make in a conversational interface.</p></div>
+</div></section>
+<nav class="wrap iris-end" aria-label="More academic work"><a href="../../#work">← Return to The Thinker</a><a href="../mind-the-gap/">Next case study · Mind the Gap →</a></nav>
 </main>
 <footer class="site-footer" id="contact"><div class="wrap">
   <p>Sumairah Rahman · The Thinker</p>
   <div class="footer-links"><a href="mailto:Sumairahrahman02@gmail.com">Email</a><a href="https://github.com/Sumairah1113">GitHub</a><a href="https://www.linkedin.com/in/sumairahrahman/">LinkedIn</a></div>
 </div></footer>
+<dialog class="iris-viewer" aria-labelledby="iris-viewer-label">
+  <div class="iris-viewer-inner">
+    <div class="iris-viewer-bar"><p id="iris-viewer-label">Project image</p><form method="dialog"><button type="submit">Close <span aria-hidden="true">×</span></button></form></div>
+    <img alt="">
+  </div>
+</dialog>
 </body>
 </html>
