@@ -13,8 +13,11 @@
 <link rel="icon" href="../assets/academic/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../css/editorial.css">
 <link rel="stylesheet" href="../css/academic.css">
+<link rel="stylesheet" href="../css/academic-motion.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;display=swap">
 <script src="../js/folder-arrival.js"></script>
 <script defer src="../js/academic.js"></script>
+<script defer src="../js/academic-motion.js"></script>
 </head>
 <body class="academic">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,20 +31,38 @@
 </div></header>
 <main id="main" tabindex="-1">
 
-<section class="hero academic-hero"><div class="wrap hero-inner">
-  <div><p class="eyebrow">The Thinker · Academic archive</p><h1>I have questions.<em class="hero-script">Unfortunately, they keep multiplying.</em></h1></div>
+<section class="hero academic-hero" data-draw><div class="wrap hero-inner">
+  <div><p class="eyebrow">The Thinker · Academic archive</p><h1>I have questions.<em class="hero-script">Unfortunately, they keep <span class="hero-underline">multiplying.<svg viewBox="0 0 320 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 18C68 3 178 5 314 14M216 22c32-5 61-5 84-3"/></svg></span></em></h1>
+  <svg class="hero-questions" viewBox="0 0 420 205" fill="none" aria-hidden="true">
+  <path pathLength="1" d="M4 164c53 18 100 10 144-14s64-7 57 14c-9 27-82 39-93 11" class="question-trail"/>
+  <g class="question question-one" transform="translate(155 25) rotate(-12 36 51)">
+    <g class="question-drift"><path pathLength="1" d="M6 31C7 11 27 4 44 8c20 5 28 17 24 31-5 17-26 17-30 35m-1 11-.3 2"/></g>
+  </g>
+  <g class="question question-two" transform="translate(250 12) rotate(14 31 35) scale(.74)">
+    <g class="question-drift"><path pathLength="1" d="M9 30C9 12 25 6 43 10c17 4 24 18 18 31-5 11-20 15-21 30m-1 12-.3 2"/></g>
+  </g>
+  <g class="question question-three" transform="translate(304 101) rotate(23 35 43) scale(.99)">
+    <g class="question-drift"><path pathLength="1" d="M5 31C8 10 27 4 45 9c17 5 22 19 17 31-5 13-23 16-25 32m0 13-.4 2"/></g>
+  </g>
+  <g class="question question-four" transform="translate(365 68) rotate(-10 35 43) scale(.56)">
+    <g class="question-drift"><path pathLength="1" d="M8 31C9 13 25 6 43 9c16 3 25 17 20 30-5 14-22 18-24 34m-1 11-.3 2"/></g>
+  </g>
+</svg>
+  </div>
   <div class="hero-aside">
+    <div class="hero-identity"><strong>Sumairah Rahman</strong><p>Human-Computer Interaction and Human-Centered AI</p></div>
     <p>I’m Sumairah Rahman, a computer science graduate student exploring the intersection of human behaviour, design and artificial intelligence.</p>
     <p>I’m interested in making technology more intuitive, accessible and genuinely human-centered.</p>
-    <div class="actions hero-actions"><a class="button primary" href="#work">Selected work</a><a href="#research">Research interests</a><a href="#cv">Academic CV</a></div>
-    <svg class="world-eyes world-eyes--annotation" viewBox="187 113 432 205" aria-hidden="true" focusable="false"><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#outlines"/><use class="world-pupils" x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#pupils"/></svg>
+    <div class="actions hero-actions"><a class="button primary" href="#work">Selected work</a><a href="#research">Research interests</a><a class="button" href="#cv">Academic CV</a></div>
+    <button class="motion-toggle" type="button" aria-pressed="false" hidden>Pause decorative motion</button>
+    <svg class="world-eyes hero-eyes" viewBox="187 113 432 205" aria-hidden="true" focusable="false"><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#outlines"/><use class="world-pupils" x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#pupils"/></svg>
   </div>
 </div></section>
 <nav class="quickbar" aria-label="Academic sections"><div class="wrap quicklinks">
   <a href="#letter">Introduction</a><a href="#work">Selected work</a><a href="#presentations">Presentations</a><a href="#research">Idea Lab</a><a href="#notebook">Friction Files</a><a href="#education">Education</a><a href="#credentials">Credentials</a><a href="#toolkit">Toolkit</a><a href="#cv">Academic CV</a><a href="#contact">Contact</a>
 </div></nav>
 <section class="wrap section split" id="letter">
-  <header class="section-head"><h2>Dear curious reader,</h2><blockquote>Why are we designing technology that people have to work around?</blockquote></header>
+  <header class="section-head"><h2>Dear curious reader,</h2><blockquote data-draw>Why are we designing technology that people have to work around?<svg class="margin-mark" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#underline"/></svg></blockquote></header>
   <div class="prose">
     <p>I have always been interested in the space where creativity meets technology. When I chose to pursue computer science with a focus on multimedia, it was because I didn’t want to choose between my interest in design and my curiosity about computing.</p>
     <p>Over time, I became increasingly interested in the people behind digital interactions and the design decisions that shape their experiences.</p>
@@ -52,23 +73,79 @@
 </section>
 <section class="section archive-band" id="work"><div class="wrap">
   <header class="section-head"><h2>Selected academic work.</h2></header>
-  <div class="archive-list">
-    <details name="project-archive" open>
-      <summary><span class="index-no">01</span><span>I.R.I.S.</span><small>2023–2024</small></summary>
-      <div class="project-panel"><div><p class="eyebrow">Amity University · Collaborative undergraduate B.Tech. capstone</p><h3>Intelligent Reference Interface System</h3><p>Conversational desktop computing through speech, text and generative AI.</p><a class="text-link" href="research/iris/">Read the I.R.I.S. case study <span aria-hidden="true">↗</span></a></div><figure class="evidence"><img src="../assets/academic/iris-flow.jpg" width="828" height="539" alt="I.R.I.S. interface flow from the original project report"><figcaption>I.R.I.S. · Original branding and Figma interface flow</figcaption></figure></div>
-    </details>
-    <details name="project-archive">
-      <summary><span class="index-no">02</span><span>Mind the Gap</span><small>Fall 2025</small></summary>
-      <div class="project-panel"><div><p class="eyebrow">George Washington University · Collaborative graduate machine learning project</p><h3>A machine learning approach to understanding public transit accessibility and equity</h3><p>An investigation of relative access to transit and essential services across São Paulo.</p><a class="text-link" href="research/mind-the-gap/">Read the Mind the Gap case study <span aria-hidden="true">↗</span></a></div><figure class="evidence"><img src="../assets/academic/transit-study.svg" width="620" height="380" alt=""><figcaption>Illustrative transit diagram</figcaption></figure></div>
-    </details>
-    <details name="project-archive">
-      <summary><span class="index-no">03</span><span>Spotify-ish</span><small>2025</small></summary>
-      <div class="project-panel"><div><p class="eyebrow">George Washington University · Collaborative Human-Computer Interaction course project</p><h3>Music discovery and recommendations</h3><p>A native iOS course prototype for browsing music and finding recommendations.</p><a class="text-link" href="research/spotify-ish/">Read the Spotify-ish case study <span aria-hidden="true">↗</span></a></div><figure class="evidence discovery"><div class="sketch" aria-label="Recommendation flow from mood selection to a playlist and song list"><span>Choose a mood</span><span>Find a playlist</span><span>Browse songs</span></div><figcaption>Recommendation flow interpreted from the Swift source. Editorial diagram.</figcaption></figure></div>
-    </details>
-    <details name="project-archive">
-      <summary><span class="index-no">04</span><span>Intervals</span><small>Spring 2026</small></summary>
-      <div class="project-panel"><div><p class="eyebrow">George Washington University · Individual multimedia course project</p><h3>Four moments in digital culture</h3><p>A SwiftUI exhibition that explores 2010, 2015, 2020 and 2025 as rooms in a gallery.</p><a class="text-link" href="research/intervals/">Read the Intervals case study <span aria-hidden="true">↗</span></a></div><figure class="evidence periods"><div class="swatches" aria-label="Period colours from the SwiftUI source"><div><b>2010</b></div><div><b>2015</b></div><div><b>2020</b></div><div><b>2025</b></div></div><figcaption>Palette study from the SwiftUI source. Editorial illustration.</figcaption></figure></div>
-    </details>
+  <div class="project-collection">
+    <article class="project-entry project-lead">
+      <figure class="project-cover cover-iris"><svg viewBox="0 0 640 290" aria-hidden="true">
+  <path class="iris-grid" d="M0 55h640M0 105h640M0 155h640M0 205h640M0 255h640M70 0v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290m70-290v290"/>
+  <g fill="none" transform="translate(320 145)">
+    <circle r="111" class="iris-orbit" stroke-dasharray="5 12"/>
+    <circle r="89" class="iris-orbit" stroke-dasharray="102 17 16 18"/>
+    <circle r="65" opacity=".45"/>
+    <path d="M-43 9c0-23 18-36 43-36 24 0 43 13 43 36v12H-43Z M0-28v-14" stroke-width="3"/>
+    <circle cy="-44" r="3" fill="currentColor"/><circle cx="-14" cy="2" r="4" fill="currentColor"/><circle cx="14" cy="2" r="4" fill="currentColor"/>
+  </g>
+  <path d="M77 181h92m-92 12h54m340-96h92m-54-12h54" stroke-width="2" opacity=".6"/>
+</svg><figcaption>Assistant interface illustration</figcaption></figure>
+      <div class="project-copy">
+        <p class="eyebrow">2023–2024</p>
+        <h3>I.R.I.S.</h3>
+        <p class="project-subtitle">Intelligent Reference Interface System</p><p>Conversational desktop computing through speech, text and generative AI.</p>
+        <a class="text-link" href="research/iris/">Read the I.R.I.S. case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="project-entry project-lead">
+      <figure class="project-cover cover-transit"><svg viewBox="0 0 640 290" aria-hidden="true">
+  <path class="transit-guide" d="M25 45h590M25 245h590M100 20v250M540 20v250m-330-250v250m220-250v250"/>
+  <path class="transit-route route-blue" pathLength="1" d="M70 65H175L260 145H420L495 65H585"/>
+  <path class="transit-route route-green" pathLength="1" d="M80 220H185L260 145H360L455 225H570"/>
+  <path class="transit-route route-brown" pathLength="1" d="M150 100H210L294 185H400L482 105H555"/>
+  <g class="transit-stations"><circle cx="70" cy="65" r="6"/><circle cx="185" cy="220" r="6"/><circle cx="260" cy="145" r="11"/><circle cx="360" cy="145" r="8"/><circle cx="495" cy="65" r="6"/><circle cx="570" cy="225" r="6"/><circle cx="555" cy="105" r="6"/></g>
+  <circle class="train-marker train-blue" r="6"/><circle class="train-marker train-green" r="6"/>
+</svg><figcaption>Editorial transit illustration · No geographic data</figcaption></figure>
+      <div class="project-copy">
+        <p class="eyebrow">Fall 2025</p>
+        <h3>Mind the Gap</h3>
+        <p class="project-subtitle">A machine learning approach to understanding public transit accessibility and equity</p><p>An investigation of relative access to transit and essential services across São Paulo.</p>
+        <a class="text-link" href="research/mind-the-gap/">Read the Mind the Gap case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="project-entry">
+      <figure class="project-cover cover-vinyl"><svg viewBox="0 0 640 290" aria-hidden="true">
+  <path d="M58 145h82m360 0h82M58 157h54m417 0h53" stroke="currentColor" opacity=".35"/>
+  <g class="vinyl-disc">
+    <circle cx="320" cy="145" r="111" fill="#101d20" stroke="currentColor"/>
+    <g fill="none" stroke="currentColor" opacity=".38"><circle cx="320" cy="145" r="99"/><circle cx="320" cy="145" r="91"/><circle cx="320" cy="145" r="80"/><circle cx="320" cy="145" r="73"/><circle cx="320" cy="145" r="63"/></g>
+    <path d="M245 103a85 85 0 0 1 66-42M355 216a80 80 0 0 0 42-47" fill="none" stroke="currentColor" stroke-width="4" opacity=".55"/>
+    <circle cx="320" cy="145" r="39" fill="#a8b8a0"/><path d="M297 146h9l7-14 11 25 8-11h11" fill="none" stroke="#193f35" stroke-width="2"/>
+    <circle cx="320" cy="145" r="3" fill="#101d20"/>
+  </g>
+</svg><figcaption>Music discovery illustration</figcaption></figure>
+      <div class="project-copy">
+        <p class="eyebrow">Fall 2025</p>
+        <h3>Spotify-ish</h3>
+        <p class="project-subtitle">Music discovery and recommendations</p><p>A native iOS course prototype for browsing music and finding recommendations.</p>
+        <a class="text-link" href="research/spotify-ish/">Read the Spotify-ish case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="project-entry">
+      <figure class="project-cover cover-gallery"><svg viewBox="0 0 640 290" aria-hidden="true">
+  <path class="gallery-perspective" d="M0 0l204 52h232L640 0M0 290l204-48h232l204 48M204 52v190m232-190v190"/>
+  <g class="gallery-room">
+    <path fill="#3a0f3b" d="M208 57h56v180h-56z"/><path fill="#4b3557" d="M264 57h56v180h-56z"/><path fill="#243342" d="M320 57h56v180h-56z"/><path fill="#3f4a34" d="M376 57h56v180h-56z"/>
+    <path stroke-width="4" d="M209 72h53" stroke="#ff4fa3"/><path stroke-width="4" d="M265 72h54" stroke="#b084f5"/><path stroke-width="4" d="M321 72h54" stroke="#6c8ebf"/><path stroke-width="4" d="M377 72h54" stroke="#7e9c6b"/>
+    <g fill="#faf6ed" text-anchor="middle" font-size="14" font-family="monospace"><text x="236" y="160">2010</text><text x="292" y="160">2015</text><text x="348" y="160">2020</text><text x="404" y="160">2025</text></g>
+  </g>
+  <path class="gallery-door door-left" d="M208 57h113v180H208z M312 147h-7"/>
+  <path class="gallery-door door-right" d="M320 57h112v180H320z M328 147h7"/>
+  <path class="gallery-perspective" d="M204 52h232v190H204z"/>
+</svg><figcaption>Gallery illustration · Colours from the SwiftUI prototype</figcaption></figure>
+      <div class="project-copy">
+        <p class="eyebrow">Spring 2026</p>
+        <h3>Intervals</h3>
+        <p class="project-subtitle">Four moments in digital culture</p><p>A SwiftUI exhibition that explores 2010, 2015, 2020 and 2025 as rooms in a gallery.</p>
+        <a class="text-link" href="research/intervals/">Read the Intervals case study <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
   </div>
 </div></section>
 <section class="wrap section split" id="presentations">
@@ -80,15 +157,25 @@
 </section>
 <section class="section research-band" id="research"><div class="wrap">
   <header class="section-head"><h2>The Idea Lab.</h2><p>Emerging research interests and questions I’d like to investigate.</p></header>
-  <div class="lab-map">
-    <div class="lab-core"><span class="eyebrow">Research focus</span><strong>Human-Centered<br> Computing</strong></div>
-    <div class="lab-branches">
-      <details name="idea-lab" open><summary><span class="index-no">01</span>Human behaviour and technology</summary><div><h3>How does technology change us?</h3><p>I’m interested in how digital systems shape habits, expectations, cognition and decision-making. What happens when an interface makes the easiest choice feel like the default choice?</p></div></details>
-      <details name="idea-lab"><summary><span class="index-no">02</span>Human-computer interaction and design</summary><div><h3>What makes an experience meaningful?</h3><p>I want to explore usability, interaction design, visual hierarchy and how information is presented. Which cues actually help people recover when they get lost?</p></div></details>
-      <details name="idea-lab"><summary><span class="index-no">03</span>AI and human creativity</summary><div><h3>What happens to creativity when machines can create?</h3><p>I’m curious about human expression, originality and authorship in collaborations with generative AI. How does the way a tool offers suggestions affect a person’s sense of ownership?</p></div></details>
-      <details name="idea-lab"><summary><span class="index-no">04</span>Trust, ethics and human agency</summary><div><h3>How much should we trust intelligent technology?</h3><p>I’m interested in transparency, uncertainty and meaningful control. How could a system help people decide when to accept, verify or override a recommendation?</p></div></details>
-      <details name="idea-lab"><summary><span class="index-no">05</span>Technology and society</summary><div><h3>Can better technology create a better society?</h3><p>I want to explore human-centered tools for public challenges. How can we tell whether a tool improves access to services for the people it was designed to support?</p></div></details>
-      <details name="idea-lab"><summary><span class="index-no">06</span>Accessibility and inclusive design</summary><div><h3>Who are we forgetting when we design?</h3><p>Digital systems need to work across different abilities, backgrounds and contexts. How can we bring people with varied access needs into the design process early enough to influence it?</p></div></details>
+  <div class="research-network" data-draw>
+    <div class="network-stage">
+    <div class="network-core"><strong>Human-Centered Computing</strong><p>Human-Computer Interaction and Human-Centered AI</p></div>
+    <svg class="network-lines" viewBox="0 0 1000 300" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M500 150C393.5 150 393.5 51 287 51"/>
+      <path d="M500 150C606.5 150 606.5 51 713 51"/>
+      <path d="M500 150C319.5 150 319.5 150 139 150"/>
+      <path d="M500 150C680.5 150 680.5 150 861 150"/>
+      <path d="M500 150C393.5 150 393.5 249 287 249"/>
+      <path d="M500 150C606.5 150 606.5 249 713 249"/>
+    </svg>
+    </div>
+    <div class="network-branches">
+      <details name="idea-lab" open><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">01</span>Human behaviour and technology</span></span></summary><div><h3>How does technology change us?</h3><p>I’m interested in how digital systems shape habits, expectations, cognition and decision-making. What happens when an interface makes the easiest choice feel like the default choice?</p></div></details>
+      <details name="idea-lab"><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">02</span>Interaction design</span></span></summary><div><h3>What makes an experience meaningful?</h3><p>I want to explore usability, interaction design, visual hierarchy and how information is presented. Which cues actually help people recover when they get lost?</p></div></details>
+      <details name="idea-lab"><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">03</span>AI and human creativity</span></span></summary><div><h3>What happens to creativity when machines can create?</h3><p>I’m curious about human expression, originality and authorship in collaborations with generative AI. How does the way a tool offers suggestions affect a person’s sense of ownership?</p></div></details>
+      <details name="idea-lab"><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">04</span>Trust, ethics and human agency</span></span></summary><div><h3>How much should we trust intelligent technology?</h3><p>I’m interested in transparency, uncertainty and meaningful control. How could a system help people decide when to accept, verify or override a recommendation?</p></div></details>
+      <details name="idea-lab"><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">05</span>Technology and society</span></span></summary><div><h3>Can better technology create a better society?</h3><p>I want to explore human-centered tools for public challenges. How can we tell whether a tool improves access to services for the people it was designed to support?</p></div></details>
+      <details name="idea-lab"><summary><span class="network-orb-drift"><span class="network-orb"><span class="index-no">06</span>Accessibility and inclusive design</span></span></summary><div><h3>Who are we forgetting when we design?</h3><p>Digital systems need to work across different abilities, backgrounds and contexts. How can we bring people with varied access needs into the design process early enough to influence it?</p></div></details>
     </div>
   </div>
 </div></section>
@@ -101,8 +188,9 @@
       <p>An application made me enter a return date after I said I wasn’t travelling. Its validation treated a conditional question as mandatory.</p>
       <p>Show the date field only when the applicant selects Yes and require a date only then.</p>
       <p class="open-question">How much confidence does a small validation error cost an applicant?</p>
+      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#question"/></svg>A date for a trip that isn’t happening.</span>
     </div>
-    <form class="demo" data-demo="trip">
+    <form class="demo" method="dialog" data-demo="trip">
       <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
       <label for="travel">Will you travel before your start date?</label><select id="travel" name="travel"><option value="no">No</option><option value="yes">Yes</option></select>
       <div data-return><label for="return-date">Return date (required)</label><input id="return-date" name="returnDate" type="date" required></div>
@@ -115,8 +203,9 @@
       <p>A mistake in an earlier step forced me to restart a multi-page form. The system discarded valid answers along with the one that needed correcting.</p>
       <p>Return to the field that needs attention and keep every answer. The original simulation includes an undo button so you can recover your example.</p>
       <p class="open-question">What kind of recovery message helps someone pick up where they left off?</p>
+      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#back"/></svg>The earlier answer sends the whole form back.</span>
     </div>
-    <form class="demo" data-demo="restart" novalidate>
+    <form class="demo" method="dialog" data-demo="restart" novalidate>
       <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
       <div data-step="1"><label for="example-name">Step 1 · Example name</label><input id="example-name" name="exampleName" value="Alex"><label for="example-code">Reference code (three digits)</label><input id="example-code" name="code" value="AB" inputmode="numeric"><button type="button" data-next>Continue to step 2</button></div>
       <div data-step="2" hidden><label for="example-note">Step 2 · Example note</label><textarea id="example-note" name="note" rows="2">Available on Tuesday.</textarea><div class="actions"><button type="button" data-back>Back</button><button type="submit">Check answers</button></div></div>
@@ -129,8 +218,9 @@
       <p>I have hesitated on sites where I couldn’t tell who operated the service or what would happen next. Visual hierarchy can make that information easier to locate.</p>
       <p>The two versions present the same information with different emphasis. A polished design cannot establish who operates a site or whether it is secure.</p>
       <p class="open-question">Which cues help people distinguish perceived credibility from verified trustworthiness?</p>
+      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#lens"/></svg>Where would you look for context?</span>
     </div>
-    <form class="demo" data-demo="trust">
+    <form class="demo" method="dialog" data-demo="trust">
       <fieldset class="mode"><legend>Compare layouts</legend><label><input type="radio" name="version" value="original" checked> Flat hierarchy</label><label><input type="radio" name="version" value="improved"> Clear hierarchy</label></fieldset>
       <div class="trust-sample"><h3>Neighbourhood workshop</h3><p>Hosted by the workshop team. Registration reserves a place. Your confirmation arrives by email.</p><button type="button" data-reserve>Preview registration</button></div><p role="status"></p>
     </form></div>
@@ -141,8 +231,9 @@
       <p>A form told me my response needed to be within “0–200” without saying whether it counted words or characters.</p>
       <p>State the unit beside the field and show a live count. Keep the text intact so visitors can edit it.</p>
       <p class="open-question">When does a live constraint help someone write, and when does it interrupt them?</p>
+      <span class="demo-annotation" aria-hidden="true"><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#circle"/></svg>The unit is missing.<svg class="demo-eyes" viewBox="187 113 432 205" aria-hidden="true"><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#outlines"/><use x="187" y="113" width="432" height="205" href="../assets/doodles/suspicious-eyes.svg#pupils"/></svg></span>
     </div>
-    <form class="demo" data-demo="count">
+    <form class="demo" method="dialog" data-demo="count">
       <fieldset class="mode"><legend>Compare designs</legend><label><input type="radio" name="version" value="original" checked> Original</label><label><input type="radio" name="version" value="improved"> Redesign</label></fieldset>
       <label for="example-response">Example response</label><p id="count-limit" hidden>Maximum 200 characters. <output for="example-response">0 characters used</output></p><textarea id="example-response" name="response" rows="4"></textarea><button type="submit">Check length</button><p role="status"></p>
     </form></div>
@@ -152,15 +243,16 @@
 </section>
 <section class="wrap section split" id="education">
   <header class="section-head"><h2>Academic journey.</h2></header>
-  <ol class="timeline">
-    <li><p class="eyebrow">January 2025 – December 2026 · Expected</p><h3>George Washington University</h3><p>M.S. in Computer Science</p><p>Selected coursework includes Human-Computer Interaction, Machine Learning, Multimedia, Algorithms and Database Management Systems.</p></li>
-    <li><p class="eyebrow">2020–2024</p><h3>Amity University</h3><p>B.Tech. in Computer Science and Engineering, with a focus on multimedia.</p><p><a href="research/iris/">I.R.I.S. capstone and MMCITRE 2024 oral presentation</a></p></li>
-    <li><p class="eyebrow">2019</p><details><summary>Before computer science.</summary><p>As Chargé d’Affaires for the inaugural CJMMUN 2019, I helped initiate the first conference and contributed to its design decisions and hospitality. I also participated in intra-school and inter-school competitions.</p></details></li>
+  <ol class="timeline illustrated-timeline" data-draw>
+    <li><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#book"/></svg><p class="eyebrow">January 2025 – December 2026 · Expected</p><h3>George Washington University</h3><p>M.S. in Computer Science</p><p>Selected coursework includes Human-Computer Interaction, Machine Learning, Multimedia, Algorithms and Database Management Systems.</p></li>
+    <li><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#screen"/></svg><p class="eyebrow">2020–2024</p><h3>Amity University</h3><p>B.Tech. in Computer Science and Engineering, with a focus on multimedia.</p><p><a href="research/iris/">I.R.I.S. capstone and MMCITRE 2024 oral presentation</a><svg class="timeline-inline" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#talk"/></svg></p></li>
+    <li><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#flag"/></svg><p class="eyebrow">2019</p><details><summary>Before computer science.</summary><p>As Chargé d’Affaires for the inaugural CJMMUN 2019, I helped initiate the first conference and contributed to its design decisions and hospitality. I also participated in intra-school and inter-school competitions.</p></details></li>
+    <li><svg class="notebook-icon" viewBox="0 0 64 48" aria-hidden="true"><use href="../assets/academic/notebook-marks.svg#spark"/></svg><p class="eyebrow">Looking ahead</p><a href="#research">Future research interests in the Idea Lab</a></li>
   </ol>
 </section>
 <section class="section archive-band" id="credentials"><div class="wrap split">
   <header class="section-head"><h2>Beyond the classroom.</h2><p><a href="https://www.linkedin.com/in/sumairahrahman/">Find me on LinkedIn</a></p></header>
-  <ul class="credentials"><li>National Society of Leadership and Success membership</li><li>AWS Academy Graduate Cloud Security Foundations training badge</li><li>AWS Academy Graduate Cloud Developing training badge</li><li><a href="#presentations">MMCITRE 2024 oral conference presentation</a></li><li><a href="#presentations">Mind the Gap academic presentation</a></li><li><a href="#education">CJMMUN 2019 leadership experience</a></li></ul>
+  <ul class="credentials credentials-ledger" data-draw><li>National Society of Leadership and Success membership</li><li>AWS Academy Graduate Cloud Security Foundations training badge</li><li>AWS Academy Graduate Cloud Developing training badge</li><li><a href="#presentations">MMCITRE 2024 oral conference presentation</a></li><li><a href="#presentations">Mind the Gap academic presentation</a></li><li><a href="#education">CJMMUN 2019 leadership experience</a></li></ul>
 </div></section>
 <section class="wrap section split" id="toolkit">
   <header class="section-head"><h2>Technical and creative toolkit.</h2></header>
