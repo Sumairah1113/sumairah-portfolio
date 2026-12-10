@@ -66,7 +66,7 @@ function drawConnections() {
 
 function syncNetwork() {
   cancelAnimationFrame(networkFrame);
-  if (!network.classList.contains('is-in-view')) return;
+  if (document.documentElement.hasAttribute('data-portfolio-suspended') || !network.classList.contains('is-in-view')) return;
   drawConnections();
   if (!paused && !motionPreference.matches && !document.hidden) networkFrame = requestAnimationFrame(syncNetwork);
 }
@@ -87,6 +87,7 @@ for (const [index, topic] of topics.entries()) {
 }
 window.addEventListener('resize', syncNetwork);
 document.addEventListener('visibilitychange', syncNetwork);
+document.addEventListener('portfolio:visibility', syncNetwork);
 highlightConnection();
 updateMotion();
 

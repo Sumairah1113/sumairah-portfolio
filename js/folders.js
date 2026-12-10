@@ -192,6 +192,14 @@
       job.leaving = true;
       clearTimeout(job.fallbackTimer);
       const target = new URL(link.href);
+      const handled = !worlds.dispatchEvent(new CustomEvent('portfolio:open', {
+        bubbles: true, cancelable: true, detail: { url: target, origin: link },
+      }));
+      if (handled) {
+        reset();
+        updateMascot();
+        return;
+      }
       store(arrivalKey, target.pathname);
       location.assign(target.href);
     };

@@ -47,13 +47,14 @@
   }
 
   function schedule() {
-    if (!frame && !document.hidden) frame = requestAnimationFrame(update);
+    if (!frame && !document.hidden && !document.documentElement.hasAttribute('data-portfolio-suspended')) frame = requestAnimationFrame(update);
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);
   document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('portfolio:visibility', schedule);
   viewport.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['data-builder-paused'] });

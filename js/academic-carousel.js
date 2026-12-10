@@ -70,7 +70,7 @@
   }
 
   function running() {
-    return visible && !grid && !hovered && !gesture && !document.hidden &&
+    return !document.documentElement.hasAttribute('data-portfolio-suspended') && visible && !grid && !hovered && !gesture && !document.hidden &&
       !reduced.matches && !document.body.hasAttribute('data-motion-paused') && !carousel.matches(':focus-within');
   }
 
@@ -187,6 +187,7 @@
   carousel.addEventListener('focusin', syncClock);
   carousel.addEventListener('focusout', () => queueMicrotask(syncClock));
   document.addEventListener('visibilitychange', syncClock);
+  document.addEventListener('portfolio:visibility', syncClock);
   reduced.addEventListener('change', () => select(current, false));
   new MutationObserver(syncClock).observe(document.body, { attributes: true, attributeFilter: ['data-motion-paused'] });
   new IntersectionObserver(([entry]) => {

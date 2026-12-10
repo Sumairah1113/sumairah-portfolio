@@ -5,7 +5,7 @@
   function syncRoute() {
     const route = document.querySelector('.human-route');
     const svg = route.querySelector('svg');
-    const paused = preference.matches || document.body.hasAttribute('data-motion-paused')
+    const paused = preference.matches || document.documentElement.hasAttribute('data-portfolio-suspended') || document.body.hasAttribute('data-motion-paused')
       || !route.classList.contains('human-in-view');
     if (paused) svg.pauseAnimations();
     else svg.unpauseAnimations();
@@ -18,6 +18,7 @@
   for (const decoration of decorations) visibility.observe(decoration);
   new MutationObserver(syncRoute).observe(document.body, { attributeFilter: ['data-motion-paused'] });
   preference.addEventListener('change', syncRoute);
+  document.addEventListener('portfolio:visibility', syncRoute);
   syncRoute();
 
   const dialog = document.querySelector('.human-lightbox');

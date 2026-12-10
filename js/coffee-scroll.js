@@ -69,9 +69,10 @@
   }
 
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (!frame && !document.documentElement.hasAttribute('data-portfolio-suspended')) frame = requestAnimationFrame(update);
   }
 
+  document.addEventListener('portfolio:visibility', schedule);
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);

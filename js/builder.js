@@ -8,7 +8,7 @@
   let reportTimer = 0;
   const report = document.querySelector('.builder-report');
 
-  const still = () => reduced.matches || document.hidden || document.body.hasAttribute('data-builder-paused');
+  const still = () => reduced.matches || document.hidden || document.documentElement.hasAttribute('data-portfolio-suspended') || document.body.hasAttribute('data-builder-paused');
 
   function renderCounts(progress) {
     for (const element of counts) {
@@ -58,6 +58,7 @@
   });
   reduced.addEventListener('change', syncPreference);
   document.addEventListener('visibilitychange', syncPreference);
+  document.addEventListener('portfolio:visibility', syncPreference);
   syncPreference();
 
   if ('IntersectionObserver' in window) {

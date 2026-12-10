@@ -170,13 +170,14 @@
       interaction = 0;
     }
     render();
-    if (!paused && !document.hidden) frame = requestAnimationFrame(tick);
+    if (!paused && !document.hidden && !document.documentElement.hasAttribute('data-portfolio-suspended')) frame = requestAnimationFrame(tick);
   }
 
   control.hidden = false;
   control.addEventListener('click', () => { paused = !paused; syncMotion(); });
   preference.addEventListener('change', event => { paused = event.matches; syncMotion(); });
   document.addEventListener('visibilitychange', syncMotion);
+  document.addEventListener('portfolio:visibility', syncMotion);
   window.addEventListener('resize', measure);
   rocky.addEventListener('pointerenter', () => { curious = 800; });
   rocky.addEventListener('click', () => {

@@ -542,7 +542,7 @@ a {
     <script defer src="js/intro-prelude.js?v=e64c1ab40b"></script>
     <script defer src="js/intro-storyboard.js?v=c70826b0f5"></script>
     <script defer src="js/intro-score.js?v=8145b14107"></script>
-    <script defer src="js/intro.js?v=a8b2101077"></script>
+    <script defer src="js/intro.js?v=portfolio-window-entry"></script>
     <link rel="icon" href="assets/academic/favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://sumairahrahman.com/">
     <meta property="og:url" content="https://sumairahrahman.com/">
@@ -552,7 +552,9 @@ a {
     <meta property="og:image" content="https://sumairahrahman.com/assets/academic/portfolio-social.png">
     <meta property="og:image:alt" content="Sumairah Rahman. A work in progress. With documentation.">
     <meta name="twitter:card" content="summary_large_image">
-    <script defer src="js/folders.js?v=mascot-hover"></script>
+    <link rel="stylesheet" href="css/portfolio-windows.css">
+    <script defer src="js/folders.js?v=portfolio-windows"></script>
+    <script defer src="js/portfolio-windows.js"></script>
     <script type="module" src="js/wallpaper.js?v=folder-presentation"></script>
   </head>
   <body>
@@ -645,12 +647,13 @@ a {
 
           <div id="windows" class="windows"></div>
 
-          <div class="dock-wrap" aria-hidden="true">
+          <div class="dock-wrap">
             <div class="dock">
               <img src="assets/mac-icons/finder.png" width="44" height="44" alt="">
               <img src="assets/mac-icons/notes.png" width="44" height="44" alt="">
               <img src="assets/mac-icons/terminal.png" width="44" height="44" alt="">
               <img src="assets/mac-icons/mail.png" width="44" height="44" alt="">
+              <div class="portfolio-apps" role="group" aria-label="Portfolio applications" hidden></div>
             </div>
           </div>
         </div>

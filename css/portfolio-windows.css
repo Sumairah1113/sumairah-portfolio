@@ -1,0 +1,37 @@
+.portfolio-window {
+  inset: 8px 4% 0;
+  min-width: 0;
+  border: 1px solid #b9b8b6;
+  box-shadow: 0 18px 36px #131b3445;
+  animation: portfolio-window-in .25s cubic-bezier(.22,1,.36,1) both;
+  transform-origin: center bottom;
+}
+.portfolio-window.is-max { inset: 1px 2px 0 !important; }
+.portfolio-window .titlebar { flex: 0 0 36px; grid-template-columns: 92px minmax(0,1fr) 92px; cursor: default; }
+.portfolio-window .traffic { gap: 1px; padding-left: 5px; }
+.portfolio-window .tl { width: 28px; height: 28px; display: grid; place-items: center; background: transparent; }
+.portfolio-window .tl::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--light); box-shadow: inset 0 0 0 1px #0002; }
+.portfolio-window .close { --light: var(--red); }
+.portfolio-window .min { --light: var(--yellow); }
+.portfolio-window .max { --light: var(--green); }
+.portfolio-window .window-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.portfolio-window iframe { display: block; flex: 1; min-height: 0; width: 100%; border: 0; background: #faf6ed; }
+.portfolio-window.is-dismissing { pointer-events: none; animation: portfolio-window-out .2s ease both; }
+.portfolio-window.is-dismissing[data-dismiss="min"] { --dismiss-scale: .64; --dismiss-y: 36px; }
+.portfolio-apps { display: flex; gap: .2rem; padding-inline-start: .37rem; margin-inline-start: .12rem; border-inline-start: 1px solid #ffffff7c; }
+.portfolio-apps button { position: relative; display: grid; place-items: center; width: clamp(2rem, 4.4vw, 2.75rem); aspect-ratio: 1; border-radius: .43rem; background: var(--app-color); color: #faf6ed; pointer-events: auto; }
+.portfolio-apps button svg { width: 56%; height: auto; }
+.portfolio-apps button[data-running]::after { content: ""; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 50%; background: #f8e6a0; }
+.portfolio-apps button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #f8e6a0; }
+.portfolio-apps button:focus-visible { outline-color: #fff8dd; }
+@keyframes portfolio-window-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes portfolio-window-out { to { opacity: 0; transform: translateY(var(--dismiss-y,7px)) scale(var(--dismiss-scale,.97)); } }
+@media (max-width: 720px) {
+  .portfolio-window { inset: 3px 4px 11px !important; border-radius: 8px; }
+  .desktop:has(.portfolio-window) .windows { bottom: 63px; }
+}
+@media (max-width: 350px) {
+  .dock:has(.portfolio-apps:not([hidden])) { gap: .17rem; padding-inline: .28rem; }
+  .dock:has(.portfolio-apps:not([hidden])) > img { width: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-window, .portfolio-window.is-dismissing { animation: none; } }

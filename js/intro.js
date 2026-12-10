@@ -210,7 +210,7 @@ function shouldAutoplay() {
 }
 
 function startIntro(manual = false) {
-  if (dialog.open || (!manual && !shouldAutoplay()) || typeof dialog.showModal !== 'function') return;
+  if (dialog.open || (!manual && (new URLSearchParams(location.search).has("desktop") || !shouldAutoplay())) || typeof dialog.showModal !== 'function') return;
   paused = false;
   restartWithSound = false;
   elapsed = 0;
