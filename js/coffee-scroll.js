@@ -2,7 +2,7 @@
   const illustration = document.querySelector('.coffee-companion');
   const cup = illustration.querySelector('.coffee-cup');
   const liquid = illustration.querySelector('.coffee-liquid');
-  const droplets = [...illustration.querySelectorAll('.coffee-drops ellipse')];
+  const droplets = [...illustration.querySelectorAll('.coffee-drops path')];
   const stream = illustration.querySelector('.coffee-stream');
   const steam = illustration.querySelector('.coffee-steam');
   const cue = illustration.querySelector('.coffee-cue');
@@ -25,7 +25,7 @@
     const drop = clamp((progress - .76) / .24);
     const landing = drop * drop * (3 - 2 * drop);
     const splash = clamp((progress - .947) / .053);
-    const angle = 109 * progress ** .92;
+    const angle = -109 * progress ** .92;
     const drain = clamp((progress - .17) / .81);
     const fall = 13 * splash;
     const top = Math.max(82, Math.min(innerHeight * .17, 154));
@@ -43,21 +43,27 @@
     cue.setAttribute('opacity', 1 - clamp(progress / .075));
     puddle.setAttribute('opacity', (landed ? 1 : splash * footerVisible).toFixed(3));
 
-    // Transform the low point of the rim into the stationary coordinates used by the stream.
+    // Rotate the left rim into view coordinates so the coffee still falls vertically.
     const radians = angle * Math.PI / 180;
-    const rimX = 34 + 20 * Math.cos(radians) + 11 * Math.sin(radians);
-    const rimY = 54 + 20 * Math.sin(radians) - 11 * Math.cos(radians) + fall;
-    const flow = clamp((progress - .47) / .12) * (1 - clamp((progress - .83) / .15));
-    const length = 10 + flow * 12;
-    stream.setAttribute('d', `M${rimX} ${rimY}q2 4 2 ${length}`);
+    const rimX = 34 - 21 * Math.cos(radians) + 12 * Math.sin(radians);
+    const rimY = 54 - 21 * Math.sin(radians) - 12 * Math.cos(radians) + fall;
+    const flow = clamp((progress - .23) / .16) * (1 - clamp((progress - .87) / .12));
+    const fullness = .5 + .5 * clamp((progress - .32) / .46);
+    const width = (1.5 + 4.2 * fullness) * flow;
+    const length = 8 + 17 * fullness;
+    stream.setAttribute('transform', `translate(${rimX} ${rimY})`);
+    stream.setAttribute('d', `M0 0 C-2 5 -6 ${length - 5} -4 ${length} Q${-4 + width / 2} ${length + 3} ${-4 + width} ${length} C${-4 + width} ${length - 6} ${width - 3} 5 ${width} 0 Q${width / 2} 1 0 0Z`);
     stream.setAttribute('opacity', flow.toFixed(3));
 
     for (const [index, droplet] of droplets.entries()) {
-      const start = .245 + index * .048;
-      const phase = Math.max(0, (progress - start) * (13 - index * 2)) % 1;
-      const opacity = clamp((progress - start) / .027) * (1 - clamp((progress - .9) / .083)) * (1 - phase ** 2);
-      droplet.setAttribute('cx', rimX + phase * (2 + index));
-      droplet.setAttribute('cy', rimY + 3 + phase ** 2 * (33 - index * 5));
+      const start = .28 + index * .055;
+      const phase = Math.max(0, (progress - start) * (8 - index)) % 1;
+      const envelope = clamp(phase * 7) * (1 - phase ** 2);
+      const opacity = clamp((progress - start) / .035) * (1 - clamp((progress - .9) / .083)) * envelope;
+      const x = Math.max(5, rimX - 4 - phase * (6 + index * 2));
+      const y = rimY + 8 + phase ** 2 * (24 - index * 3);
+      const size = fullness * (1.08 - index * .12);
+      droplet.setAttribute('transform', `translate(${x} ${y}) scale(${size})`);
       droplet.setAttribute('opacity', opacity.toFixed(3));
     }
   }
