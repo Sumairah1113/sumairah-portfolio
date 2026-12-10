@@ -43,14 +43,17 @@
   }
 
   function syncPreference() {
-    toggle.hidden = reduced.matches;
+    if (toggle) toggle.hidden = reduced.matches;
     document.body.toggleAttribute('data-builder-hidden', document.hidden);
     if (still()) finishOneShots();
   }
 
-  toggle.addEventListener('click', () => {
+  toggle?.addEventListener('click', () => {
     const paused = document.body.toggleAttribute('data-builder-paused');
     toggle.setAttribute('aria-pressed', String(paused));
+    const label = paused ? 'Resume decorative motion' : 'Pause decorative motion';
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
     syncPreference();
   });
   reduced.addEventListener('change', syncPreference);
