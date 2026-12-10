@@ -70,6 +70,7 @@
 .builder-tools dt { font-weight: 760; color: var(--accent); }
 .builder-tools dd { margin: .15rem 0 0; }
 .builder .site-footer { padding-block: 1.2rem; }
+.builder-robot[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .builder-blueprint .bp-pulse { animation: builder-pulse 2.7s ease-in-out infinite paused; }
   .builder:not([data-builder-paused]) .builder-blueprint.is-visible :is(.bp-signals,.bp-pulse) { animation-play-state: running; }
@@ -162,9 +163,8 @@
 .builder-epigraph blockquote { margin: 0; max-width: 46ch; color: #f8e6a0; font: italic clamp(1.1875rem,1.46vw,1.3125rem)/1.16 var(--font-expressive); }
 .builder-epigraph figcaption { margin-top: .25rem; color: #e0e9d7; font-size: .76rem; }
 .builder .builder-hero-grid { padding-block: clamp(2.15rem,4vw,3.5rem); }
-.builder-robot { display: none; }
-@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-  .builder .wrap { padding-inline-end: max(var(--gutter),76px); }
+@media (prefers-reduced-motion: no-preference) {
+  .builder .wrap { padding-inline-end: max(var(--gutter),var(--robot-lane,76px)); }
   .builder .site-footer { position: relative; }
   .builder:not([data-builder-paused]) .builder-robot:not([hidden]) {
     display: block; position: fixed; inset: 0 2px auto auto; width: 72px; height: 108px;
@@ -176,6 +176,15 @@
   .builder-robot .robot-greeting text { font-family: var(--font-mono); }
   .builder-robot[data-landed] .robot-wave { transform-origin: 51px 63px; animation: builder-robot-wave 1.45s ease-in-out 1; }
   .builder[data-builder-hidden] .robot-wave { animation-play-state: paused; }
+}
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .builder { --robot-lane: 46px; }
+  .builder .wrap.masthead { padding-inline-end: var(--gutter); }
+  .builder:not([data-builder-paused]) .builder-robot:not([hidden]) {
+    --robot-min-top: 64px;
+    width: 40px;
+    height: auto;
+  }
 }
 @keyframes builder-robot-wave {
   0%,100% { transform: rotate(0); }

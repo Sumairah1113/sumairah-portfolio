@@ -4,7 +4,7 @@
   const blueprint = robot.querySelector('.robot-blueprint');
   const greeting = robot.querySelector('.robot-greeting');
   const lights = robot.querySelectorAll('.robot-powered');
-  const viewport = matchMedia('(min-width: 64rem) and (prefers-reduced-motion: no-preference)');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const phases = [
     ['body', .10, .25, 0, -11, -5, 38, 68],
     ['legs', .25, .40, 0, 11, 0, 38, 84],
@@ -18,7 +18,7 @@
 
   function update() {
     frame = 0;
-    const enabled = viewport.matches && !document.body.hasAttribute('data-builder-paused');
+    const enabled = motion.matches && !document.body.hasAttribute('data-builder-paused');
     robot.toggleAttribute('hidden', !enabled);
     if (!enabled) return;
 
@@ -28,7 +28,8 @@
     const progress = atEnd ? 1 : range > 0 ? clamp(root.scrollTop / range) : 0;
     const landing = ease(clamp((progress - .97) / .03));
     const power = ease(clamp((progress - .90) / .07));
-    const top = Math.min(145, innerHeight * .15);
+    const minTop = parseFloat(getComputedStyle(robot).getPropertyValue('--robot-min-top')) || 0;
+    const top = Math.max(minTop, Math.min(145, innerHeight * .15));
     const end = Math.min(root.clientHeight, footer.getBoundingClientRect().bottom) - robot.getBoundingClientRect().height;
 
     robot.toggleAttribute('data-landed', atEnd);
@@ -55,7 +56,7 @@
   window.addEventListener('pageshow', schedule);
   document.addEventListener('visibilitychange', schedule);
   document.addEventListener('portfolio:visibility', schedule);
-  viewport.addEventListener('change', schedule);
+  motion.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['data-builder-paused'] });
   schedule();

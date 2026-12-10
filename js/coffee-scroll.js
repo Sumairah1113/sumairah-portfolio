@@ -8,13 +8,13 @@
   const cue = illustration.querySelector('.coffee-cue');
   const puddle = illustration.querySelector('.coffee-landing');
   const footer = illustration.closest('footer');
-  const viewport = matchMedia('(min-width: 60rem) and (prefers-reduced-motion: no-preference)');
+  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
   const clamp = value => Math.min(1, Math.max(0, value));
   let frame = 0;
 
   function update() {
     frame = 0;
-    const enabled = viewport.matches && !document.body.hasAttribute('data-motion-paused');
+    const enabled = motion.matches && !document.body.hasAttribute('data-motion-paused');
     illustration.toggleAttribute('hidden', !enabled);
     if (!enabled) return;
 
@@ -76,7 +76,7 @@
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('pageshow', schedule);
-  viewport.addEventListener('change', schedule);
+  motion.addEventListener('change', schedule);
   new ResizeObserver(schedule).observe(document.body);
   new MutationObserver(schedule).observe(document.body, { attributes: true, attributeFilter: ['data-motion-paused'] });
   schedule();

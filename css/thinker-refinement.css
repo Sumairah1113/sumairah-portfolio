@@ -31,8 +31,8 @@
 @media (max-width: 42rem) {
   .thinker-landing .academic-carousel[data-mode="carousel"] .project-collection { grid-template-columns: minmax(0, 86%); }
 }
-.coffee-companion { display: none; }
-@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) {
+.coffee-companion[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
   .thinker-landing { --coffee-lane: 76px; }
   .thinker-landing .wrap { padding-inline-end: max(var(--gutter), var(--coffee-lane)); }
   .thinker-landing .site-footer { position: relative; }
@@ -46,6 +46,11 @@
   .coffee-companion .coffee-steam path { animation: coffee-steam 2.7s ease-in-out infinite; }
   .coffee-companion .coffee-steam path + path { animation-delay: -1.15s; }
   .coffee-companion:is([data-no-steam], [data-landed]) .coffee-steam { display: none; }
+}
+@media (width < 60rem) and (prefers-reduced-motion: no-preference) {
+  .thinker-landing { --coffee-lane: 40px; }
+  .thinker-landing .wrap.masthead { padding-inline-end: var(--gutter); }
+  .thinker-landing:not([data-motion-paused]) .coffee-companion:not([hidden]) { width: 34px; }
 }
 @keyframes coffee-steam {
   0%, 100% { transform: translateY(1px); opacity: .4; }
